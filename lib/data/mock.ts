@@ -1061,9 +1061,85 @@ function competitionBySlug(slug: string) {
 // calendrier, score ou événement n'est généré.
 export const matches: Match[] = []
 
+// Classements publiés : les résultats saisis sur le site sont encore incomplets
+// (certains scores n'ont jamais été publiés), le classement calculé serait donc
+// faux. Quand un classement complet a été publié, il est affiché tel quel, avec
+// sa source. Colonnes : club, matchs joués, points, buts pour, buts contre,
+// puis victoires / nuls / défaites quand la source les donne.
+type PublishedRow = [club: string, played: number, points: number, goalsFor: number, goalsAgainst: number, won?: number, drawn?: number, lost?: number]
+export interface PublishedStanding { asOf: string; source: string; rows: PublishedRow[] }
+export const PUBLISHED_STANDINGS: Record<string, PublishedStanding> = {
+  'comp-l1': {
+    asOf: 'après la 7e journée (29 novembre 2026)',
+    source: 'Classement publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; identique au classement de Footlive, qui donne aussi les victoires, nuls et défaites.',
+    rows: [
+      ['Stade d’Abidjan', 7, 13, 13, 9, 3, 4, 0], ['SOA', 7, 13, 8, 5, 4, 1, 2], ['AFAD Plateau', 7, 12, 10, 6, 3, 3, 1], ['Stella Club', 7, 12, 8, 6, 3, 3, 1],
+      ['ES Agboville', 7, 11, 7, 6, 3, 2, 2], ['Yakro FC', 7, 11, 7, 7, 3, 2, 2], ['Bouaké FC', 7, 10, 8, 8, 3, 1, 3], ['FC Mouna', 7, 10, 4, 5, 3, 1, 3],
+      ['ASEC Mimosas', 7, 9, 6, 5, 2, 3, 2], ['FC San Pedro', 7, 9, 6, 5, 3, 0, 4], ['SOL FC', 7, 9, 11, 11, 2, 3, 2], ['Zoman FC', 7, 9, 6, 7, 2, 3, 2],
+      ['ISCA Inova', 7, 8, 6, 7, 2, 2, 3], ['US Tchologo', 7, 5, 5, 9, 0, 5, 2], ['CO Korhogo', 7, 5, 7, 12, 1, 2, 4], ['OFC Adiaké', 7, 4, 4, 8, 1, 1, 5],
+    ],
+  },
+  'comp-l2|A': {
+    asOf: 'après la 9e journée (29 novembre 2026)',
+    source: 'Classement de la poule A publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026).',
+    rows: [
+      ['SC Gagnoa', 9, 17, 14, 9], ['Denguélé FC', 9, 17, 12, 8], ['CO Bouaflé', 9, 16, 7, 7], ['Leader Foot', 9, 15, 12, 8], ['FC OSA', 9, 15, 8, 6],
+      ['Africa Sports', 9, 13, 10, 8], ['AS Athletic', 8, 11, 13, 10], ['Don Koff FC', 9, 11, 14, 13], ['Sirocco FC', 8, 10, 10, 9], ['Leader SC Marcory', 9, 9, 5, 10],
+      ['Lanfiara FC', 9, 8, 6, 10], ['AS Tanda', 9, 8, 5, 9], ['JAC Angré', 9, 7, 14, 16], ['AS Divo', 9, 6, 5, 12],
+    ],
+  },
+  'comp-l2|B': {
+    asOf: 'après la 9e journée (29 novembre 2026)',
+    source: 'Classement de la poule B publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026).',
+    rows: [
+      ['Siguilolo FC', 9, 18, 11, 6], ['Nour FC', 9, 17, 15, 7], ['2 Plateaux FC', 9, 17, 13, 6], ['Atlantis FC', 8, 14, 12, 7], ['LYS FC', 8, 13, 9, 8],
+      ['WAC', 9, 12, 8, 6], ['Issia Wazy', 9, 12, 7, 7], ['Agir FC', 9, 11, 9, 11], ['RFC Aboisso', 9, 11, 7, 14], ['JAC Zuénoula', 8, 10, 8, 12],
+      ['Séwé Sport', 9, 9, 11, 13], ['ES Bingerville', 8, 7, 4, 6], ['Racing Club Abidjan', 9, 7, 4, 7], ['ESPI', 9, 7, 3, 11],
+    ],
+  },
+  'comp-d3|A': {
+    asOf: 'après la 5e journée (24 novembre 2026)',
+    source: 'Classement de la poule A de Division 3 publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026).',
+    rows: [
+      ['Ivoire Académie', 5, 10, 11, 4], ['EFYM', 5, 10, 7, 4], ['US Fermiers', 5, 10, 5, 3], ['USC Bassam', 5, 8, 6, 5], ['Espoir de Koumassi', 5, 7, 6, 8],
+      ['International Camdine', 5, 6, 5, 5], ['FC Nafana', 5, 6, 4, 5], ['Cosmos FC', 5, 6, 6, 9], ['Les Séraphins', 5, 4, 3, 6], ['Alliance de l’Indénié', 5, 1, 3, 7],
+    ],
+  },
+}
+
+export function publishedStandingFor(competitionId: string, group?: Club['group']): PublishedStanding | undefined {
+  return PUBLISHED_STANDINGS[group ? `${competitionId}|${group}` : competitionId]
+}
+
+// Meilleurs buteurs publiés (les buteurs de nombreux matchs ne sont pas connus
+// match par match, le décompte automatique serait incomplet).
+export interface PublishedScorers { asOf: string; source: string; rows: [player: string, club: string, goals: number][] }
+export const PUBLISHED_TOP_SCORERS: Record<string, PublishedScorers> = {
+  'comp-l1': {
+    asOf: 'novembre 2026',
+    source: 'Classement des buteurs de Ligue 1 2026-2027 publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026).',
+    rows: [['N’Guessan Michel', 'SOL FC', 6], ['Enoch Quaicoe', 'ISCA Inova', 3], ['Samaké N’Zé', 'Stade d’Abidjan', 3], ['Tia Béranger', 'Stella Club', 3], ['Ahmed Diomandé', 'Bouaké FC', 3]],
+  },
+  'comp-l2': {
+    asOf: 'novembre 2026',
+    source: 'Classement des buteurs de Ligue 2 2026-2027 (poules A et B) publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026).',
+    rows: [['Koné Seydou Baky', 'SC Gagnoa', 5], ['Komenan Malick', '2 Plateaux FC', 5], ['Coulibaly A. Junior', 'LYS FC', 5], ['Soumahoro Ben', 'AS Athletic', 5], ['Babo Mahi T.', 'JAC Angré', 4]],
+  },
+}
+
 export function standingsFor(competitionId: string, group?: Club['group']): StandingRow[] {
   const comp = competitions.find((c) => c.id === competitionId)
   if (!comp) return []
+  const published = publishedStandingFor(competitionId, group)
+  if (published) {
+    const rows: StandingRow[] = []
+    for (const [name, played, points, goalsFor, goalsAgainst, won, drawn, lost] of published.rows) {
+      const club = clubs.find((c) => c.name === name)
+      if (!club) continue
+      rows.push({ clubId: club.id, played, points, goalsFor, goalsAgainst, won: won ?? 0, drawn: drawn ?? 0, lost: lost ?? 0, wdlUnknown: won === undefined })
+    }
+    if (rows.length) return rows
+  }
   const clubIds = group ? comp.clubIds.filter((id) => clubs.find((c) => c.id === id)?.group === group) : comp.clubIds
   const rows = new Map<string, StandingRow>()
   for (const clubId of clubIds) {

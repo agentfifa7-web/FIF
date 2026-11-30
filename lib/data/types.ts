@@ -284,6 +284,8 @@ export interface StandingRow {
   goalsFor: number
   goalsAgainst: number
   points: number
+  /** Classement publié sans le détail victoires / nuls / défaites. */
+  wdlUnknown?: boolean
 }
 
 export type MatchEventType = 'goal' | 'yellow' | 'red' | 'sub' | 'var' | 'ht' | 'ft' | 'kickoff'

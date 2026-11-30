@@ -52,9 +52,9 @@ export function RankingTable({ rows, highlightTop = 0, highlightBottom = 0 }: { 
                   <Link href={`/clubs/${club.slug}`} className="table-club"><ClubCrest club={club} size={24} /> <span>{club.name}</span></Link>
                 </td>
                 <td>{row.played}</td>
-                <td className="col-wdl">{row.won}</td>
-                <td className="col-wdl">{row.drawn}</td>
-                <td className="col-wdl">{row.lost}</td>
+                <td className="col-wdl">{row.wdlUnknown ? '–' : row.won}</td>
+                <td className="col-wdl">{row.wdlUnknown ? '–' : row.drawn}</td>
+                <td className="col-wdl">{row.wdlUnknown ? '–' : row.lost}</td>
                 <td className="col-goals">{row.goalsFor}</td>
                 <td className="col-goals">{row.goalsAgainst}</td>
                 <td>{row.goalsFor - row.goalsAgainst}</td>

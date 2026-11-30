@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Info } from 'lucide-react'
-import { competitions, getCompetition, standingsFor, topScorersFor, topAssistsFor, refereesFor, matches, players, getClubById, realLigue1TopAssists, scorersFromMatches } from '@/lib/data/mock'
+import { competitions, getCompetition, standingsFor, topScorersFor, topAssistsFor, refereesFor, matches, players, getClubById, realLigue1TopAssists, scorersFromMatches, publishedStandingFor, PUBLISHED_TOP_SCORERS, clubs, samePersonName } from '@/lib/data/mock'
 import { PageHero } from '@/components/site/PageHero'
 import { CompetitionTabs } from '@/components/site/CompetitionTabs'
 import { RankingTable } from '@/components/site/widgets'
@@ -47,9 +47,18 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
   // (résultats confirmés et feuilles de match publiées), pour toutes les compétitions.
   const realMatches = compMatches.filter((m) => m.status === 'Terminé')
   const realStandingBlocks = poules
-    ? poules.map((p) => ({ label: `Classement réel — ${p.label}`, rows: p.standings.filter((r) => r.played > 0) })).filter((b) => b.rows.length)
-    : [{ label: 'Classement réel (clubs ayant déjà joué)', rows: standings.filter((r) => r.played > 0) }].filter((b) => b.rows.length)
-  const realScorers = scorersFromMatches(competition.id)
+    ? poules.map((p, i) => ({ label: `Classement réel — ${p.label}`, rows: p.standings.filter((r) => r.played > 0), published: publishedStandingFor(competition.id, pouleKeys![i]) })).filter((b) => b.rows.length)
+    : [{ label: 'Classement réel (clubs ayant déjà joué)', rows: standings.filter((r) => r.played > 0), published: publishedStandingFor(competition.id) }].filter((b) => b.rows.length)
+  // Buteurs : classement publié s'il existe (les buteurs de nombreux matchs ne sont
+  // pas connus match par match), sinon décompte à partir des matchs.
+  const publishedScorers = PUBLISHED_TOP_SCORERS[competition.id]
+  const realScorers = publishedScorers
+    ? publishedScorers.rows.map(([player, club, goals]) => {
+      const clubId = clubs.find((c) => c.name === club)?.id
+      const p = players.find((x) => x.clubId === clubId && samePersonName(x.name, player))
+      return { player, club, goals, slug: p?.slug }
+    })
+    : scorersFromMatches(competition.id)
   const realAssisters = realLigue1TopAssists(competition.id)
   const upcomingFixtures = compMatches.filter((m) => m.status !== 'Terminé')
   const byPoule = pouleKeys
@@ -87,12 +96,13 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
           <div className="cp-main">
             {realStandingBlocks.length > 0 && (
               <div className="cp-block" id="classement">
-                <div className="cp-block-head"><h2>Classement</h2><span>Calculé à partir des résultats officiels publiés</span></div>
+                <div className="cp-block-head"><h2>Classement</h2><span>{realStandingBlocks.some((b) => b.published) ? 'Classement publié (source indiquée sous le tableau)' : 'Calculé à partir des résultats officiels publiés'}</span></div>
                 <div className={realStandingBlocks.length > 1 ? 'cp-poules' : undefined}>
                   {realStandingBlocks.map((b) => (
                     <div key={b.label}>
                       {realStandingBlocks.length > 1 && <h3>{b.label.replace('Classement réel — ', '')}</h3>}
                       <RankingTable rows={b.rows} />
+                      {b.published && <p className="cp-note">Classement {b.published.asOf}. {b.published.source}</p>}
                     </div>
                   ))}
                 </div>
@@ -125,7 +135,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
 
             {realScorers.length > 0 && (
               <div className="cp-block" id="statistiques">
-                <div className="cp-block-head"><h2>Statistiques</h2><span>Buts et passes décisives confirmés</span></div>
+                <div className="cp-block-head"><h2>Statistiques</h2><span>{publishedScorers ? `Buteurs : ${publishedScorers.source}` : 'Buts et passes décisives confirmés'}</span></div>
                 <div className="card-grid cols-2" style={{ alignItems: 'start' }}>
                   <div className="table-wrap">
                     <table className="data-table">
