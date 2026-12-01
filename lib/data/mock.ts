@@ -3563,11 +3563,19 @@ const J6_NOTE = 'Ligue 1 LONACI 2026-2027, 6e journée — programme publié par
 const LIGUE1_J6_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 ]
 
+// 8e journée : seule l'affiche Stade d'Abidjan – ASEC Mimosas est annoncée
+// (ami-sportif.com, 1er décembre 2026), date et heure non communiquées.
+const J8_NOTE = 'Ligue 1 LONACI 2026-2027, 8e journée — affiche annoncée par ami-sportif.com (1er décembre 2026, « choc attendu à Ebimpé ») ; date et heure non communiquées, programme complet non publié.'
+const LIGUE1_J8_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
+  { home: 'Stade d’Abidjan', away: 'ASEC Mimosas', venue: 'Stade Olympique Alassane Ouattara (Ebimpé)', note: J8_NOTE },
+]
+
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE1_J2_PAIRINGS.map((f) => ({ ...f, matchday: 2 })),
   ...LIGUE1_J3_PAIRINGS.map((f) => ({ ...f, matchday: 3 })),
   ...LIGUE1_J4_PAIRINGS.map((f) => ({ ...f, matchday: 4 })),
   ...LIGUE1_J5_PAIRINGS.map((f) => ({ ...f, matchday: 5 })),
+  ...LIGUE1_J8_PAIRINGS.map((f) => ({ ...f, matchday: 8 })),
   // Report officiel de toutes les rencontres des 6e et 7e journées (communiqué du
   // président de la LFP, Salif Bictogo, relayé par Supersport CI le 5 novembre 2026).
   ...LIGUE1_J6_PAIRINGS.map(({ date: _date, time: _time, ...f }) => ({
