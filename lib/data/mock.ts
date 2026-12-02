@@ -2674,8 +2674,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score déduit des deux classements publiés par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) avant et après la journée (points, buts marqués et encaissés des deux équipes) — à confirmer ; buteurs non communiqués. Poule A.',
-    scoreConfirmed: false,
+    source: 'Score déduit des deux classements publiés par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) avant et après la journée (points, buts marqués et encaissés des deux équipes) — à confirmer ; buteurs non communiqués. Poule A. Score confirmé par ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports se relance, le football endeuillé par le drame d’Atlantis FC », 2 décembre 2026).',
   },
   {
     slug: 'l2-j9-as-tanda-africa-sports',
@@ -2689,8 +2688,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score déduit des deux classements publiés par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) avant et après la journée (points, buts marqués et encaissés des deux équipes) — à confirmer ; buteurs non communiqués. Poule A. Compositions, entraîneurs et officiels : feuille de match officielle de la LFP.',
-    scoreConfirmed: false,
+    source: 'Score déduit des deux classements publiés par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) avant et après la journée (points, buts marqués et encaissés des deux équipes) — à confirmer ; buteurs non communiqués. Poule A. Compositions, entraîneurs et officiels : feuille de match officielle de la LFP. Score confirmé par ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports se relance, le football endeuillé par le drame d’Atlantis FC », 2 décembre 2026).',
   },
   {
     slug: 'l2-j9-issia-wazy-sewe-sport',
@@ -2719,8 +2717,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule B.',
-    scoreConfirmed: false,
+    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule B. Score confirmé par ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports se relance, le football endeuillé par le drame d’Atlantis FC », 2 décembre 2026).',
   },
   {
     slug: 'l2-j9-espi-rfc-aboisso',
@@ -3125,6 +3122,20 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
     source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule B, 6e journée.',
     scoreConfirmed: false,
+  },
+  {
+    slug: 'l2-j9-fc-osa-sc-gagnoa',
+    competitionId: 'comp-l2',
+    matchday: 9,
+    date: '2026-11-27',
+    time: '15:30',
+    venue: 'Complexe sportif de Bingerville',
+    homeClub: 'FC OSA',
+    awayClub: 'SC Gagnoa',
+    homeScore: 0,
+    awayScore: 0,
+    events: [],
+    source: 'Score publié par ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports se relance, le football endeuillé par le drame d’Atlantis FC », 2 décembre 2026) : le SC Gagnoa « tenu en échec par OSA (0-0) » ; nul cohérent avec les classements publiés par LE COIN DU FOOT. Poule A, vendredi 27 novembre 2026.',
   },
   {
     slug: 'd3-j1-ivoire-academie-espoir-de-koumassi',
@@ -3666,7 +3677,6 @@ const LIGUE2_J8: typeof LIGUE2_J1 = [
 const L2_J9_NOTE = 'Ligue 2 2026-2027, 9e journée (27-30 novembre 2026) — programme publié par ami-sportif.com (27 novembre 2026) ; score non encore publié.'
 const LIGUE2_J9: typeof LIGUE2_J1 = [
   // Poule A
-  { home: 'FC OSA', away: 'SC Gagnoa', date: '2026-11-27', time: '15:30', venue: 'Complexe sportif de Bingerville', detail: 'Poule A. Match nul d’après les classements publiés par LE COIN DU FOOT (un point de plus pour chaque équipe), score exact non publié.' },
   // Poule B
   { home: 'Atlantis FC', away: 'JAC Zuénoula', date: '2026-11-29', venue: 'Stade Charles Konan Banny, Yamoussoukro', detail: 'Poule B. La délégation d’Atlantis FC a été victime d’un grave accident de la route près de Toumodi en se rendant à ce match (deux joueurs, Soumahoro Abdoul Kader et Diabaté Ali, décédés — Supersport CI, ami-sportif.com) : tenue du match non confirmée.' },
   { home: 'LYS FC', away: 'ES Bingerville', date: '2026-11-30', time: '18:00', venue: 'Stade Robert Champroux, Marcory', detail: 'Poule B. LE COIN DU FOOT annonçait le match le vendredi 27 novembre à 15h30 ; les deux équipes comptent encore 8 matchs au classement du 29 novembre.' },
