@@ -3682,6 +3682,11 @@ const LIGUE2_J9: typeof LIGUE2_J1 = [
   { home: 'LYS FC', away: 'ES Bingerville', date: '2026-11-30', time: '18:00', venue: 'Stade Robert Champroux, Marcory', detail: 'Poule B. LE COIN DU FOOT annonçait le match le vendredi 27 novembre à 15h30 ; les deux équipes comptent encore 8 matchs au classement du 29 novembre.' },
 ]
 
+const L2_J10_NOTE = 'Ligue 2 2026-2027, 10e journée — affiche annoncée par Supersport CI (« Ligue 2 (10e journée) : Africa Sports – OSA, ce sera chaud bouillant au Champroux », 5 décembre 2026) ; date et heure non communiquées, programme complet non publié.'
+const LIGUE2_J10: typeof LIGUE2_J1 = [
+  { home: 'Africa Sports', away: 'FC OSA', venue: 'Stade Robert Champroux, Marcory', detail: 'Poule A.' },
+]
+
 export const realLigue2UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE2_J1.map((f) => ({ ...f, matchday: 1, base: L2_J1_NOTE })),
   ...LIGUE2_J2.map((f) => ({ ...f, matchday: 2, base: L2_J2_NOTE })),
@@ -3691,6 +3696,7 @@ export const realLigue2UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE2_J6.map((f) => ({ ...f, matchday: 6, base: L2_J6_NOTE })),
   ...LIGUE2_J8.map((f) => ({ ...f, matchday: 8, base: L2_J8_NOTE })),
   ...LIGUE2_J9.map((f) => ({ ...f, matchday: 9, base: L2_J9_NOTE })),
+  ...LIGUE2_J10.map((f) => ({ ...f, matchday: 10, base: L2_J10_NOTE })),
 ].map(({ home, away, date, time, venue, detail, matchday, base }) => ({
   slug: `l2-j${matchday}-${slugify(home)}-${slugify(away)}`,
   competitionId: 'comp-l2',
