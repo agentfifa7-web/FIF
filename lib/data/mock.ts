@@ -3138,6 +3138,49 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     source: 'Score publié par ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports se relance, le football endeuillé par le drame d’Atlantis FC », 2 décembre 2026) : le SC Gagnoa « tenu en échec par OSA (0-0) » ; nul cohérent avec les classements publiés par LE COIN DU FOOT. Poule A, vendredi 27 novembre 2026.',
   },
   {
+    slug: 'l1-j8-es-agboville-us-tchologo',
+    competitionId: 'comp-l1',
+    matchday: 8,
+    date: '2026-12-04',
+    time: '15:30',
+    homeClub: 'ES Agboville',
+    awayClub: 'US Tchologo',
+    homeScore: 1,
+    awayScore: 1,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) — à confirmer. 8e journée, vendredi 4 décembre 2026 (match absent du programme d’ami-sportif.com) ; stade et buteurs non communiqués.',
+    scoreConfirmed: false,
+  },
+  {
+    slug: 'l1-j8-ofc-adiake-stella-club',
+    competitionId: 'comp-l1',
+    matchday: 8,
+    date: '2026-12-05',
+    time: '15:30',
+    venue: 'Stade Olympique Alassane Ouattara (Ebimpé)',
+    homeClub: 'OFC Adiaké',
+    awayClub: 'Stella Club',
+    homeScore: 1,
+    awayScore: 1,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 : Le Stella freiné dans son élan ») : l’OFC Adiaké ouvre le score, le Stella égalise sur penalty en seconde période ; buteurs non communiqués. Stade selon ami-sportif.com.',
+  },
+  {
+    slug: 'l1-j8-zoman-fc-yakro-fc',
+    competitionId: 'comp-l1',
+    matchday: 8,
+    date: '2026-12-05',
+    time: '15:30',
+    venue: 'Complexe sportif de Bingerville',
+    homeClub: 'Zoman FC',
+    awayClub: 'Yakro FC',
+    homeScore: 0,
+    awayScore: 0,
+    events: [],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) — à confirmer. Stade selon ami-sportif.com.',
+    scoreConfirmed: false,
+  },
+  {
     slug: 'd3-j1-ivoire-academie-espoir-de-koumassi',
     competitionId: 'comp-d3',
     matchday: 1,
@@ -3576,9 +3619,13 @@ const LIGUE1_J6_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 
 // 8e journée : seule l'affiche Stade d'Abidjan – ASEC Mimosas est annoncée
 // (ami-sportif.com, 1er décembre 2026), date et heure non communiquées.
-const J8_NOTE = 'Ligue 1 LONACI 2026-2027, 8e journée — affiche annoncée par ami-sportif.com (1er décembre 2026, « choc attendu à Ebimpé ») ; date et heure non communiquées, programme complet non publié.'
+const J8_NOTE = 'Ligue 1 LONACI 2026-2027, 8e journée (4-6 décembre 2026) — programme publié par ami-sportif.com (5 décembre 2026) et Footlive.'
 const LIGUE1_J8_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'Stade d’Abidjan', away: 'ASEC Mimosas', venue: 'Stade Olympique Alassane Ouattara (Ebimpé)', note: J8_NOTE },
+  { home: 'ISCA Inova', away: 'FC San Pedro', date: '2026-12-05', time: '15:30', venue: 'Stade Laurent Pokou, San Pedro', note: `${J8_NOTE} Score non encore publié.` },
+  { home: 'Stade d’Abidjan', away: 'ASEC Mimosas', date: '2026-12-06', time: '15:30', venue: 'Stade Olympique Alassane Ouattara (Ebimpé)', note: `${J8_NOTE} Choc annoncé à Ebimpé par ami-sportif.com (1er décembre) ; Footlive inscrit l’ASEC Mimosas comme équipe recevante.` },
+  { home: 'FC Mouna', away: 'SOA', date: '2026-12-06', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J8_NOTE },
+  { home: 'CO Korhogo', away: 'AFAD Plateau', date: '2026-12-06', time: '15:30', venue: 'Stade Amadou Gon Coulibaly, Korhogo', note: J8_NOTE },
+  { home: 'SOL FC', away: 'Bouaké FC', date: '2026-12-06', time: '18:00', venue: 'CNTF de Bingerville', note: `${J8_NOTE} Heure selon Footlive.` },
 ]
 
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
