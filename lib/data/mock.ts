@@ -3621,11 +3621,11 @@ const LIGUE1_J6_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 // (ami-sportif.com, 1er décembre 2026), date et heure non communiquées.
 const J8_NOTE = 'Ligue 1 LONACI 2026-2027, 8e journée (4-6 décembre 2026) — programme publié par ami-sportif.com (5 décembre 2026) et Footlive.'
 const LIGUE1_J8_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'ISCA Inova', away: 'FC San Pedro', date: '2026-12-05', time: '15:30', venue: 'Stade Laurent Pokou, San Pedro', note: `${J8_NOTE} Score non encore publié.` },
+  { home: 'ISCA Inova', away: 'FC San Pedro', date: '2026-12-05', time: '15:30', venue: 'Stade Laurent Pokou, San Pedro', note: `${J8_NOTE} Score non publié ; le match n’apparaît pas sur Footlive, report possible.` },
   { home: 'Stade d’Abidjan', away: 'ASEC Mimosas', date: '2026-12-06', time: '15:30', venue: 'Stade Olympique Alassane Ouattara (Ebimpé)', note: `${J8_NOTE} Choc annoncé à Ebimpé par ami-sportif.com (1er décembre) ; Footlive inscrit l’ASEC Mimosas comme équipe recevante.` },
   { home: 'FC Mouna', away: 'SOA', date: '2026-12-06', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J8_NOTE },
   { home: 'CO Korhogo', away: 'AFAD Plateau', date: '2026-12-06', time: '15:30', venue: 'Stade Amadou Gon Coulibaly, Korhogo', note: J8_NOTE },
-  { home: 'SOL FC', away: 'Bouaké FC', date: '2026-12-06', time: '18:00', venue: 'CNTF de Bingerville', note: `${J8_NOTE} Heure selon Footlive.` },
+  { home: 'SOL FC', away: 'Bouaké FC', date: '2026-12-06', time: '15:30', venue: 'CNTF de Bingerville', note: `${J8_NOTE} Heure selon Footlive (mise à jour le 6 décembre, 18h00 auparavant).` },
 ]
 
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
