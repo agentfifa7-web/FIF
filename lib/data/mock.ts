@@ -1070,15 +1070,16 @@ type PublishedRow = [club: string, played: number, points: number, goalsFor: num
 export interface PublishedStanding { asOf: string; source: string; rows: PublishedRow[] }
 export const PUBLISHED_STANDINGS: Record<string, PublishedStanding> = {
   'comp-l1': {
-    asOf: 'après la 7e journée (29 novembre 2026)',
-    source: 'Classement publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; identique au classement de Footlive, qui donne aussi les victoires, nuls et défaites.',
+    asOf: 'après la 8e journée (6 décembre 2026)',
+    source: 'Classement publié par LE COIN DU FOOT après la 7e journée (identique à celui de Footlive), complété avec les 8 résultats de la 8e journée confirmés par l’AIP (7 décembre 2026) ; ordre : points, puis différence de buts, puis buts marqués.',
     rows: [
-      ['Stade d’Abidjan', 7, 13, 13, 9, 3, 4, 0], ['SOA', 7, 13, 8, 5, 4, 1, 2], ['AFAD Plateau', 7, 12, 10, 6, 3, 3, 1], ['Stella Club', 7, 12, 8, 6, 3, 3, 1],
-      ['ES Agboville', 7, 11, 7, 6, 3, 2, 2], ['Yakro FC', 7, 11, 7, 7, 3, 2, 2], ['Bouaké FC', 7, 10, 8, 8, 3, 1, 3], ['FC Mouna', 7, 10, 4, 5, 3, 1, 3],
-      ['ASEC Mimosas', 7, 9, 6, 5, 2, 3, 2], ['FC San Pedro', 7, 9, 6, 5, 3, 0, 4], ['SOL FC', 7, 9, 11, 11, 2, 3, 2], ['Zoman FC', 7, 9, 6, 7, 2, 3, 2],
-      ['ISCA Inova', 7, 8, 6, 7, 2, 2, 3], ['US Tchologo', 7, 5, 5, 9, 0, 5, 2], ['CO Korhogo', 7, 5, 7, 12, 1, 2, 4], ['OFC Adiaké', 7, 4, 4, 8, 1, 1, 5],
+      ['Stade d’Abidjan', 8, 14, 13, 9, 3, 5, 0], ['Stella Club', 8, 13, 9, 7, 3, 4, 1], ['Bouaké FC', 8, 13, 10, 9, 4, 1, 3], ['SOA', 8, 13, 8, 7, 4, 1, 3],
+      ['FC Mouna', 8, 13, 6, 5, 4, 1, 3], ['AFAD Plateau', 8, 12, 10, 7, 3, 3, 2], ['ES Agboville', 8, 12, 8, 7, 3, 3, 2], ['Yakro FC', 8, 12, 7, 7, 3, 3, 2],
+      ['ISCA Inova', 8, 11, 8, 8, 3, 2, 3], ['ASEC Mimosas', 8, 10, 6, 5, 2, 4, 2], ['Zoman FC', 8, 10, 6, 7, 2, 4, 2], ['FC San Pedro', 8, 9, 7, 7, 3, 0, 5],
+      ['SOL FC', 8, 9, 12, 13, 2, 3, 3], ['CO Korhogo', 8, 8, 8, 12, 2, 2, 4], ['US Tchologo', 8, 6, 6, 10, 0, 6, 2], ['OFC Adiaké', 8, 5, 5, 9, 1, 2, 5],
     ],
   },
+
   'comp-l2|A': {
     asOf: 'après la 9e journée (29 novembre 2026)',
     source: 'Classement de la poule A publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026).',
