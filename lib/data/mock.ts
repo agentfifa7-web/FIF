@@ -3148,7 +3148,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) — à confirmer. 8e journée, vendredi 4 décembre 2026 (match absent du programme d’ami-sportif.com) ; stade et buteurs non communiqués.',
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) — à confirmer. 8e journée, vendredi 4 décembre 2026 au complexe sportif de Bingerville (feuille de match officielle) ; buteurs non communiqués.',
     scoreConfirmed: false,
   },
   {
@@ -3192,7 +3192,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) — à confirmer. 8e journée, dimanche 6 décembre 2026 ; buteurs non communiqués. Stade selon ami-sportif.com. ASEC Mimosas recevant selon Footlive (ami-sportif.com présentait l’affiche Stade d’Abidjan – ASEC Mimosas).',
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) — à confirmer. 8e journée, dimanche 6 décembre 2026 ; buteurs non communiqués. Stade selon ami-sportif.com. ASEC Mimosas recevant selon Footlive et la feuille de match officielle (ami-sportif.com présentait l’affiche Stade d’Abidjan – ASEC Mimosas).',
     scoreConfirmed: false,
   },
   {

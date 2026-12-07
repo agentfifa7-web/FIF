@@ -2056,5 +2056,1159 @@ export const OFFICIAL_MATCH_SHEETS: Record<string, OfficialMatchSheet> = {
       "fourthOfficial": "Kouabenan Yao Modeste"
     },
     "sheetSource": "Feuille de match officielle LFP (Ligue 2, 9e journée, 29/11/2026, stade Robert Champroux, 18h00), transmise par l’utilisateur."
+  },
+  "l1-j8-es-agboville-us-tchologo": {
+    "date": "2026-12-04",
+    "time": "15:30",
+    "venue": "Complexe sportif de Bingerville",
+    "home": {
+      "players": [
+        {
+          "name": "Ibrahim Sare",
+          "number": 30,
+          "starter": true,
+          "goalkeeper": true
+        },
+        {
+          "name": "Bouake Coulibaly",
+          "number": 10,
+          "starter": true,
+          "captain": true
+        },
+        {
+          "name": "Mounan Niegbo Osee",
+          "number": 5,
+          "starter": true
+        },
+        {
+          "name": "Ki Oumar Cheickna",
+          "number": 17,
+          "starter": true
+        },
+        {
+          "name": "Habib Souleymane",
+          "number": 2,
+          "starter": true
+        },
+        {
+          "name": "Bi Trazie Faccel Fiacre",
+          "number": 33,
+          "starter": true
+        },
+        {
+          "name": "Guy Olivier Nombre",
+          "number": 6,
+          "starter": true
+        },
+        {
+          "name": "Henri Joel N’guessan",
+          "number": 21,
+          "starter": true
+        },
+        {
+          "name": "Prince Lionel Douehi",
+          "number": 7,
+          "starter": true
+        },
+        {
+          "name": "Yann Heddy Camus K.",
+          "number": 26,
+          "starter": true
+        },
+        {
+          "name": "Da Silva Elves Formoso",
+          "number": 9,
+          "starter": true
+        },
+        {
+          "name": "Lamine Coulibaly",
+          "number": 23,
+          "starter": false,
+          "goalkeeper": true
+        },
+        {
+          "name": "Bi Cyrille Ulrich Zamble",
+          "number": 4,
+          "starter": false
+        },
+        {
+          "name": "Abdoulaye Kone",
+          "number": 20,
+          "starter": false
+        },
+        {
+          "name": "Umoru Akor Isah",
+          "number": 14,
+          "starter": false
+        },
+        {
+          "name": "Sekou Ebra Tarnagda",
+          "number": 18,
+          "starter": false
+        },
+        {
+          "name": "Traore Abdoul Doudou",
+          "number": 3,
+          "starter": false
+        },
+        {
+          "name": "Ousmane Bande",
+          "number": 28,
+          "starter": false
+        },
+        {
+          "name": "Mohamed Kone",
+          "number": 19,
+          "starter": false
+        },
+        {
+          "name": "Ouattara Nategue Lassiina",
+          "number": 25,
+          "starter": false
+        }
+      ],
+      "coach": "Gbalou Joel"
+    },
+    "away": {
+      "players": [
+        {
+          "name": "Arthur Armand G.",
+          "number": 16,
+          "starter": true,
+          "goalkeeper": true
+        },
+        {
+          "name": "Yao Benoit Ahoutou",
+          "number": 2,
+          "starter": true,
+          "captain": true
+        },
+        {
+          "name": "Seydou Diarra",
+          "number": 3,
+          "starter": true
+        },
+        {
+          "name": "Brou N’dri N’goran",
+          "number": 12,
+          "starter": true
+        },
+        {
+          "name": "Kouakou Jean N’guessan",
+          "number": 4,
+          "starter": true
+        },
+        {
+          "name": "Gome Kloueu Fabrice",
+          "number": 24,
+          "starter": true
+        },
+        {
+          "name": "Alou Diarra",
+          "number": 8,
+          "starter": true
+        },
+        {
+          "name": "Ben Hassan Nikiema",
+          "number": 7,
+          "starter": true
+        },
+        {
+          "name": "Kassoum Camara",
+          "number": 20,
+          "starter": true
+        },
+        {
+          "name": "Mohamed Zouhoule Elvis",
+          "number": 21,
+          "starter": true
+        },
+        {
+          "name": "Koffi Brice Kanga",
+          "number": 14,
+          "starter": true
+        },
+        {
+          "name": "Moussa Traore",
+          "number": 22,
+          "starter": false,
+          "goalkeeper": true
+        },
+        {
+          "name": "Kosse Lancine M.",
+          "number": 13,
+          "starter": false
+        },
+        {
+          "name": "Jean Marco Koffi",
+          "number": 10,
+          "starter": false
+        },
+        {
+          "name": "Yacouba Bassiriki Cisse",
+          "number": 5,
+          "starter": false
+        },
+        {
+          "name": "Jean Romuald Sib",
+          "number": 23,
+          "starter": false
+        },
+        {
+          "name": "Khalil Ibra Diakite",
+          "number": 26,
+          "starter": false
+        },
+        {
+          "name": "Mohamed Rahim Sangare",
+          "number": 27,
+          "starter": false
+        },
+        {
+          "name": "Mohamed Toure",
+          "number": 25,
+          "starter": false
+        },
+        {
+          "name": "Catana Aziz Yeo",
+          "number": 15,
+          "starter": false
+        }
+      ],
+      "coach": "Sohmonkeh Franck"
+    },
+    "officials": {
+      "commissioner": "Boti Simplice",
+      "referee": "Toure Ben Ali",
+      "assistants": [
+        "Bamba Kalilou",
+        "Cherif Aly"
+      ],
+      "fourthOfficial": "Kouabenan Jonathan"
+    },
+    "sheetSource": "Feuille de match officielle LFP (Ligue 1, 8e journée, 04/12/2026, complexe sportif de Bingerville, 15h30), transmise par l’utilisateur."
+  },
+  "l1-j8-asec-mimosas-stade-d-abidjan": {
+    "date": "2026-12-06",
+    "venue": "Stade Olympique Alassane Ouattara (Ebimpé)",
+    "home": {
+      "players": [
+        {
+          "name": "Folly A. Yayi Charles",
+          "number": 21,
+          "starter": true,
+          "goalkeeper": true
+        },
+        {
+          "name": "Maiga Koimizo Abdoul",
+          "number": 13,
+          "starter": true,
+          "captain": true
+        },
+        {
+          "name": "Yabre Mohamed Ali",
+          "number": 2,
+          "starter": true
+        },
+        {
+          "name": "Guei Kagnon-nin Semelo",
+          "number": 6,
+          "starter": true
+        },
+        {
+          "name": "Bakare Kevin Ouato",
+          "number": 9,
+          "starter": true
+        },
+        {
+          "name": "Kouyate Ben Guel",
+          "number": 19,
+          "starter": true
+        },
+        {
+          "name": "Sou Olivbier Joseph D’avilla",
+          "number": 20,
+          "starter": true
+        },
+        {
+          "name": "Atte Youssifou",
+          "number": 25,
+          "starter": true
+        },
+        {
+          "name": "Zouzou Franck Carlos",
+          "number": 26,
+          "starter": true
+        },
+        {
+          "name": "Koutou Ziega Y.",
+          "number": 32,
+          "starter": true
+        },
+        {
+          "name": "Zadi Zokou Benito",
+          "number": 35,
+          "starter": true
+        },
+        {
+          "name": "Yelo Ruben Levy",
+          "number": 16,
+          "starter": false,
+          "goalkeeper": true
+        },
+        {
+          "name": "Godo Othiniel E.",
+          "number": 18,
+          "starter": false
+        },
+        {
+          "name": "Lasme Aime Guy U.",
+          "number": 23,
+          "starter": false
+        },
+        {
+          "name": "Ousmane Zanettiu D.",
+          "number": 24,
+          "starter": false
+        },
+        {
+          "name": "Abdoulaye Samassa",
+          "number": 4,
+          "starter": false
+        },
+        {
+          "name": "Amany N’doua F.",
+          "number": 29,
+          "starter": false
+        },
+        {
+          "name": "Oulare Hibrahime",
+          "number": 31,
+          "starter": false
+        },
+        {
+          "name": "Gobeih Cedric Jon.",
+          "number": 37,
+          "starter": false
+        },
+        {
+          "name": "Zouzoua Josue Caleb",
+          "number": 39,
+          "starter": false
+        }
+      ],
+      "coach": "Julien Chevalier"
+    },
+    "away": {
+      "players": [
+        {
+          "name": "Tiemele Yeboua Edic",
+          "number": 23,
+          "starter": true,
+          "goalkeeper": true
+        },
+        {
+          "name": "Toure Ben Hamadou",
+          "number": 15,
+          "starter": true,
+          "captain": true
+        },
+        {
+          "name": "N’da Christ Israel",
+          "number": 3,
+          "starter": true
+        },
+        {
+          "name": "Ouattara Romaric D",
+          "number": 9,
+          "starter": true
+        },
+        {
+          "name": "Kpea Hamed Guy",
+          "number": 12,
+          "starter": true
+        },
+        {
+          "name": "Djessan Bi Gole P",
+          "number": 17,
+          "starter": true
+        },
+        {
+          "name": "Bagnama Samake",
+          "number": 18,
+          "starter": true
+        },
+        {
+          "name": "Yapi N’gatta Jean-g",
+          "number": 21,
+          "starter": true
+        },
+        {
+          "name": "Gueye Babacac",
+          "number": 22,
+          "starter": true
+        },
+        {
+          "name": "Kone Brahima Khalil",
+          "number": 24,
+          "starter": true
+        },
+        {
+          "name": "Bachabi Mamoudou",
+          "number": 27,
+          "starter": true
+        },
+        {
+          "name": "Dembara Ahmed Amadou",
+          "number": 16,
+          "starter": false,
+          "goalkeeper": true
+        },
+        {
+          "name": "Ouadraogo Check O.",
+          "number": 4,
+          "starter": false
+        },
+        {
+          "name": "Dago Nadrey Ange",
+          "number": 7,
+          "starter": false
+        },
+        {
+          "name": "Mohamed Niampa",
+          "number": 10,
+          "starter": false
+        },
+        {
+          "name": "Meite Ousmane",
+          "number": 13,
+          "starter": false
+        },
+        {
+          "name": "Toure Yaya Junior",
+          "number": 19,
+          "starter": false
+        },
+        {
+          "name": "Koffi Steeve Alex",
+          "number": 28,
+          "starter": false
+        },
+        {
+          "name": "Coulibaly Alassane",
+          "number": 29,
+          "starter": false
+        },
+        {
+          "name": "Sedogo Idriss Fadir",
+          "number": 31,
+          "starter": false
+        }
+      ],
+      "coach": "Serge Douayere"
+    },
+    "officials": {
+      "commissioner": "Ahipo Marcellin",
+      "referee": "Kokora Hugues",
+      "assistants": [
+        "Ouattara Nouho",
+        "Ouattara Mifanakatcha"
+      ],
+      "fourthOfficial": "Toure Anthony Pacome"
+    },
+    "sheetSource": "Feuille de match officielle LFP (Ligue 1, 8e journée, 06/12/2026, stade Alassane Ouattara d’Ebimpé), transmise par l’utilisateur."
+  },
+  "l1-j8-ofc-adiake-stella-club": {
+    "date": "2026-12-05",
+    "time": "15:30",
+    "venue": "Stade Olympique Alassane Ouattara (Ebimpé)",
+    "home": {
+      "players": [
+        {
+          "name": "Kouassi Christ",
+          "number": 1,
+          "starter": true,
+          "goalkeeper": true
+        },
+        {
+          "name": "Bolagbenti Arouna",
+          "number": 29,
+          "starter": true,
+          "captain": true
+        },
+        {
+          "name": "Toure Lamzi",
+          "number": 8,
+          "starter": true
+        },
+        {
+          "name": "Paha Fabrice",
+          "number": 14,
+          "starter": true
+        },
+        {
+          "name": "Zerbo Adama",
+          "number": 2,
+          "starter": true
+        },
+        {
+          "name": "Ouattara Ramzy",
+          "number": 20,
+          "starter": true
+        },
+        {
+          "name": "Gompou Romaric",
+          "number": 25,
+          "starter": true
+        },
+        {
+          "name": "Salou Narcisse",
+          "number": 27,
+          "starter": true
+        },
+        {
+          "name": "Sonzai Desire",
+          "number": 17,
+          "starter": true
+        },
+        {
+          "name": "Sangare Ibrahim",
+          "number": 18,
+          "starter": true
+        },
+        {
+          "name": "Amontchi Andre",
+          "number": 15,
+          "starter": true
+        },
+        {
+          "name": "Koko Paul",
+          "number": 23,
+          "starter": false,
+          "goalkeeper": true
+        },
+        {
+          "name": "Msalhi Aziz",
+          "number": 19,
+          "starter": false
+        },
+        {
+          "name": "Konan Ange",
+          "number": 12,
+          "starter": false
+        },
+        {
+          "name": "Dousse Kodjo",
+          "number": 22,
+          "starter": false
+        },
+        {
+          "name": "Monsiaud Joel",
+          "number": 9,
+          "starter": false
+        },
+        {
+          "name": "Ouattra Abou",
+          "number": 21,
+          "starter": false
+        },
+        {
+          "name": "Diarrassouba Inza",
+          "number": 30,
+          "starter": false
+        },
+        {
+          "name": "Dembele Ousmane",
+          "number": 29,
+          "starter": false
+        },
+        {
+          "name": "Dasse Yann",
+          "number": 26,
+          "starter": false
+        }
+      ],
+      "coach": "Kore Fred Arnaud"
+    },
+    "away": {
+      "players": [
+        {
+          "name": "Yoro Zigui Christian",
+          "number": 1,
+          "starter": true,
+          "goalkeeper": true
+        },
+        {
+          "name": "Traore Issif",
+          "number": 6,
+          "starter": true,
+          "captain": true
+        },
+        {
+          "name": "Conde Soriba",
+          "number": 2,
+          "starter": true
+        },
+        {
+          "name": "Ahyee Rayann",
+          "number": 3,
+          "starter": true
+        },
+        {
+          "name": "Kone Abou Beco",
+          "number": 15,
+          "starter": true
+        },
+        {
+          "name": "Djedje Marc Decha",
+          "number": 17,
+          "starter": true
+        },
+        {
+          "name": "Kone Nama Aziz",
+          "number": 18,
+          "starter": true
+        },
+        {
+          "name": "Tia Sonhonty Berenger",
+          "number": 19,
+          "starter": true
+        },
+        {
+          "name": "Kone Isaac Abraham",
+          "number": 21,
+          "starter": true
+        },
+        {
+          "name": "Yeo Abdramane",
+          "number": 22,
+          "starter": true
+        },
+        {
+          "name": "Diessi Yann Kpea",
+          "number": 29,
+          "starter": true
+        },
+        {
+          "name": "Meite Yaya Ladio",
+          "number": 16,
+          "starter": false,
+          "goalkeeper": true
+        },
+        {
+          "name": "Diabagate Aboubakar",
+          "number": 5,
+          "starter": false
+        },
+        {
+          "name": "Seka Armel",
+          "number": 11,
+          "starter": false
+        },
+        {
+          "name": "Guessou Christ Aime",
+          "number": 12,
+          "starter": false
+        },
+        {
+          "name": "Kone Samba",
+          "number": 14,
+          "starter": false
+        },
+        {
+          "name": "Zahi Bi Junior Douali",
+          "number": 20,
+          "starter": false
+        },
+        {
+          "name": "Diawara Fassiriman",
+          "number": 23,
+          "starter": false
+        },
+        {
+          "name": "Goh Guei Richmond",
+          "number": 27,
+          "starter": false
+        },
+        {
+          "name": "Diarrassouba Drissa",
+          "number": 28,
+          "starter": false
+        }
+      ],
+      "coach": "Rigo Gervais"
+    },
+    "officials": {
+      "commissioner": "Kouaho Leopold",
+      "referee": "Vlei Patrick Tanguy",
+      "assistants": [
+        "Nimna N’drin Aime",
+        "Titiro Madjet Symphorien"
+      ],
+      "fourthOfficial": "Koffi Konan Emmanuel"
+    },
+    "sheetSource": "Feuille de match officielle LFP (Ligue 1, 8e journée, 05/12/2026, stade Alassane Ouattara d’Ebimpé, 15h30), transmise par l’utilisateur."
+  },
+  "l1-j8-fc-mouna-soa": {
+    "date": "2026-12-06",
+    "time": "15:30",
+    "venue": "Complexe sportif de Bingerville",
+    "home": {
+      "players": [
+        {
+          "name": "Camara Tidiane",
+          "number": 1,
+          "starter": true,
+          "goalkeeper": true
+        },
+        {
+          "name": "Hamza Junior Kabre",
+          "number": 20,
+          "starter": true,
+          "captain": true
+        },
+        {
+          "name": "Bohui Ulrich Tresor",
+          "number": 5,
+          "starter": true
+        },
+        {
+          "name": "Kouassi Israel Junior",
+          "number": 12,
+          "starter": true
+        },
+        {
+          "name": "Koutoua Eloye A.",
+          "number": 21,
+          "starter": true
+        },
+        {
+          "name": "N’guessan Stane Alain D.",
+          "number": 22,
+          "starter": true
+        },
+        {
+          "name": "Kamara Vassanogo",
+          "number": 29,
+          "starter": true
+        },
+        {
+          "name": "Aka Yao Olivier",
+          "number": 2,
+          "starter": true
+        },
+        {
+          "name": "Konate Moussa Ben H.",
+          "number": 27,
+          "starter": true
+        },
+        {
+          "name": "Douin Sosthene Oscar",
+          "number": 4,
+          "starter": true
+        },
+        {
+          "name": "Kone Samba",
+          "number": 3,
+          "starter": true
+        },
+        {
+          "name": "Trabi Christ Olivares",
+          "number": 30,
+          "starter": false,
+          "goalkeeper": true
+        },
+        {
+          "name": "Axel Serele",
+          "number": 26,
+          "starter": false
+        },
+        {
+          "name": "Yao Christ Salomon",
+          "number": 32,
+          "starter": false
+        },
+        {
+          "name": "Jumas Junior Le",
+          "number": 11,
+          "starter": false
+        },
+        {
+          "name": "Diomande Abdoul Isaac",
+          "number": 6,
+          "starter": false
+        },
+        {
+          "name": "Ouattara Souleymane",
+          "number": 10,
+          "starter": false
+        },
+        {
+          "name": "Assi N’cho Junior",
+          "number": 25,
+          "starter": false
+        },
+        {
+          "name": "Sindou Kone",
+          "number": 7,
+          "starter": false
+        },
+        {
+          "name": "Toure Lamine",
+          "number": 9,
+          "starter": false
+        }
+      ],
+      "coach": "N’dri Koffi Romaric"
+    },
+    "away": {
+      "players": [
+        {
+          "name": "Gnamessou Elisee E.",
+          "number": 16,
+          "starter": true,
+          "goalkeeper": true
+        },
+        {
+          "name": "Sidibe Mamadou",
+          "number": 12,
+          "starter": true,
+          "captain": true
+        },
+        {
+          "name": "Traore Oumar",
+          "number": 3,
+          "starter": true
+        },
+        {
+          "name": "Coulibaly Lassine",
+          "number": 4,
+          "starter": true
+        },
+        {
+          "name": "Ouattara Abdoulaye",
+          "number": 15,
+          "starter": true
+        },
+        {
+          "name": "Kamagate Dalla",
+          "number": 14,
+          "starter": true
+        },
+        {
+          "name": "Kante Nouhoun",
+          "number": 23,
+          "starter": true
+        },
+        {
+          "name": "Nandjui Michel Amb.",
+          "number": 26,
+          "starter": true
+        },
+        {
+          "name": "Koffi Bouana Ismael",
+          "number": 18,
+          "starter": true
+        },
+        {
+          "name": "N’dri Rodege Yves",
+          "number": 11,
+          "starter": true
+        },
+        {
+          "name": "Diakite Siaka",
+          "number": 9,
+          "starter": true
+        },
+        {
+          "name": "Soro Djbril",
+          "number": 22,
+          "starter": false,
+          "goalkeeper": true
+        },
+        {
+          "name": "Ourega Dadie Paul",
+          "number": 7,
+          "starter": false
+        },
+        {
+          "name": "Miessy Evrad",
+          "number": 10,
+          "starter": false
+        },
+        {
+          "name": "Camara Ibrahim",
+          "number": 27,
+          "starter": false
+        },
+        {
+          "name": "Gbao Kelanin Guy Marc",
+          "number": 19,
+          "starter": false
+        },
+        {
+          "name": "Sangare Souleymane",
+          "number": 29,
+          "starter": false
+        },
+        {
+          "name": "Gnehi Sylvain M.",
+          "number": 28,
+          "starter": false
+        },
+        {
+          "name": "Fofana Mouctar",
+          "number": 2,
+          "starter": false
+        },
+        {
+          "name": "Traore Ismael",
+          "number": 13,
+          "starter": false
+        }
+      ],
+      "coach": "Kouadjo Felix"
+    },
+    "officials": {
+      "commissioner": "Doumbia Seyan",
+      "referee": "Mudasiru Abdul Aziz",
+      "assistants": [
+        "Kone Lancine",
+        "Kone Sekou A."
+      ],
+      "fourthOfficial": "Kouame Abel Junior"
+    },
+    "sheetSource": "Feuille de match officielle LFP (Ligue 1, 8e journée, 06/12/2026, complexe sportif de Bingerville, 15h30), transmise par l’utilisateur."
+  },
+  "l1-j8-zoman-fc-yakro-fc": {
+    "date": "2026-12-05",
+    "time": "15:30",
+    "venue": "Complexe sportif de Bingerville",
+    "home": {
+      "players": [
+        {
+          "name": "Mamadou Sylla",
+          "number": 30,
+          "starter": true,
+          "goalkeeper": true
+        },
+        {
+          "name": "Hamed Marius Assoko",
+          "number": 4,
+          "starter": true,
+          "goalkeeper": true
+        },
+        {
+          "name": "Gaoussou Dosso",
+          "number": 13,
+          "starter": true
+        },
+        {
+          "name": "Guelableon Elisee",
+          "number": 17,
+          "starter": true
+        },
+        {
+          "name": "Kouadio Achille K.",
+          "number": 25,
+          "starter": true
+        },
+        {
+          "name": "Seydou Gnessian",
+          "number": 26,
+          "starter": true
+        },
+        {
+          "name": "Nabil Mory Latif",
+          "number": 8,
+          "starter": true
+        },
+        {
+          "name": "Romuald Carlos Koffi S.",
+          "number": 29,
+          "starter": true
+        },
+        {
+          "name": "Phamien Chris Blao",
+          "number": 6,
+          "starter": true
+        },
+        {
+          "name": "Madou Ange Junior",
+          "number": 28,
+          "starter": true
+        },
+        {
+          "name": "Vamoussa Bamba",
+          "number": 18,
+          "starter": true
+        },
+        {
+          "name": "Seydou Alison B.",
+          "number": 40,
+          "starter": false,
+          "goalkeeper": true
+        },
+        {
+          "name": "Fiacre Yvon Goze",
+          "number": 24,
+          "starter": false
+        },
+        {
+          "name": "Kouassi Yves N’dri",
+          "number": 22,
+          "starter": false
+        },
+        {
+          "name": "Mohamed Sangare",
+          "number": 31,
+          "starter": false
+        },
+        {
+          "name": "Droundje Yeregbe Joel",
+          "number": 27,
+          "starter": false
+        },
+        {
+          "name": "Tre Degrange Akowanou",
+          "number": 19,
+          "starter": false
+        },
+        {
+          "name": "Ahmed Traore",
+          "number": 16,
+          "starter": false
+        },
+        {
+          "name": "Bi Boti Herve Evan",
+          "number": 10,
+          "starter": false
+        },
+        {
+          "name": "Mohamed Gueu",
+          "number": 9,
+          "starter": false
+        }
+      ],
+      "coach": "Desire Djike"
+    },
+    "away": {
+      "players": [
+        {
+          "name": "Kone Zoumana",
+          "number": 16,
+          "starter": true,
+          "goalkeeper": true
+        },
+        {
+          "name": "N’goran Dimah",
+          "number": 6,
+          "starter": true,
+          "captain": true
+        },
+        {
+          "name": "Boubli Ange",
+          "number": 5,
+          "starter": true
+        },
+        {
+          "name": "Doumbia Mory",
+          "number": 7,
+          "starter": true
+        },
+        {
+          "name": "Gbakagnan Jonathan",
+          "number": 8,
+          "starter": true
+        },
+        {
+          "name": "Sougue Moustapha",
+          "number": 12,
+          "starter": true
+        },
+        {
+          "name": "Kone Verrati",
+          "number": 22,
+          "starter": true
+        },
+        {
+          "name": "Diarrassouba Cheick",
+          "number": 24,
+          "starter": true
+        },
+        {
+          "name": "Kone Aziz",
+          "number": 27,
+          "starter": true
+        },
+        {
+          "name": "Christian Akala Adahoun",
+          "number": 28,
+          "starter": true
+        },
+        {
+          "name": "De La Celle Jean",
+          "number": 29,
+          "starter": true
+        },
+        {
+          "name": "Konate Bouba",
+          "number": 1,
+          "starter": false,
+          "goalkeeper": true
+        },
+        {
+          "name": "Traore Daouda",
+          "number": 2,
+          "starter": false
+        },
+        {
+          "name": "Seedorf Asante",
+          "number": 10,
+          "starter": false
+        },
+        {
+          "name": "Sangare Daouda",
+          "number": 11,
+          "starter": false
+        },
+        {
+          "name": "Diallo Idrissa",
+          "number": 13,
+          "starter": false
+        },
+        {
+          "name": "N’guessan Elvis",
+          "number": 18,
+          "starter": false
+        },
+        {
+          "name": "Djibril Bastou",
+          "number": 21,
+          "starter": false
+        },
+        {
+          "name": "Kamagate Mory",
+          "number": 25,
+          "starter": false
+        },
+        {
+          "name": "Ousman Gidami",
+          "number": 26,
+          "starter": false
+        }
+      ],
+      "coach": "Bruno Rohart"
+    },
+    "officials": {
+      "commissioner": "Atacou Agathe",
+      "referee": "Gnoan Ahoua Jean",
+      "assistants": [
+        "Yeo Nanga Abel",
+        "Gnangoran Kouao Andre"
+      ],
+      "fourthOfficial": "Nahi Stephane"
+    },
+    "sheetSource": "Feuille de match officielle LFP (Ligue 1, 8e journée, 05/12/2026, complexe sportif de Bingerville, 15h30), transmise par l’utilisateur. Le capitanat de Zoman FC n’est pas indiqué ; Hamed Marius Assoko figure parmi les titulaires avec la mention « GK » comme sur la feuille."
   }
 }
