@@ -3148,8 +3148,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) — à confirmer. 8e journée, vendredi 4 décembre 2026 au complexe sportif de Bingerville (feuille de match officielle) ; buteurs non communiqués.',
-    scoreConfirmed: false,
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) ; score confirmé par l’AIP (« Ligue 1 (8e J) : l’ASEC Mimosas toujours en quête de repères après un nul face au Stade d’Abidjan », 7 décembre 2026). 8e journée, vendredi 4 décembre 2026 au complexe sportif de Bingerville (feuille de match officielle) ; buteurs non communiqués.',
   },
   {
     slug: 'l1-j8-ofc-adiake-stella-club',
@@ -3163,7 +3162,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 : Le Stella freiné dans son élan ») : l’OFC Adiaké ouvre le score, le Stella égalise sur penalty en seconde période ; buteurs non communiqués. Stade selon ami-sportif.com.',
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 : Le Stella freiné dans son élan ») : l’OFC Adiaké ouvre le score, le Stella égalise sur penalty en seconde période ; buteurs non communiqués ; score également confirmé par l’AIP (« Ligue 1 (8e J) : l’ASEC Mimosas toujours en quête de repères après un nul face au Stade d’Abidjan », 7 décembre 2026). Stade selon ami-sportif.com.',
   },
   {
     slug: 'l1-j8-zoman-fc-yakro-fc',
@@ -3177,8 +3176,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) — à confirmer. Stade selon ami-sportif.com.',
-    scoreConfirmed: false,
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) ; score confirmé par l’AIP (« Ligue 1 (8e J) : l’ASEC Mimosas toujours en quête de repères après un nul face au Stade d’Abidjan », 7 décembre 2026). Stade selon ami-sportif.com.',
   },
   {
     slug: 'l1-j8-asec-mimosas-stade-d-abidjan',
@@ -3192,8 +3190,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) — à confirmer. 8e journée, dimanche 6 décembre 2026 ; buteurs non communiqués. Stade selon ami-sportif.com. ASEC Mimosas recevant selon Footlive et la feuille de match officielle (ami-sportif.com présentait l’affiche Stade d’Abidjan – ASEC Mimosas).',
-    scoreConfirmed: false,
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) ; score confirmé par l’AIP (« Ligue 1 (8e J) : l’ASEC Mimosas toujours en quête de repères après un nul face au Stade d’Abidjan », 7 décembre 2026). 8e journée, dimanche 6 décembre 2026 ; buteurs non communiqués. Stade selon ami-sportif.com. ASEC Mimosas recevant selon Footlive et la feuille de match officielle (ami-sportif.com présentait l’affiche Stade d’Abidjan – ASEC Mimosas).',
   },
   {
     slug: 'l1-j8-co-korhogo-afad-plateau',
@@ -3207,8 +3204,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) — à confirmer. 8e journée, dimanche 6 décembre 2026 ; buteurs non communiqués. Stade selon ami-sportif.com.',
-    scoreConfirmed: false,
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) ; score confirmé par l’AIP (« Ligue 1 (8e J) : l’ASEC Mimosas toujours en quête de repères après un nul face au Stade d’Abidjan », 7 décembre 2026). 8e journée, dimanche 6 décembre 2026 ; buteurs non communiqués. Stade selon ami-sportif.com.',
   },
   {
     slug: 'l1-j8-sol-fc-bouake-fc',
@@ -3219,11 +3215,10 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     venue: 'CNTF de Bingerville',
     homeClub: 'SOL FC',
     awayClub: 'Bouaké FC',
-    homeScore: 0,
-    awayScore: 0,
-    events: [],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) — à confirmer. 8e journée, dimanche 6 décembre 2026 ; buteurs non communiqués. Stade selon ami-sportif.com.',
-    scoreConfirmed: false,
+    homeScore: 1,
+    awayScore: 2,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
+    source: 'Victoire 2-1 de Bouaké FC publiée par l’AIP (« Ligue 1 (8e J) : l’ASEC Mimosas toujours en quête de repères après un nul face au Stade d’Abidjan », 7 décembre 2026) et par Sport-Ivoire (« Football-Ligue Lonaci (8e jrnée) : … SOL FC 1-2 Bouaké FC ») ; Footlive donnait 0-0, score corrigé. 8e journée, dimanche 6 décembre 2026 ; buteurs non communiqués. Stade selon ami-sportif.com.',
   },
   {
     slug: 'l1-j8-fc-mouna-soa',
@@ -3237,8 +3232,21 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) — à confirmer. 8e journée, dimanche 6 décembre 2026 ; buteurs non communiqués. Stade selon ami-sportif.com.',
-    scoreConfirmed: false,
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) ; score confirmé par l’AIP (« Ligue 1 (8e J) : l’ASEC Mimosas toujours en quête de repères après un nul face au Stade d’Abidjan », 7 décembre 2026). 8e journée, dimanche 6 décembre 2026 ; buteurs non communiqués. Stade selon ami-sportif.com.',
+  },
+  {
+    slug: 'l1-j8-fc-san-pedro-isca-inova',
+    competitionId: 'comp-l1',
+    matchday: 8,
+    date: '2026-12-05',
+    time: '15:30',
+    venue: 'Stade Laurent Pokou, San Pedro',
+    homeClub: 'FC San Pedro',
+    awayClub: 'ISCA Inova',
+    homeScore: 1,
+    awayScore: 2,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
+    source: 'Score publié par l’AIP (« Ligue 1 (8e J) : l’ASEC Mimosas toujours en quête de repères après un nul face au Stade d’Abidjan », 7 décembre 2026) (l’ISCA « a réalisé une bonne opération à l’extérieur en battant le FC San Pedro (2-1) ») et par Sport-Ivoire (« FC San Pedro 1-2 ISCA »). 8e journée, samedi 5 décembre 2026 au stade Laurent Pokou (ami-sportif.com présentait l’affiche ISCA – FC San Pedro) ; buteurs non communiqués.',
   },
   {
     slug: 'd3-j1-ivoire-academie-espoir-de-koumassi',
@@ -3681,7 +3689,6 @@ const LIGUE1_J6_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 // (ami-sportif.com, 1er décembre 2026), date et heure non communiquées.
 const J8_NOTE = 'Ligue 1 LONACI 2026-2027, 8e journée (4-6 décembre 2026) — programme publié par ami-sportif.com (5 décembre 2026) et Footlive.'
 const LIGUE1_J8_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'ISCA Inova', away: 'FC San Pedro', date: '2026-12-05', time: '15:30', venue: 'Stade Laurent Pokou, San Pedro', note: `${J8_NOTE} Score non publié ; le match n’apparaît pas sur Footlive, report possible.` },
 ]
 
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
