@@ -3771,12 +3771,24 @@ const J8_NOTE = 'Ligue 1 LONACI 2026-2027, 8e journée (4-6 décembre 2026) — 
 const LIGUE1_J8_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 ]
 
+const J9_NOTE = 'Ligue 1 LONACI 2026-2027, 9e journée (12-13 décembre 2026) — programme publié par Footlive (10 décembre 2026) ; lieu non communiqué, susceptible de modifications.'
+const LIGUE1_J9_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
+  { home: 'AFAD Plateau', away: 'OFC Adiaké', date: '2026-12-12', time: '15:30', note: J9_NOTE },
+  { home: 'FC Mouna', away: 'ASEC Mimosas', date: '2026-12-12', time: '15:30', note: J9_NOTE },
+  { home: 'Bouaké FC', away: 'ES Agboville', date: '2026-12-13', time: '15:30', note: J9_NOTE },
+  { home: 'FC San Pedro', away: 'Yakro FC', date: '2026-12-13', time: '15:30', note: J9_NOTE },
+  { home: 'SOA', away: 'SOL FC', date: '2026-12-13', time: '15:30', note: J9_NOTE },
+  { home: 'Stella Club', away: 'Stade d’Abidjan', date: '2026-12-13', time: '15:30', note: J9_NOTE },
+  { home: 'US Tchologo', away: 'Zoman FC', date: '2026-12-13', time: '15:30', note: J9_NOTE },
+]
+
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE1_J2_PAIRINGS.map((f) => ({ ...f, matchday: 2 })),
   ...LIGUE1_J3_PAIRINGS.map((f) => ({ ...f, matchday: 3 })),
   ...LIGUE1_J4_PAIRINGS.map((f) => ({ ...f, matchday: 4 })),
   ...LIGUE1_J5_PAIRINGS.map((f) => ({ ...f, matchday: 5 })),
   ...LIGUE1_J8_PAIRINGS.map((f) => ({ ...f, matchday: 8 })),
+  ...LIGUE1_J9_PAIRINGS.map((f) => ({ ...f, matchday: 9 })),
   // Report officiel de toutes les rencontres des 6e et 7e journées (communiqué du
   // président de la LFP, Salif Bictogo, relayé par Supersport CI le 5 novembre 2026).
   ...LIGUE1_J6_PAIRINGS.map(({ date: _date, time: _time, ...f }) => ({
