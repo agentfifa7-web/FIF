@@ -3889,6 +3889,24 @@ const LIGUE2_J10: typeof LIGUE2_J1 = [
   { home: 'Denguélé FC', away: 'SC Gagnoa', detail: 'Poule A, « dernier match » de la journée selon ami-sportif.com (7 décembre 2026) ; date, heure et stade non communiqués.' },
 ]
 
+const L2_J11_NOTE = 'Ligue 2 2026-2027, 11e journée (11-14 décembre 2026) — programme publié par ami-sportif.com (11 décembre 2026) ; Atlantis FC – 2 Plateaux FC reporté à une date ultérieure.'
+const LIGUE2_J11: typeof LIGUE2_J1 = [
+  { home: 'FC OSA', away: 'Denguélé FC', date: '2026-12-11', time: '15:30', venue: 'Complexe sportif de Bingerville', detail: 'Poule A.' },
+  { home: 'AS Tanda', away: 'Don Koff FC', date: '2026-12-12', time: '15:30', venue: 'Centre national technique, Bingerville', detail: 'Poule A.' },
+  { home: 'AS Divo', away: 'Sirocco FC', date: '2026-12-12', time: '15:30', venue: 'Stade de Divo', detail: 'Poule A.' },
+  { home: 'CO Bouaflé', away: 'Lanfiara FC', date: '2026-12-12', time: '15:30', venue: 'Lycée scientifique, Yamoussoukro', detail: 'Poule A.' },
+  { home: 'SC Gagnoa', away: 'AS Athletic', date: '2026-12-13', time: '15:30', venue: 'Stade Biaka Boda, Gagnoa', detail: 'Poule A.' },
+  { home: 'Leader SC Marcory', away: 'JAC Angré', date: '2026-12-13', time: '15:30', venue: 'Stade Robert Champroux, Marcory', detail: 'Poule A.' },
+  { home: 'Africa Sports', away: 'Leader Foot', date: '2026-12-13', time: '18:00', venue: 'Stade Robert Champroux, Marcory', detail: 'Poule A.' },
+  { home: 'Agir FC', away: 'ESPI', date: '2026-12-12', time: '15:30', venue: 'Stade Biaka Boda, Gagnoa', detail: 'Poule B (Espoir de Saïoua – ESP Issia).' },
+  { home: 'Issia Wazy', away: 'Nour FC', date: '2026-12-13', time: '15:30', venue: 'Stade du Lycée scientifique, Yamoussoukro', detail: 'Poule B.' },
+  { home: 'WAC', away: 'JAC Zuénoula', date: '2026-12-13', time: '15:30', venue: 'Centre national technique, Bingerville', detail: 'Poule B.' },
+  { home: 'Séwé Sport', away: 'Siguilolo FC', date: '2026-12-13', time: '15:30', venue: 'Stade Auguste Denise, San Pedro', detail: 'Poule B.' },
+  { home: 'Racing Club Abidjan', away: 'ES Bingerville', date: '2026-12-14', time: '15:30', venue: 'Complexe sportif de Bingerville', detail: 'Poule B.' },
+  { home: 'LYS FC', away: 'RFC Aboisso', date: '2026-12-14', time: '15:30', venue: 'Centre national technique, Bingerville', detail: 'Poule B.' },
+  { home: 'Atlantis FC', away: '2 Plateaux FC', detail: 'Poule B. Match reporté à une date ultérieure (ami-sportif.com, 11 décembre 2026).' },
+]
+
 export const realLigue2UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE2_J1.map((f) => ({ ...f, matchday: 1, base: L2_J1_NOTE })),
   ...LIGUE2_J2.map((f) => ({ ...f, matchday: 2, base: L2_J2_NOTE })),
@@ -3899,6 +3917,7 @@ export const realLigue2UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE2_J8.map((f) => ({ ...f, matchday: 8, base: L2_J8_NOTE })),
   ...LIGUE2_J9.map((f) => ({ ...f, matchday: 9, base: L2_J9_NOTE })),
   ...LIGUE2_J10.map((f) => ({ ...f, matchday: 10, base: L2_J10_NOTE })),
+  ...LIGUE2_J11.map((f) => ({ ...f, matchday: 11, base: L2_J11_NOTE })),
 ].map(({ home, away, date, time, venue, detail, matchday, base }) => ({
   slug: `l2-j${matchday}-${slugify(home)}-${slugify(away)}`,
   competitionId: 'comp-l2',
