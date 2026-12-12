@@ -3328,6 +3328,34 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     scoreConfirmed: false,
   },
   {
+    slug: 'l1-j9-fc-mouna-asec-mimosas',
+    competitionId: 'comp-l1',
+    matchday: 9,
+    date: '2026-12-12',
+    time: '15:30',
+    venue: 'Stade Olympique Alassane Ouattara (Ebimpé)',
+    homeClub: 'FC Mouna',
+    awayClub: 'ASEC Mimosas',
+    homeScore: 0,
+    awayScore: 1,
+    events: [{ minute: 80, type: 'goal', team: 'away', player: 'Atté Youssifou' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 : L’ASEC fait sauter le verrou de Mouna en fin de match », 12 décembre 2026) : but d’Atté Youssifou à la 80e minute. Stade selon Supersport CI.',
+  },
+  {
+    slug: 'l1-j9-afad-plateau-ofc-adiake',
+    competitionId: 'comp-l1',
+    matchday: 9,
+    date: '2026-12-12',
+    time: '15:30',
+    venue: 'Complexe sportif de Bingerville',
+    homeClub: 'AFAD Plateau',
+    awayClub: 'OFC Adiaké',
+    homeScore: 1,
+    awayScore: 1,
+    events: [{ minute: 37, type: 'goal', team: 'away', player: 'Amondji Tanon André' }, { minute: 45, type: 'goal', team: 'home', player: 'Traoré Sidiki' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 : L’AFAD arrache le nul face à l’OFC Adiaké », 12 décembre 2026) : Amondji Tanon André ouvre le score pour l’OFC Adiaké à la 37e, Traoré Sidiki égalise pour l’AFAD à la 45e+4.',
+  },
+  {
     slug: 'd3-j1-ivoire-academie-espoir-de-koumassi',
     competitionId: 'comp-d3',
     matchday: 1,
@@ -3772,8 +3800,6 @@ const LIGUE1_J8_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 
 const J9_NOTE = 'Ligue 1 LONACI 2026-2027, 9e journée (12-13 décembre 2026) — programme publié par Footlive (10 décembre 2026) et Supersport CI (12 décembre 2026, lieux et rencontre ISCA – CO Korhogo) ; susceptible de modifications.'
 const LIGUE1_J9_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'AFAD Plateau', away: 'OFC Adiaké', date: '2026-12-12', time: '15:30', venue: 'Bingerville', note: J9_NOTE },
-  { home: 'FC Mouna', away: 'ASEC Mimosas', date: '2026-12-12', time: '15:30', venue: 'Stade Olympique Alassane Ouattara (Ebimpé)', note: J9_NOTE },
   { home: 'Bouaké FC', away: 'ES Agboville', date: '2026-12-13', time: '15:30', note: J9_NOTE },
   { home: 'FC San Pedro', away: 'Yakro FC', date: '2026-12-13', time: '15:30', venue: 'San Pedro', note: J9_NOTE },
   { home: 'SOA', away: 'SOL FC', date: '2026-12-13', time: '15:30', venue: 'Yamoussoukro', note: J9_NOTE },
