@@ -3259,9 +3259,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'FC OSA',
     homeScore: 1,
     awayScore: 0,
-    events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par une seule source (ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports enchaîne et s’installe dans le haut du classement », 7 décembre 2026)) — à confirmer. Poule A, 10e journée. Dimanche 6 décembre 2026 ; deuxième victoire consécutive des Aiglons, 4e avec 16 points. Buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ type: 'goal', team: 'home', player: 'Yohou Boris' }],
+    source: 'ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports enchaîne et s’installe dans le haut du classement », 7 décembre 2026) et Supersport CI (« Ligue 2 (11e journée) : Leader, l’Africa veut poursuivre sa remontée », 12 décembre 2026 : Yohou Boris, « auteur de l’unique but contre OSA »). Poule A, 10e journée, dimanche 6 décembre 2026 ; minute du but non communiquée.',
   },
   {
     slug: 'l2-j10-jac-angre-lanfiara-fc',
