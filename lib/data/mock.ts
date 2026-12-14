@@ -3401,34 +3401,6 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     scoreConfirmed: false,
   },
   {
-    slug: 'l1-j9-bouake-fc-es-agboville',
-    competitionId: 'comp-l1',
-    matchday: 9,
-    date: '2026-12-13',
-    time: '15:30',
-    homeClub: 'Bouaké FC',
-    awayClub: 'ES Agboville',
-    homeScore: 0,
-    awayScore: 0,
-    events: [],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 13 décembre 2026) — à confirmer. 9e journée ; buteurs non communiqués.',
-    scoreConfirmed: false,
-  },
-  {
-    slug: 'l1-j9-us-tchologo-zoman-fc',
-    competitionId: 'comp-l1',
-    matchday: 9,
-    date: '2026-12-13',
-    time: '15:30',
-    homeClub: 'US Tchologo',
-    awayClub: 'Zoman FC',
-    homeScore: 0,
-    awayScore: 0,
-    events: [],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 13 décembre 2026) — à confirmer. 9e journée ; buteurs non communiqués.',
-    scoreConfirmed: false,
-  },
-  {
     slug: 'l2-j11-africa-sports-leader-foot',
     competitionId: 'comp-l2',
     matchday: 11,
@@ -3904,6 +3876,8 @@ const LIGUE1_J8_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 const J9_NOTE = 'Ligue 1 LONACI 2026-2027, 9e journée (12-13 décembre 2026) — programme publié par Footlive (10 décembre 2026) et Supersport CI (12 décembre 2026, lieux et rencontre ISCA – CO Korhogo) ; susceptible de modifications.'
 const LIGUE1_J9_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
   { home: 'ISCA Inova', away: 'CO Korhogo', date: '2026-12-13', time: '15:30', venue: 'Bingerville', note: J9_NOTE },
+  { home: 'Bouaké FC', away: 'ES Agboville', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre aurait été reportée (avant-match DailySports du 13 décembre 2026, cité par un résumé de recherche ; match absent du programme de Supersport CI) — nouvelle date non communiquée, à vérifier.` },
+  { home: 'US Tchologo', away: 'Zoman FC', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre aurait été reportée (avant-match DailySports du 13 décembre 2026, cité par un résumé de recherche ; match absent du programme de Supersport CI) — nouvelle date non communiquée, à vérifier.` },
 ]
 
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
