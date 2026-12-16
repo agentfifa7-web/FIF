@@ -3382,7 +3382,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 13 décembre 2026) — à confirmer. 9e journée, stade selon Supersport CI ; buteurs non communiqués.',
+    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 13 décembre 2026) — à confirmer. 9e journée, stade selon Supersport CI ; le match nul est confirmé par le classement de Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026) (SOA 14 points, SOL FC 10 points), le score exact reste à confirmer ; buteurs non communiqués.',
     scoreConfirmed: false,
   },
   {
@@ -3397,8 +3397,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 13 décembre 2026) — à confirmer. 9e journée, stade selon Supersport CI ; buteurs non communiqués.',
-    scoreConfirmed: false,
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026) : le Stella prend la tête avec 16 points. Stade selon Supersport CI ; buteurs non communiqués.',
   },
   {
     slug: 'l2-j11-africa-sports-leader-foot',
@@ -3875,9 +3874,9 @@ const LIGUE1_J8_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 
 const J9_NOTE = 'Ligue 1 LONACI 2026-2027, 9e journée (12-13 décembre 2026) — programme publié par Footlive (10 décembre 2026) et Supersport CI (12 décembre 2026, lieux et rencontre ISCA – CO Korhogo) ; susceptible de modifications.'
 const LIGUE1_J9_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'ISCA Inova', away: 'CO Korhogo', date: '2026-12-13', time: '15:30', venue: 'Bingerville', note: J9_NOTE },
-  { home: 'Bouaké FC', away: 'ES Agboville', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre aurait été reportée (avant-match DailySports du 13 décembre 2026, cité par un résumé de recherche ; match absent du programme de Supersport CI) — nouvelle date non communiquée, à vérifier.` },
-  { home: 'US Tchologo', away: 'Zoman FC', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre aurait été reportée (avant-match DailySports du 13 décembre 2026, cité par un résumé de recherche ; match absent du programme de Supersport CI) — nouvelle date non communiquée, à vérifier.` },
+  { home: 'ISCA Inova', away: 'CO Korhogo', date: '2026-12-13', time: '15:30', venue: 'Bingerville', note: `${J9_NOTE} D’après le classement de Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026), l’ISCA (14 points) a remporté ce match et le CO Korhogo reste à 8 points ; score non communiqué.` },
+  { home: 'Bouaké FC', away: 'ES Agboville', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre a été reportée (Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026), qui la cite parmi « les deux rencontres reportées de cette 9e journée ») — nouvelle date non communiquée.` },
+  { home: 'US Tchologo', away: 'Zoman FC', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre a été reportée (Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026), qui la cite parmi « les deux rencontres reportées de cette 9e journée ») — nouvelle date non communiquée.` },
 ]
 
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
