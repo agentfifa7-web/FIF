@@ -3430,6 +3430,21 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     scoreConfirmed: false,
   },
   {
+    slug: 'l1-j9-isca-inova-co-korhogo',
+    competitionId: 'comp-l1',
+    matchday: 9,
+    date: '2026-12-13',
+    time: '15:30',
+    venue: 'Bingerville',
+    homeClub: 'ISCA Inova',
+    awayClub: 'CO Korhogo',
+    homeScore: 2,
+    awayScore: 1,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
+    source: 'Score donné par une seule source (Footlive, page de l’ISCA, 16 décembre 2026) — à confirmer. La victoire de l’ISCA est corroborée par le classement de Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026 : ISCA 14 points, CO Korhogo 8). Stade selon Supersport CI ; buteurs non communiqués.',
+    scoreConfirmed: false,
+  },
+  {
     slug: 'd3-j1-ivoire-academie-espoir-de-koumassi',
     competitionId: 'comp-d3',
     matchday: 1,
@@ -3874,7 +3889,6 @@ const LIGUE1_J8_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 
 const J9_NOTE = 'Ligue 1 LONACI 2026-2027, 9e journée (12-13 décembre 2026) — programme publié par Footlive (10 décembre 2026) et Supersport CI (12 décembre 2026, lieux et rencontre ISCA – CO Korhogo) ; susceptible de modifications.'
 const LIGUE1_J9_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'ISCA Inova', away: 'CO Korhogo', date: '2026-12-13', time: '15:30', venue: 'Bingerville', note: `${J9_NOTE} D’après le classement de Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026), l’ISCA (14 points) a remporté ce match et le CO Korhogo reste à 8 points ; score non communiqué.` },
   { home: 'Bouaké FC', away: 'ES Agboville', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre a été reportée (Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026), qui la cite parmi « les deux rencontres reportées de cette 9e journée ») — nouvelle date non communiquée.` },
   { home: 'US Tchologo', away: 'Zoman FC', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre a été reportée (Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026), qui la cite parmi « les deux rencontres reportées de cette 9e journée ») — nouvelle date non communiquée.` },
 ]
