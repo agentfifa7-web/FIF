@@ -3445,6 +3445,20 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     scoreConfirmed: false,
   },
   {
+    slug: 'l1-j10-sol-fc-asec-mimosas',
+    competitionId: 'comp-l1',
+    matchday: 10,
+    date: '2026-12-18',
+    time: '15:30',
+    venue: 'Complexe sportif de Bingerville',
+    homeClub: 'SOL FC',
+    awayClub: 'ASEC Mimosas',
+    homeScore: 0,
+    awayScore: 3,
+    events: [{ minute: 14, type: 'goal', team: 'away', player: 'Kouyaté Ben Guel' }, { minute: 58, type: 'goal', team: 'away', player: 'Amany N’Doua' }, { minute: 86, type: 'goal', team: 'away', player: 'Kouyaté Ben Guel' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 (10e journée) : L’ASEC sans pitié pour le SOL FC », 18 décembre 2026) : Kouyaté Ben Guel (14e, 86e) et Amany N’Doua (58e). Stade selon Supersport CI.',
+  },
+  {
     slug: 'd3-j1-ivoire-academie-espoir-de-koumassi',
     competitionId: 'comp-d3',
     matchday: 1,
@@ -3893,16 +3907,15 @@ const LIGUE1_J9_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
   { home: 'US Tchologo', away: 'Zoman FC', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre a été reportée (Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026), qui la cite parmi « les deux rencontres reportées de cette 9e journée ») — nouvelle date non communiquée.` },
 ]
 
-const J10_NOTE = 'Ligue 1 LONACI 2026-2027, 10e journée (18-20 décembre 2026) — programme publié par Footlive (18 décembre 2026) ; ES Agboville – SOA à Ebimpé selon Supersport CI (« Ligue 1 (10e journée) : Agboville, la SOA veut marcher sur Ebimpé », 18 décembre 2026) ; lieux non communiqués pour les autres rencontres, susceptible de modifications.'
+const J10_NOTE = 'Ligue 1 LONACI 2026-2027, 10e journée (18-20 décembre 2026) — programme publié par Footlive (18 décembre 2026) ; ES Agboville – SOA à Ebimpé selon Supersport CI (« Ligue 1 (10e journée) : Agboville, la SOA veut marcher sur Ebimpé », 18 décembre 2026) ; Stella – Mouna, ISCA – OFC Adiaké, Stade d’Abidjan – AFAD et Yakro – Tchologo (16h) : lieux et horaires selon ami-sportif.com (« Ligue 1 Lonaci 2026 : le Stella Club veut conforter son fauteuil de leader lors de la 10e journée », 18 décembre 2026) ; susceptible de modifications.'
 const LIGUE1_J10_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'SOL FC', away: 'ASEC Mimosas', date: '2026-12-18', time: '15:30', note: J10_NOTE },
   { home: 'ES Agboville', away: 'SOA', date: '2026-12-19', time: '15:30', venue: 'Stade Olympique Alassane Ouattara (Ebimpé)', note: J10_NOTE },
-  { home: 'Stella Club', away: 'FC Mouna', date: '2026-12-19', time: '15:30', note: J10_NOTE },
+  { home: 'Stella Club', away: 'FC Mouna', date: '2026-12-19', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J10_NOTE },
   { home: 'FC San Pedro', away: 'CO Korhogo', date: '2026-12-20', time: '15:30', note: J10_NOTE },
-  { home: 'Stade d’Abidjan', away: 'AFAD Plateau', date: '2026-12-20', time: '15:30', note: J10_NOTE },
-  { home: 'Yakro FC', away: 'US Tchologo', date: '2026-12-20', time: '15:30', note: J10_NOTE },
+  { home: 'Stade d’Abidjan', away: 'AFAD Plateau', date: '2026-12-20', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J10_NOTE },
+  { home: 'Yakro FC', away: 'US Tchologo', date: '2026-12-20', time: '16:00', venue: 'Stade Charles Konan Banny, Yamoussoukro', note: J10_NOTE },
   { home: 'Zoman FC', away: 'Bouaké FC', date: '2026-12-20', time: '15:30', note: J10_NOTE },
-  { home: 'ISCA Inova', away: 'OFC Adiaké', note: `${J10_NOTE} Rencontre citée par Supersport CI (18 décembre 2026) mais absente du programme de Footlive : date, heure et lieu non communiqués.` },
+  { home: 'ISCA Inova', away: 'OFC Adiaké', date: '2026-12-20', time: '15:30', venue: 'Centre technique national, Bingerville', note: J10_NOTE },
 ]
 
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
