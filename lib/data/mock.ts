@@ -3893,6 +3893,18 @@ const LIGUE1_J9_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
   { home: 'US Tchologo', away: 'Zoman FC', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre a été reportée (Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026), qui la cite parmi « les deux rencontres reportées de cette 9e journée ») — nouvelle date non communiquée.` },
 ]
 
+const J10_NOTE = 'Ligue 1 LONACI 2026-2027, 10e journée (18-20 décembre 2026) — programme publié par Footlive (18 décembre 2026) ; ES Agboville – SOA à Ebimpé selon Supersport CI (« Ligue 1 (10e journée) : Agboville, la SOA veut marcher sur Ebimpé », 18 décembre 2026) ; lieux non communiqués pour les autres rencontres, susceptible de modifications.'
+const LIGUE1_J10_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
+  { home: 'SOL FC', away: 'ASEC Mimosas', date: '2026-12-18', time: '15:30', note: J10_NOTE },
+  { home: 'ES Agboville', away: 'SOA', date: '2026-12-19', time: '15:30', venue: 'Stade Olympique Alassane Ouattara (Ebimpé)', note: J10_NOTE },
+  { home: 'Stella Club', away: 'FC Mouna', date: '2026-12-19', time: '15:30', note: J10_NOTE },
+  { home: 'FC San Pedro', away: 'CO Korhogo', date: '2026-12-20', time: '15:30', note: J10_NOTE },
+  { home: 'Stade d’Abidjan', away: 'AFAD Plateau', date: '2026-12-20', time: '15:30', note: J10_NOTE },
+  { home: 'Yakro FC', away: 'US Tchologo', date: '2026-12-20', time: '15:30', note: J10_NOTE },
+  { home: 'Zoman FC', away: 'Bouaké FC', date: '2026-12-20', time: '15:30', note: J10_NOTE },
+  { home: 'ISCA Inova', away: 'OFC Adiaké', note: `${J10_NOTE} Rencontre citée par Supersport CI (18 décembre 2026) mais absente du programme de Footlive : date, heure et lieu non communiqués.` },
+]
+
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE1_J2_PAIRINGS.map((f) => ({ ...f, matchday: 2 })),
   ...LIGUE1_J3_PAIRINGS.map((f) => ({ ...f, matchday: 3 })),
@@ -3900,6 +3912,7 @@ export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE1_J5_PAIRINGS.map((f) => ({ ...f, matchday: 5 })),
   ...LIGUE1_J8_PAIRINGS.map((f) => ({ ...f, matchday: 8 })),
   ...LIGUE1_J9_PAIRINGS.map((f) => ({ ...f, matchday: 9 })),
+  ...LIGUE1_J10_PAIRINGS.map((f) => ({ ...f, matchday: 10 })),
   // Report officiel de toutes les rencontres des 6e et 7e journées (communiqué du
   // président de la LFP, Salif Bictogo, relayé par Supersport CI le 5 novembre 2026).
   ...LIGUE1_J6_PAIRINGS.map(({ date: _date, time: _time, ...f }) => ({
