@@ -4042,6 +4042,12 @@ const LIGUE2_J11: typeof LIGUE2_J1 = [
   { home: 'Atlantis FC', away: '2 Plateaux FC', detail: 'Poule B. Match reporté à une date ultérieure (ami-sportif.com, 11 décembre 2026).' },
 ]
 
+const L2_J12_NOTE = 'Ligue 2 2026-2027, 12e et avant-dernière journée de la phase aller (week-end du 19-20 décembre 2026) — affiches annoncées par Supersport CI (« Ligue 2 (12e journée) : Don Koff – Africa : ce sera chaud au pied de la Basilique », 19 décembre 2026) ; heure non communiquée, programme complet non publié.'
+const LIGUE2_J12: typeof LIGUE2_J1 = [
+  { home: 'Don Koff FC', away: 'Africa Sports', date: '2026-12-20', venue: 'Stade Charles Konan Banny, Yamoussoukro', detail: 'Poule A.' },
+  { home: 'Siguilolo FC', away: 'Racing Club Abidjan', date: '2026-12-20', venue: 'Stade de la Paix, Bouaké', detail: 'Poule B.' },
+]
+
 export const realLigue2UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE2_J1.map((f) => ({ ...f, matchday: 1, base: L2_J1_NOTE })),
   ...LIGUE2_J2.map((f) => ({ ...f, matchday: 2, base: L2_J2_NOTE })),
@@ -4053,6 +4059,7 @@ export const realLigue2UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE2_J9.map((f) => ({ ...f, matchday: 9, base: L2_J9_NOTE })),
   ...LIGUE2_J10.map((f) => ({ ...f, matchday: 10, base: L2_J10_NOTE })),
   ...LIGUE2_J11.map((f) => ({ ...f, matchday: 11, base: L2_J11_NOTE })),
+  ...LIGUE2_J12.map((f) => ({ ...f, matchday: 12, base: L2_J12_NOTE })),
 ].map(({ home, away, date, time, venue, detail, matchday, base }) => ({
   slug: `l2-j${matchday}-${slugify(home)}-${slugify(away)}`,
   competitionId: 'comp-l2',
