@@ -3459,6 +3459,34 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 (10e journée) : L’ASEC sans pitié pour le SOL FC », 18 décembre 2026) : Kouyaté Ben Guel (14e, 86e) et Amany N’Doua (58e). Stade selon Supersport CI.',
   },
   {
+    slug: 'l1-j10-es-agboville-soa',
+    competitionId: 'comp-l1',
+    matchday: 10,
+    date: '2026-12-19',
+    time: '15:30',
+    venue: 'Stade Olympique Alassane Ouattara (Ebimpé)',
+    homeClub: 'ES Agboville',
+    awayClub: 'SOA',
+    homeScore: 1,
+    awayScore: 3,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 (10e journée) : La SOA reprend les commandes, Mouna surprend le Stella », 19 décembre 2026). La SOA reprend la tête avec 17 points. Stade selon Supersport CI. Buteurs non communiqués.',
+  },
+  {
+    slug: 'l1-j10-stella-club-fc-mouna',
+    competitionId: 'comp-l1',
+    matchday: 10,
+    date: '2026-12-19',
+    time: '15:30',
+    venue: 'Complexe sportif de Bingerville',
+    homeClub: 'Stella Club',
+    awayClub: 'FC Mouna',
+    homeScore: 2,
+    awayScore: 4,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 (10e journée) : La SOA reprend les commandes, Mouna surprend le Stella », 19 décembre 2026). Le FC Mouna rejoint le Stella à 16 points. Stade selon ami-sportif.com. Buteurs non communiqués.',
+  },
+  {
     slug: 'd3-j1-ivoire-academie-espoir-de-koumassi',
     competitionId: 'comp-d3',
     matchday: 1,
@@ -3909,8 +3937,6 @@ const LIGUE1_J9_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 
 const J10_NOTE = 'Ligue 1 LONACI 2026-2027, 10e journée (18-20 décembre 2026) — programme publié par Footlive (18 décembre 2026) ; ES Agboville – SOA à Ebimpé selon Supersport CI (« Ligue 1 (10e journée) : Agboville, la SOA veut marcher sur Ebimpé », 18 décembre 2026) ; Stella – Mouna, ISCA – OFC Adiaké, Stade d’Abidjan – AFAD et Yakro – Tchologo (16h) : lieux et horaires selon ami-sportif.com (« Ligue 1 Lonaci 2026 : le Stella Club veut conforter son fauteuil de leader lors de la 10e journée », 18 décembre 2026) ; susceptible de modifications.'
 const LIGUE1_J10_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'ES Agboville', away: 'SOA', date: '2026-12-19', time: '15:30', venue: 'Stade Olympique Alassane Ouattara (Ebimpé)', note: J10_NOTE },
-  { home: 'Stella Club', away: 'FC Mouna', date: '2026-12-19', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J10_NOTE },
   { home: 'FC San Pedro', away: 'CO Korhogo', date: '2026-12-20', time: '15:30', note: J10_NOTE },
   { home: 'Stade d’Abidjan', away: 'AFAD Plateau', date: '2026-12-20', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J10_NOTE },
   { home: 'Yakro FC', away: 'US Tchologo', date: '2026-12-20', time: '16:00', venue: 'Stade Charles Konan Banny, Yamoussoukro', note: J10_NOTE },
