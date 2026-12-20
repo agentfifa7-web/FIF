@@ -3526,8 +3526,21 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'AFAD Plateau',
     homeScore: 1,
     awayScore: 2,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 20 décembre 2026) — à confirmer. 10e journée ; buteurs non communiqués.',
+    events: [{ minute: 2, type: 'goal', team: 'away', player: 'Jarju Kalilu' }, { minute: 8, type: 'goal', team: 'away', player: 'Touré Mohamed Junior' }, { minute: 80, type: 'goal', team: 'home', player: 'Fadir Segodo Idriss' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 (10e journée) : Le Stade s’enfonce », 20 décembre 2026) : Jarju Kalilu (2e) et Touré Mohamed Junior (8e) pour l’AFAD, Fadir Segodo Idriss (80e) pour le Stade d’Abidjan.',
+  },
+  {
+    slug: 'l2-j12-don-koff-fc-africa-sports',
+    competitionId: 'comp-l2',
+    matchday: 12,
+    date: '2026-12-20',
+    venue: 'Stade du Lycée scientifique, Yamoussoukro',
+    homeClub: 'Don Koff FC',
+    awayClub: 'Africa Sports',
+    homeScore: 1,
+    awayScore: 1,
+    events: [{ minute: 8, type: 'goal', team: 'away', player: 'Zébéyoux Emmanuel' }, { type: 'goal', team: 'home' }],
+    source: 'Score publié par une seule source (Supersport CI, « Ligue 2 (12e journée) : L’Africa Sports freiné par Don Koff FC », 20 décembre 2026) — à confirmer. Poule A ; Zébéyoux Emmanuel ouvre le score pour l’Africa à la 8e minute, buteur de Don Koff non communiqué. Stade selon ce compte rendu (l’avant-match annonçait le stade Charles Konan Banny).',
     scoreConfirmed: false,
   },
   {
@@ -4111,7 +4124,6 @@ const LIGUE2_J11: typeof LIGUE2_J1 = [
 
 const L2_J12_NOTE = 'Ligue 2 2026-2027, 12e et avant-dernière journée de la phase aller (week-end du 19-20 décembre 2026) — affiches annoncées par Supersport CI (« Ligue 2 (12e journée) : Don Koff – Africa : ce sera chaud au pied de la Basilique », 19 décembre 2026) ; heure non communiquée, programme complet non publié.'
 const LIGUE2_J12: typeof LIGUE2_J1 = [
-  { home: 'Don Koff FC', away: 'Africa Sports', date: '2026-12-20', venue: 'Stade Charles Konan Banny, Yamoussoukro', detail: 'Poule A.' },
   { home: 'Siguilolo FC', away: 'Racing Club Abidjan', date: '2026-12-20', venue: 'Stade de la Paix, Bouaké', detail: 'Poule B.' },
 ]
 
