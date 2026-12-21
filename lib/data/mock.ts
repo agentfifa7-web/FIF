@@ -3495,10 +3495,10 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     venue: 'Stade Charles Konan Banny, Yamoussoukro',
     homeClub: 'Yakro FC',
     awayClub: 'US Tchologo',
-    homeScore: 2,
+    homeScore: 3,
     awayScore: 1,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 20 décembre 2026) — à confirmer. 10e journée ; buteurs non communiqués.',
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
+    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne) — à confirmer. Footlive affichait 2-1 le 20 décembre au soir, corrigé en 3-1 le 21 décembre. 10e journée ; buteurs non communiqués.',
     scoreConfirmed: false,
   },
   {
@@ -3541,6 +3541,21 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayScore: 1,
     events: [{ minute: 8, type: 'goal', team: 'away', player: 'Zébéyoux Emmanuel' }, { type: 'goal', team: 'home' }],
     source: 'Score publié par une seule source (Supersport CI, « Ligue 2 (12e journée) : L’Africa Sports freiné par Don Koff FC », 20 décembre 2026) — à confirmer. Poule A ; Zébéyoux Emmanuel ouvre le score pour l’Africa à la 8e minute, buteur de Don Koff non communiqué. Stade selon ce compte rendu (l’avant-match annonçait le stade Charles Konan Banny).',
+    scoreConfirmed: false,
+  },
+  {
+    slug: 'l1-j10-isca-inova-ofc-adiake',
+    competitionId: 'comp-l1',
+    matchday: 10,
+    date: '2026-12-20',
+    time: '15:30',
+    venue: 'Centre technique national, Bingerville',
+    homeClub: 'ISCA Inova',
+    awayClub: 'OFC Adiaké',
+    homeScore: 0,
+    awayScore: 1,
+    events: [{ type: 'goal', team: 'away' }],
+    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 21 décembre 2026) — à confirmer. 10e journée ; stade selon ami-sportif.com ; buteur non communiqué.',
     scoreConfirmed: false,
   },
   {
@@ -3995,7 +4010,6 @@ const LIGUE1_J9_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 const J10_NOTE = 'Ligue 1 LONACI 2026-2027, 10e journée (18-20 décembre 2026) — programme publié par Footlive (18 décembre 2026) ; ES Agboville – SOA à Ebimpé selon Supersport CI (« Ligue 1 (10e journée) : Agboville, la SOA veut marcher sur Ebimpé », 18 décembre 2026) ; Stella – Mouna, ISCA – OFC Adiaké, Stade d’Abidjan – AFAD et Yakro – Tchologo (16h) : lieux et horaires selon ami-sportif.com (« Ligue 1 Lonaci 2026 : le Stella Club veut conforter son fauteuil de leader lors de la 10e journée », 18 décembre 2026) ; susceptible de modifications.'
 const LIGUE1_J10_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
   { home: 'Zoman FC', away: 'Bouaké FC', date: '2026-12-20', time: '15:30', note: `${J10_NOTE} Footlive affiche 0-0 le 20 décembre ; non repris tant qu’une autre source ne l’a pas confirmé (Footlive avait déjà affiché des 0-0 pour des matchs reportés).` },
-  { home: 'ISCA Inova', away: 'OFC Adiaké', date: '2026-12-20', time: '15:30', venue: 'Centre technique national, Bingerville', note: J10_NOTE },
 ]
 
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
