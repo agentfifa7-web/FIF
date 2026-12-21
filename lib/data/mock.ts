@@ -3469,8 +3469,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'SOA',
     homeScore: 1,
     awayScore: 3,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 (10e journée) : La SOA reprend les commandes, Mouna surprend le Stella », 19 décembre 2026). La SOA reprend la tête avec 17 points. Stade selon Supersport CI. Buteurs non communiqués.',
+    events: [{ type: 'goal', team: 'home' }, { minute: 74, type: 'goal', team: 'away', player: 'Idriss Traoré', assist: 'Marc Gbao' }, { type: 'goal', team: 'away', player: 'Mamadou Sidibé', assist: 'Marc Gbao' }, { minute: 95, type: 'goal', team: 'away', player: 'Diakité Siaka' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 (10e journée) : La SOA reprend les commandes, Mouna surprend le Stella », 19 décembre 2026). La SOA reprend la tête avec 17 points. Stade selon Supersport CI. Buteurs selon ami-sportif.com (« Ligue 1 ivoirienne : la SOA reprend le fauteuil de leader, Yamoussoukro FC reste dans le sillage », 21 décembre 2026) : l’ES Agboville mène à la pause (buteur non communiqué), Idriss Traoré égalise (74e, passe de Marc Gbao), Mamadou Sidibé donne l’avantage de la tête sur corner de Marc Gbao (minute non communiquée), Diakité Siaka scelle le score (90e+5).',
   },
   {
     slug: 'l1-j10-stella-club-fc-mouna',
@@ -3498,7 +3498,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne) — à confirmer. Footlive affichait 2-1 le 20 décembre au soir, corrigé en 3-1 le 21 décembre. 10e journée ; buteurs non communiqués.',
+    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne) — à confirmer. Footlive affichait 2-1 le 20 décembre au soir, corrigé en 3-1 le 21 décembre. La victoire de Yakro FC est corroborée par ami-sportif.com (« Ligue 1 ivoirienne : la SOA reprend le fauteuil de leader, Yamoussoukro FC reste dans le sillage », 21 décembre 2026) (Yakro FC à 16 points). 10e journée ; buteurs non communiqués.',
     scoreConfirmed: false,
   },
   {
