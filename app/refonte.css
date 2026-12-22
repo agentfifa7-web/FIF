@@ -18,6 +18,7 @@
   --fif-orange-hover: #C95713;
   --fif-orange-text: #B4500F; /* orange lisible sur blanc (≥ 4,8:1) */
   --fif-orange-50: #FFF0E6;
+  --fif-orange-on-dark: #F08A45; /* orange lisible sur vert profond (5,1:1) */
   --gray-0: #FFFFFF;
   --gray-50: #F5F7F5;
   --gray-100: #EEF1EE;
@@ -45,11 +46,11 @@
 h1, h2, h3, h4 { font-weight: 800; letter-spacing: -.025em; line-height: 1.08; }
 h3 { letter-spacing: -.015em; line-height: 1.2; }
 body { -webkit-font-smoothing: antialiased; }
-::selection { background: var(--fif-orange); color: #fff; }
+::selection { background: var(--fif-orange); color: var(--gray-900); }
 
-/* Boutons : orange réservé aux actions, texte blanc */
-.button-primary, .button.button-primary { background: var(--fif-orange) !important; color: #fff !important; box-shadow: 0 6px 18px rgba(232,117,36,.28); }
-.button-primary:hover { background: var(--fif-orange-hover) !important; box-shadow: 0 10px 24px rgba(201,87,19,.34); }
+/* Boutons : orange réservé aux actions, texte noir élégant (contraste 5,5:1) */
+.button-primary, .button.button-primary { background: var(--fif-orange) !important; color: var(--gray-900) !important; box-shadow: 0 6px 18px rgba(232,117,36,.28); }
+.button-primary:hover { background: var(--fif-orange-on-dark) !important; box-shadow: 0 10px 24px rgba(201,87,19,.34); }
 .button, .button-outline { transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease); }
 .button:hover, .button-outline:hover { transform: translateY(-2px); }
 .button-secondary { background: var(--fif-green-600); }
@@ -108,11 +109,11 @@ body { -webkit-font-smoothing: antialiased; }
 .sf { background: var(--fif-green-950); color: #E7F3EC; position: relative; }
 .sf::before { content: ''; display: block; height: 4px; background: linear-gradient(90deg, var(--fif-orange) 0 33.3%, #fff 33.3% 66.6%, var(--fif-green-600) 66.6%); }
 .sf p, .sf-cols a, .sf-bottom a { color: rgba(255,255,255,.74); }
-.sf-cols b { color: var(--fif-orange); letter-spacing: .06em; text-transform: uppercase; font-size: 12.5px; }
+.sf-cols b { color: var(--fif-orange-on-dark); letter-spacing: .06em; text-transform: uppercase; font-size: 12.5px; }
 .sf-cols a { transition: color .2s var(--ease), transform .2s var(--ease); }
 .sf-cols a:hover, .sf-bottom a:hover { color: #fff; text-decoration: none; transform: translateX(3px); }
 .sf-app { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); }
-.sf-socials a:hover { background: var(--fif-orange); border-color: var(--fif-orange); color: #fff; }
+.sf-socials a:hover { background: var(--fif-orange); border-color: var(--fif-orange); color: var(--gray-900); }
 .sf-bottom { color: rgba(255,255,255,.6); }
 
 /* Couleurs résiduelles : plus de bleu ni de jaune */
@@ -161,6 +162,7 @@ body { -webkit-font-smoothing: antialiased; }
 .page-hero.tone-forest { background: linear-gradient(135deg, var(--fif-green-950) 0%, var(--fif-green-900) 60%, var(--fif-green-600) 140%) !important; }
 .page-hero.tone-forest::before { background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); }
 .page-hero.tone-forest .page-hero-meta strong { color: #fff !important; }
+.page-hero.tone-forest .eyebrow { color: var(--fif-orange-on-dark); }
 
 /* Sous-navigation (onglets) */
 .subnav { background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
@@ -269,3 +271,13 @@ a.chip:hover { background: var(--fif-green-100); }
 .svc-card:hover { border-color: var(--fif-green-600); box-shadow: var(--shadow-md); transform: translateY(-3px); }
 .svc-card:hover .text-link svg { transform: translateX(4px); }
 .svc-card .text-link svg { transition: transform .2s var(--ease); }
+
+/* Performance mobile : pas de flou d'arrière-plan (coûteux au défilement sur les petits appareils) */
+@media (max-width: 760px) {
+  .site-header.is-scrolled, .subnav { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .site-header.is-scrolled { background: #fff; }
+  .subnav { background: #fff; }
+}
+
+/* Pied de page : titres de colonnes alignés même sur deux lignes */
+@media (min-width: 1025px) { .sf-cols b { align-items: flex-end; display: flex; min-height: 2.9em; } }
