@@ -1,8 +1,9 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Barlow, Barlow_Condensed } from 'next/font/google'
+import { Inter, Manrope } from 'next/font/google'
 import './globals.css'
 import './ds.css'
+import './refonte.css'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { CmsHydrator } from '@/components/site/CmsHydrator'
@@ -15,14 +16,14 @@ import { connection } from 'next/server'
 import { loadCms, toPublicOverlay } from '@/lib/cms/server'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 
-const barlowCondensed = Barlow_Condensed({
+const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800', '900'],
+  weight: ['600', '700', '800'],
   variable: '--font-heading',
   display: 'swap',
 })
 
-const barlow = Barlow({
+const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-body',
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light',
   viewportFit: 'cover',
-  themeColor: '#041b12',
+  themeColor: '#033B23',
 }
 
 export default async function RootLayout({
@@ -64,7 +65,7 @@ export default async function RootLayout({
   await connection()
   const cms = await loadCms()
   return (
-    <html lang="fr" className={`${barlowCondensed.variable} ${barlow.variable}`}>
+    <html lang="fr" className={`${manrope.variable} ${inter.variable}`}>
       <body className="antialiased">
         <JsonLd data={{
           '@context': 'https://schema.org', '@type': 'SportsOrganization', name: SITE_NAME, alternateName: 'FIF', sport: 'Football',

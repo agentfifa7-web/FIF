@@ -1,4 +1,4 @@
-const TONES = ['#087443', '#c85a00', '#0b1110', '#1c4587', '#7a4706', '#6d2d6d', '#0a5c33', '#a4501f']
+const TONES = ['#087443', '#c85a00', '#0b1110', '#064D2C', '#7a4706', '#6d2d6d', '#0a5c33', '#a4501f']
 
 function hashString(value: string) {
   let h = 0

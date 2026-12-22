@@ -94,6 +94,7 @@ export function SiteHeader() {
     const update = () => {
       document.documentElement.style.setProperty('--sh-bottom', `${el.getBoundingClientRect().bottom}px`)
       document.documentElement.style.setProperty('--sh-height', `${el.offsetHeight}px`)
+      el.classList.toggle('is-scrolled', window.scrollY > 8)
     }
     update()
     window.addEventListener('scroll', update, { passive: true })

@@ -1,0 +1,147 @@
+/* ===========================================================================
+   FIF — REFONTE « PREMIUM HYBRID » (proposition)
+   Chargé après ds.css : redéfinit la palette (vert dominant, orange pour
+   l'action, aucun jaune ni bleu), la typographie (Manrope / Inter) et ajoute
+   les transitions. Toutes les animations sont désactivées si l'utilisateur
+   préfère réduire les mouvements.
+   =========================================================================== */
+
+:root {
+  /* Palette FIF Premium */
+  --fif-green-950: #033B23;   /* vert profond */
+  --fif-green-900: #064D2C;   /* vert foncé */
+  --fif-green-800: #075F36;
+  --fif-green-600: #087B43;   /* vert principal */
+  --fif-green-100: #E7F3EC;   /* vert clair */
+  --fif-green-50: #F2F8F4;
+  --fif-orange: #E87524;
+  --fif-orange-hover: #C95713;
+  --fif-orange-text: #B4500F; /* orange lisible sur blanc (≥ 4,8:1) */
+  --fif-orange-50: #FFF0E6;
+  --gray-0: #FFFFFF;
+  --gray-50: #F5F7F5;
+  --gray-100: #EEF1EE;
+  --gray-200: #E5E9E6;
+  --gray-300: #CDD4CF;
+  --gray-500: #66716A;
+  --gray-700: #3A4640;
+  --gray-900: #17221B;
+  --success: #087B43; --warning: #C95713; --danger: #B42318; --info: #064D2C;
+
+  --font-display: var(--font-heading), Manrope, 'Segoe UI', Arial, sans-serif;
+  --font-text: var(--font-body), Inter, 'Segoe UI', Arial, sans-serif;
+  --fs-display: clamp(40px, 5.4vw, 76px);
+  --fs-h1: clamp(34px, 4.2vw, 56px);
+  --fs-h2: clamp(26px, 2.8vw, 38px);
+
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(3,59,35,.06), 0 1px 1px rgba(3,59,35,.04);
+  --shadow-md: 0 10px 28px rgba(3,59,35,.10);
+  --shadow-lg: 0 24px 56px rgba(3,59,35,.16);
+  --ease: cubic-bezier(.22,.8,.24,1);
+}
+
+/* Typographie : Manrope (titres), Inter (texte) */
+h1, h2, h3, h4 { font-weight: 800; letter-spacing: -.025em; line-height: 1.08; }
+h3 { letter-spacing: -.015em; line-height: 1.2; }
+body { -webkit-font-smoothing: antialiased; }
+::selection { background: var(--fif-orange); color: #fff; }
+
+/* Boutons : orange réservé aux actions, texte blanc */
+.button-primary, .button.button-primary { background: var(--fif-orange) !important; color: #fff !important; box-shadow: 0 6px 18px rgba(232,117,36,.28); }
+.button-primary:hover { background: var(--fif-orange-hover) !important; box-shadow: 0 10px 24px rgba(201,87,19,.34); }
+.button, .button-outline { transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease); }
+.button:hover, .button-outline:hover { transform: translateY(-2px); }
+.button-secondary { background: var(--fif-green-600); }
+.button-secondary:hover { background: var(--fif-green-900); }
+
+/* ------------------------------------------------------------- En-tête */
+.site-header { transition: background .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }
+.site-header.is-scrolled { background: rgba(255,255,255,.86); border-bottom-color: transparent; box-shadow: 0 8px 28px rgba(3,59,35,.10); -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px); }
+.sh-main { transition: min-height .3s var(--ease); }
+.site-header.is-scrolled .sh-main { min-height: 64px; }
+.sh-utility { background: var(--fif-green-950); }
+.sh-nav a, .sh-nav button { position: relative; }
+
+/* -------------------------------------------------------------- Hero */
+.h-hero { background: var(--fif-green-950); min-height: min(82vh, 780px); }
+.h-hero::before { background:
+  linear-gradient(90deg, rgba(3,59,35,.94) 0%, rgba(3,59,35,.72) 42%, rgba(3,59,35,.18) 100%),
+  linear-gradient(0deg, rgba(3,59,35,.92) 0%, transparent 50%); }
+.h-hero h1 { font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+.h-hero h1 em { color: var(--fif-orange); }
+.h-hero .eyebrow { letter-spacing: .14em; }
+.h-hero .button-ghost { border-color: rgba(255,255,255,.55); }
+.h-hero .button-ghost:hover { background: #fff; border-color: #fff; color: var(--fif-green-950); }
+
+/* ------------------------------------------------------- Match Center */
+.h-mc-grid { border: 0; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.h-mc-label { color: var(--fif-green-600); }
+.h-mc-vs b { color: var(--fif-green-600); }
+.h-mc-results { background: linear-gradient(180deg, var(--gray-50), #fff); }
+.h-res { border-radius: 10px; padding: 12px 10px; margin-inline: -10px; transition: background .2s var(--ease); }
+.h-res:hover { background: var(--fif-green-100); }
+.h-res b { color: var(--fif-green-950); font-weight: 800; }
+
+/* ---------------------------------------------------------- Sections */
+.h-kicker { color: var(--fif-orange-text); letter-spacing: .14em; }
+.h-head h2 { font-weight: 800; }
+.section-alt { background: var(--gray-50); }
+
+/* ------------------------------------------------------------ Cartes */
+.news-card .news-image, .h-news-thumb { overflow: hidden; }
+.news-card .news-image > *, .h-news-thumb > * { transition: transform .6s var(--ease); }
+.news-card:hover .news-image > *, .h-news-item:hover .h-news-thumb > * { transform: scale(1.05); }
+.news-card h3, .h-news-item h3 { transition: color .2s var(--ease); }
+.news-card:hover h3, .h-news-item:hover h3 { color: var(--fif-green-600); }
+.entity-card, .stat-card, .info-tile, .h-comp-link { transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }
+.entity-card:hover, .h-comp-link:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.h-comp-icon { background: var(--fif-green-100); color: var(--fif-green-600); }
+.h-comp-link:hover .h-comp-icon { background: var(--fif-orange); color: #fff; }
+
+/* Tableaux */
+.h-table table tbody tr { transition: background .2s var(--ease); }
+.h-table table tbody tr:hover { background: var(--fif-green-100); }
+.pts { color: var(--fif-green-950); font-weight: 800; }
+
+/* ------------------------------------------------------------- Pied */
+.sf { background: var(--fif-green-950); color: #E7F3EC; position: relative; }
+.sf::before { content: ''; display: block; height: 4px; background: linear-gradient(90deg, var(--fif-orange) 0 33.3%, #fff 33.3% 66.6%, var(--fif-green-600) 66.6%); }
+.sf p, .sf-cols a, .sf-bottom a { color: rgba(255,255,255,.74); }
+.sf-cols b { color: var(--fif-orange); letter-spacing: .06em; text-transform: uppercase; font-size: 12.5px; }
+.sf-cols a { transition: color .2s var(--ease), transform .2s var(--ease); }
+.sf-cols a:hover, .sf-bottom a:hover { color: #fff; text-decoration: none; transform: translateX(3px); }
+.sf-app { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); }
+.sf-socials a:hover { background: var(--fif-orange); border-color: var(--fif-orange); color: #fff; }
+.sf-bottom { color: rgba(255,255,255,.6); }
+
+/* Couleurs résiduelles : plus de bleu ni de jaune */
+.acc-uni { background: var(--fif-green-100); color: var(--fif-green-900); box-shadow: inset 0 0 0 1px #b9dcc8; }
+
+/* --------------------------------------------------------- Animations */
+@media (prefers-reduced-motion: no-preference) {
+  .h-hero-media > * { animation: fif-kenburns 24s ease-out both; transform-origin: 60% 40%; }
+  .h-hero-inner > * { animation: fif-rise .9s var(--ease) both; }
+  .h-hero-inner > *:nth-child(2) { animation-delay: .12s; }
+  .h-hero-inner > *:nth-child(3) { animation-delay: .26s; }
+  .h-hero-inner > *:nth-child(4) { animation-delay: .4s; }
+  .h-mc-grid { animation: fif-rise 1s .35s var(--ease) both; }
+  .h-res b, .h-mc-vs b { animation: fif-pop .7s .6s var(--ease) both; display: inline-block; }
+
+  .js-reveal .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .js-reveal .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@keyframes fif-kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes fif-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes fif-pop { 0% { opacity: 0; transform: scale(.6); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------------------ Mobile */
+@media (max-width: 760px) {
+  .h-hero { min-height: 74vh; }
+  .h-hero h1 { font-size: clamp(34px, 9.5vw, 46px); }
+  .h-hero p { font-size: 16px; }
+  .h-hero .eyebrow { letter-spacing: .08em; font-size: 11px; }
+  .h-hero-actions .button { flex: 1 1 auto; justify-content: center; }
+  .h-mc-grid { border-radius: 16px; }
+}

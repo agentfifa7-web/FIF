@@ -6,7 +6,7 @@ import { EmptyState } from './widgets'
 // réels (Google Actualités) ne fournissent qu'un titre/lien/source, jamais
 // de vignette, donc chaque carte reçoit un dégradé + icône déterministe par
 // titre plutôt qu'une simple alternance de deux teintes.
-const TONES = ['#087443', '#c85a00', '#0b1110', '#1c4587', '#7a4706', '#6d2d6d', '#0a5c33', '#a4501f']
+const TONES = ['#087443', '#c85a00', '#0b1110', '#064D2C', '#7a4706', '#6d2d6d', '#0a5c33', '#a4501f']
 
 function hashString(value: string) {
   let h = 0

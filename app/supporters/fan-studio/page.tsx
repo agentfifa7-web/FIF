@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Download } from 'lucide-react'
 import { PageHero } from '@/components/site/PageHero'
 
-const COLORS = ['#f7941d', '#0a5c33', '#ffffff', '#0b1110', '#1c4587', '#c62828']
+const COLORS = ['#f7941d', '#0a5c33', '#ffffff', '#0b1110', '#064D2C', '#c62828']
 
 function AvatarSvg({ jersey, scarf, cap, flag }: { jersey: string; scarf: string; cap: boolean; flag: boolean }) {
   return (

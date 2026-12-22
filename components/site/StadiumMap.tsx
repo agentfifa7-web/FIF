@@ -5,10 +5,10 @@ import { formatMoney } from '@/lib/format'
 
 export const TIER_COLORS: Record<TicketTierId, string> = {
   vvip: '#7a1f5c',
-  vip: '#c9a54b',
+  vip: '#C95713',
   centrale: '#087443',
   laterale: '#ff7a00',
-  virage: '#3b6fd8',
+  virage: '#4A9B6E',
 }
 
 /** Plan schématique du stade : cliquer une tribune sélectionne la catégorie. */
