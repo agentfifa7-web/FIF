@@ -5233,7 +5233,12 @@ export function getElephantsFixture(slug: string) {
 /** Prochaine échéance annoncée des Éléphants lorsque le match n'a pas encore
  *  de date officielle (affichée dans le bandeau de l'accueil). */
 // Fenêtre de novembre 2026 jouée (Gambie, 2-1 puis 2-2) ; prochaine fenêtre non encore annoncée.
-export const elephantsNextWindow: { opponent: string; competition: string; period: string; source: string } | null = null
+export const elephantsNextWindow: { opponent: string; competition: string; period: string; source: string } | null = {
+  opponent: 'Ghana',
+  competition: 'Éliminatoires CAN 2027 — Groupe C, 5e journée, puis Somalie le 28 mars (6e journée)',
+  period: '24 mars 2027',
+  source: 'AIP (« Eliminatoires CAN 2027 : les Eléphants en bonne position avant les deux dernières journées », 19 novembre 2026) : la Côte d’Ivoire, leader du groupe C (10 points), affrontera le Ghana le 24 mars 2027 puis la Somalie le 28 mars ; dernières journées du 22 au 30 mars 2027. Stades et horaires non encore communiqués.',
+}
 
 /** Prochaine échéance annoncée par sélection, quand le match n'a pas encore de date. */
 export const nationalTeamNextWindow: Record<string, string> = {
