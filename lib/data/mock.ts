@@ -3569,6 +3569,34 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne, 20 décembre 2026) et confirmé par ami-sportif.com (« Ligue 1 ivoirienne : la SOA reprend le fauteuil de leader, Yamoussoukro FC reste dans le sillage », 21 décembre 2026). 10e journée.',
   },
   {
+    slug: 'l1-j11-ofc-adiake-fc-san-pedro',
+    competitionId: 'comp-l1',
+    matchday: 11,
+    date: '2026-12-26',
+    time: '15:30',
+    homeClub: 'OFC Adiaké',
+    awayClub: 'FC San Pedro',
+    homeScore: 0,
+    awayScore: 2,
+    events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
+    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 26 décembre 2026) — à confirmer. 11e journée ; stade et buteurs non communiqués.',
+    scoreConfirmed: false,
+  },
+  {
+    slug: 'l1-j11-sol-fc-stella-club',
+    competitionId: 'comp-l1',
+    matchday: 11,
+    date: '2026-12-26',
+    time: '15:30',
+    homeClub: 'SOL FC',
+    awayClub: 'Stella Club',
+    homeScore: 2,
+    awayScore: 0,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
+    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 26 décembre 2026) — à confirmer. 11e journée ; stade et buteurs non communiqués.',
+    scoreConfirmed: false,
+  },
+  {
     slug: 'd3-j1-ivoire-academie-espoir-de-koumassi',
     competitionId: 'comp-d3',
     matchday: 1,
@@ -4023,8 +4051,6 @@ const LIGUE1_J10_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 
 const J11_NOTE = 'Ligue 1 LONACI 2026-2027, 11e journée (26-28 décembre 2026) — programme publié par Footlive (page de la Ligue 1 ivoirienne, 25 décembre 2026) ; stades non communiqués ; 7 affiches publiées, la 8e n’apparaît pas encore ; susceptible de modifications.'
 const LIGUE1_J11_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'OFC Adiaké', away: 'FC San Pedro', date: '2026-12-26', time: '15:30', note: J11_NOTE },
-  { home: 'SOL FC', away: 'Stella Club', date: '2026-12-26', time: '15:30', note: J11_NOTE },
   { home: 'ASEC Mimosas', away: 'ES Agboville', date: '2026-12-27', time: '15:30', note: J11_NOTE },
   { home: 'US Tchologo', away: 'Bouaké FC', date: '2026-12-27', time: '15:30', note: J11_NOTE },
   { home: 'Yakro FC', away: 'CO Korhogo', date: '2026-12-27', time: '18:00', note: J11_NOTE },
