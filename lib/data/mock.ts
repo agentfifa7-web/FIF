@@ -3579,7 +3579,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 26 décembre 2026) — à confirmer. 11e journée ; stade et buteurs non communiqués.',
+    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 26 décembre 2026) — à confirmer. La victoire de FC San Pedro est corroborée par le titre de Supersport CI (« Ligue 1 (11e journée) : Le Stella cale encore, San Pedro assure », 26 décembre 2026), dont le texte n’a pas pu être lu. 11e journée ; stade et buteurs non communiqués.',
     scoreConfirmed: false,
   },
   {
@@ -3593,7 +3593,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 26 décembre 2026) — à confirmer. 11e journée ; stade et buteurs non communiqués.',
+    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 26 décembre 2026) — à confirmer. La contre-performance du Stella est corroborée par le titre de Supersport CI (« Ligue 1 (11e journée) : Le Stella cale encore, San Pedro assure », 26 décembre 2026), dont le texte n’a pas pu être lu. 11e journée ; stade et buteurs non communiqués.',
     scoreConfirmed: false,
   },
   {
