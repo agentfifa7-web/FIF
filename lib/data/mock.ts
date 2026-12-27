@@ -1036,7 +1036,7 @@ export const competitions: Competition[] = [
   { id: 'comp-d3', slug: 'championnat-national-amateur', name: 'Championnat National Amateur (D3)', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: D3_CLUB_IDS, format: '4 poules de 10 clubs — début le 16 octobre 2026 à Korhogo', logoInitials: 'D3' },
   { id: 'comp-regional', slug: 'championnat-regional-d1', name: 'Championnat Régional D1', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: [], format: 'Championnat, matchs aller-retour — début des compétitions régionales et de district le 8 janvier 2027 (calendrier FIF 2026-2027 relayé par l’AIP)', logoInitials: 'R1' },
   { id: 'comp-coupe-districts', slug: 'coupe-des-districts', name: 'Coupe des Districts FIF', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: [], format: 'Élimination directe — début des compétitions régionales et de district le 8 janvier 2027 (calendrier FIF 2026-2027 relayé par l’AIP)', logoInitials: 'CD' },
-  { id: 'comp-fem', slug: 'championnat-feminin', name: 'Championnat National Féminin', category: 'Féminin', practice: null, gender: 'F', season: '2026-2027', clubIds: [], format: 'Division 1 — poule unique de 12 clubs, reprise le samedi 31 octobre 2026 ; promus : Yamoussoukro FC et Jeunesse Olympic Club (L’Infodrome, Foot Africa). Supercoupe féminine en ouverture, vendredi 30 octobre 2026 au Parc des Sports de Treichville : ASEC Mimosas 5-2 Yamoussoukro FC, meilleure joueuse Kayaba Tatiana (ASEC) — score à confirmer (Supersport CI). 1re journée, samedi 31 octobre 2026 au Parc des Sports de Treichville : FC Mouna 4-1 Stella Club — score à confirmer (Supersport CI)', logoInitials: 'CF' },
+  { id: 'comp-fem', slug: 'championnat-feminin', name: 'Championnat National Féminin', category: 'Féminin', practice: null, gender: 'F', season: '2026-2027', clubIds: [], format: 'Division 1 — poule unique de 12 clubs, reprise le samedi 31 octobre 2026 ; promus : Yamoussoukro FC et Jeunesse Olympic Club (L’Infodrome, Foot Africa). Supercoupe féminine en ouverture, vendredi 30 octobre 2026 au Parc des Sports de Treichville : ASEC Mimosas 5-2 Yamoussoukro FC, meilleure joueuse Kayaba Tatiana (ASEC) — score à confirmer (Supersport CI). 1re journée, samedi 31 octobre 2026 au Parc des Sports de Treichville : FC Mouna 4-1 Stella Club — score à confirmer (Supersport CI). 11e journée (27 décembre 2026) : Yamoussoukro FC 3-1 Stella Club et ASEC Mimosas 4-0 AGIR — scores à confirmer (titres de Supersport CI : « D1 féminine (11e j) : Yakro humilie Stella (3-1) », « D1 féminine (11ej) : L’Asec domine Agir (4-0) »)', logoInitials: 'CF' },
   { id: 'comp-coupe-fem', slug: 'coupe-feminine', name: 'Coupe Nationale Féminine', category: 'Féminin', practice: null, gender: 'F', season: '2026-2027', clubIds: [], format: 'Élimination directe', logoInitials: 'CF' },
   { id: 'comp-u20', slug: 'championnat-u20', name: 'Championnat National U20', category: 'Jeunes', practice: null, gender: 'M', season: '2026-2027', clubIds: [], format: 'Championnat', logoInitials: 'U20' },
   { id: 'comp-u17', slug: 'championnat-u17', name: 'Championnat National U17', category: 'Jeunes', practice: null, gender: 'M', season: '2026-2027', clubIds: [], format: 'Championnat — début des compétitions Réserves et U17 le 3 octobre 2026 (calendrier FIF 2026-2027 relayé par l’AIP)', logoInitials: 'U17' },
@@ -3597,6 +3597,20 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     scoreConfirmed: false,
   },
   {
+    slug: 'l1-j11-asec-mimosas-es-agboville',
+    competitionId: 'comp-l1',
+    matchday: 11,
+    date: '2026-12-27',
+    time: '15:30',
+    homeClub: 'ASEC Mimosas',
+    awayClub: 'ES Agboville',
+    homeScore: 3,
+    awayScore: 1,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
+    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 27 décembre 2026) — à confirmer. 11e journée ; stade et buteurs non communiqués.',
+    scoreConfirmed: false,
+  },
+  {
     slug: 'd3-j1-ivoire-academie-espoir-de-koumassi',
     competitionId: 'comp-d3',
     matchday: 1,
@@ -4051,7 +4065,6 @@ const LIGUE1_J10_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 
 const J11_NOTE = 'Ligue 1 LONACI 2026-2027, 11e journée (26-28 décembre 2026) — programme publié par Footlive (page de la Ligue 1 ivoirienne, 25 décembre 2026) ; stades non communiqués ; 7 affiches publiées, la 8e n’apparaît pas encore ; susceptible de modifications.'
 const LIGUE1_J11_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'ASEC Mimosas', away: 'ES Agboville', date: '2026-12-27', time: '15:30', note: J11_NOTE },
   { home: 'US Tchologo', away: 'Bouaké FC', date: '2026-12-27', time: '15:30', note: J11_NOTE },
   { home: 'Yakro FC', away: 'CO Korhogo', date: '2026-12-27', time: '18:00', note: J11_NOTE },
   { home: 'AFAD Plateau', away: 'FC Mouna', date: '2026-12-28', time: '15:30', note: J11_NOTE },
