@@ -3607,6 +3607,34 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
+    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 27 décembre 2026) — à confirmer. La victoire de l’ASEC est corroborée par le titre de Supersport CI (« Ligue 1 (11e journée) : L’ASEC reprend provisoirement les commandes », 27 décembre 2026), dont le texte n’a pas pu être lu. 11e journée ; stade et buteurs non communiqués.',
+    scoreConfirmed: false,
+  },
+  {
+    slug: 'l1-j11-yakro-fc-co-korhogo',
+    competitionId: 'comp-l1',
+    matchday: 11,
+    date: '2026-12-27',
+    time: '18:00',
+    homeClub: 'Yakro FC',
+    awayClub: 'CO Korhogo',
+    homeScore: 1,
+    awayScore: 0,
+    events: [{ type: 'goal', team: 'home' }],
+    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 27 décembre 2026) — à confirmer. 11e journée ; stade et buteurs non communiqués.',
+    scoreConfirmed: false,
+  },
+  {
+    slug: 'l1-j11-isca-inova-stade-d-abidjan',
+    competitionId: 'comp-l1',
+    matchday: 11,
+    date: '2026-12-27',
+    time: '15:30',
+    homeClub: 'ISCA Inova',
+    awayClub: 'Stade d’Abidjan',
+    homeScore: 2,
+    awayScore: 0,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
     source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 27 décembre 2026) — à confirmer. 11e journée ; stade et buteurs non communiqués.',
     scoreConfirmed: false,
   },
@@ -4063,10 +4091,9 @@ const J10_NOTE = 'Ligue 1 LONACI 2026-2027, 10e journée (18-20 décembre 2026) 
 const LIGUE1_J10_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 ]
 
-const J11_NOTE = 'Ligue 1 LONACI 2026-2027, 11e journée (26-28 décembre 2026) — programme publié par Footlive (page de la Ligue 1 ivoirienne, 25 décembre 2026) ; stades non communiqués ; 7 affiches publiées, la 8e n’apparaît pas encore ; susceptible de modifications.'
+const J11_NOTE = 'Ligue 1 LONACI 2026-2027, 11e journée (26-28 décembre 2026) — programme publié par Footlive (page de la Ligue 1 ivoirienne, 25 décembre 2026) ; stades non communiqués ; 8e affiche (ISCA Inova – Stade d’Abidjan, 27 décembre) apparue ensuite sur Footlive ; susceptible de modifications.'
 const LIGUE1_J11_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'US Tchologo', away: 'Bouaké FC', date: '2026-12-27', time: '15:30', note: J11_NOTE },
-  { home: 'Yakro FC', away: 'CO Korhogo', date: '2026-12-27', time: '18:00', note: J11_NOTE },
+  { home: 'US Tchologo', away: 'Bouaké FC', date: '2026-12-27', time: '15:30', note: `${J11_NOTE} Footlive affiche 0-0 le 27 décembre ; non repris tant qu’une autre source ne l’a pas confirmé (Footlive a déjà affiché des 0-0 pour des matchs reportés).` },
   { home: 'AFAD Plateau', away: 'FC Mouna', date: '2026-12-28', time: '15:30', note: J11_NOTE },
   { home: 'SOA', away: 'Zoman FC', date: '2026-12-28', time: '18:00', note: J11_NOTE },
 ]
