@@ -3639,6 +3639,21 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     scoreConfirmed: false,
   },
   {
+    slug: 'l1-j11-soa-zoman-fc',
+    competitionId: 'comp-l1',
+    matchday: 11,
+    date: '2026-12-28',
+    time: '18:00',
+    venue: 'Stade Charles Konan Banny, Yamoussoukro',
+    homeClub: 'SOA',
+    awayClub: 'Zoman FC',
+    homeScore: 0,
+    awayScore: 2,
+    events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
+    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 28 décembre 2026) — à confirmer. 11e journée ; stade selon DailySports (« Ligue 1 ivoirienne : programme complet, dates, stades et horaires de la 11e journée ») ; buteurs non communiqués.',
+    scoreConfirmed: false,
+  },
+  {
     slug: 'd3-j1-ivoire-academie-espoir-de-koumassi',
     competitionId: 'comp-d3',
     matchday: 1,
@@ -4094,8 +4109,7 @@ const LIGUE1_J10_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 const J11_NOTE = 'Ligue 1 LONACI 2026-2027, 11e journée (26-28 décembre 2026) — programme publié par Footlive (page de la Ligue 1 ivoirienne, 25 décembre 2026) ; stades non communiqués ; 8e affiche (ISCA Inova – Stade d’Abidjan, 27 décembre) apparue ensuite sur Footlive ; susceptible de modifications.'
 const LIGUE1_J11_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
   { home: 'US Tchologo', away: 'Bouaké FC', date: '2026-12-27', time: '15:30', note: `${J11_NOTE} Footlive affiche 0-0 le 27 décembre ; non repris tant qu’une autre source ne l’a pas confirmé (Footlive a déjà affiché des 0-0 pour des matchs reportés).` },
-  { home: 'AFAD Plateau', away: 'FC Mouna', date: '2026-12-28', time: '15:30', note: J11_NOTE },
-  { home: 'SOA', away: 'Zoman FC', date: '2026-12-28', time: '18:00', note: J11_NOTE },
+  { home: 'AFAD Plateau', away: 'FC Mouna', date: '2026-12-28', time: '15:30', venue: 'Complexe sportif de Bingerville', note: `${J11_NOTE} Stade selon DailySports (« Ligue 1 ivoirienne : programme complet, dates, stades et horaires de la 11e journée »). Footlive affiche 0-0 le 28 décembre ; non repris tant qu’une autre source ne l’a pas confirmé.` },
 ]
 
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
