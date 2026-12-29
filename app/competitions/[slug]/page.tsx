@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Info } from 'lucide-react'
-import { competitions, getCompetition, standingsFor, topScorersFor, topAssistsFor, refereesFor, matches, players, getClubById, realLigue1TopAssists, scorersFromMatches, platformTopScorers, goalCoverage, publishedStandingFor, PUBLISHED_TOP_SCORERS, clubs, samePersonName } from '@/lib/data/mock'
+import { competitions, getCompetition, standingsFor, topScorersFor, topAssistsFor, refereesFor, matches, players, getClubById, realLigue1TopAssists, scorersFromMatches, platformTopScorers, goalCoverage, publishedStandingFor, PUBLISHED_TOP_SCORERS, PUBLISHED_NAMED_STANDINGS, PUBLISHED_NAMED_RESULTS, clubs, samePersonName } from '@/lib/data/mock'
 import { PageHero } from '@/components/site/PageHero'
 import { CompetitionTabs } from '@/components/site/CompetitionTabs'
 import { RankingTable } from '@/components/site/widgets'
@@ -74,9 +74,11 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
   const leader = (poules ? null : standings.filter((r) => r.played > 0)[0]) ?? null
   const leaderClub = leader ? getClubById(leader.clubId) : null
   const nextFixtures = upcomingFixtures.filter((m) => m.status !== 'Reporté').slice(0, 6)
+  const namedStanding = PUBLISHED_NAMED_STANDINGS[competition.id]
+  const namedRounds = PUBLISHED_NAMED_RESULTS[competition.id] ?? []
   const sections = [
-    realStandingBlocks.length ? { id: 'classement', label: 'Classement' } : null,
-    realMatches.length ? { id: 'resultats', label: 'Résultats' } : null,
+    realStandingBlocks.length || namedStanding ? { id: 'classement', label: 'Classement' } : null,
+    realMatches.length || namedRounds.length ? { id: 'resultats', label: 'Résultats' } : null,
     upcomingFixtures.length || isRealLigue1 ? { id: 'calendrier', label: 'Calendrier' } : null,
     realScorers.length ? { id: 'statistiques', label: 'Statistiques' } : null,
     { id: 'infos', label: 'Clubs et infos' },
@@ -87,7 +89,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
       <PageHero
         eyebrow={competition.practice ? `${competition.category} · Football ${competition.practice.toLowerCase()}` : competition.category}
         title={competition.name}
-        subtitle={`Saison ${competition.season} · ${competition.format}.${competition.clubIds.length ? '' : ' Clubs engagés et calendrier à publier par la FIF.'}`}
+        subtitle={`Saison ${competition.season} · ${competition.format}.${competition.clubIds.length || namedStanding ? '' : ' Clubs engagés et calendrier à publier par la FIF.'}`}
         breadcrumb={[{ label: 'Compétitions', href: '/competitions' }, { label: competition.name }]}
         meta={[
           { value: String(competition.clubIds.length || '—'), label: 'Équipes engagées' },
@@ -112,6 +114,47 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {!realStandingBlocks.length && namedStanding && (
+              <div className="cp-block" id="classement">
+                <div className="cp-block-head"><h2>Classement</h2><span>Classement publié (source indiquée sous le tableau)</span></div>
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <caption className="sr-only">Classement {namedStanding.asOf}</caption>
+                    <thead><tr><th>#</th><th className="align-left">Club</th><th>J</th><th>Pts</th><th>Diff.</th></tr></thead>
+                    <tbody>
+                      {namedStanding.rows.map(([club, played, points, diff], i) => (
+                        <tr key={club}><td>{i + 1}</td><td className="align-left">{club}</td><td>{played}</td><td><b>{points}</b></td><td>{diff > 0 ? `+${diff}` : diff}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="cp-note">Classement {namedStanding.asOf}. {namedStanding.source}</p>
+              </div>
+            )}
+
+            {!realMatches.length && namedRounds.length > 0 && (
+              <div className="cp-block" id="resultats">
+                <div className="cp-block-head"><h2>Résultats</h2><span>« à conf. » : score relayé par une seule source</span></div>
+                {namedRounds.map((r) => (
+                  <div key={r.label} className="table-wrap" style={{ marginBottom: '1rem' }}>
+                    <table className="data-table">
+                      <caption className="align-left"><b>{r.label}</b>{r.date ? ` · ${new Date(`${r.date}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}` : ''}{r.venue ? ` · ${r.venue}` : ''}</caption>
+                      <tbody>
+                        {r.results.map((m) => (
+                          <tr key={`${m.home}-${m.away}`}>
+                            <td className="align-left">{m.home}</td>
+                            <td><b>{m.homeScore} – {m.awayScore}</b>{m.confirmed ? null : <span className="muted"> à conf.</span>}</td>
+                            <td className="align-left">{m.away}{m.detail ? <div className="muted">{m.detail}</div> : null}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    <p className="cp-note">{r.source}</p>
+                  </div>
+                ))}
               </div>
             )}
 
@@ -229,7 +272,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
               <dl className="cp-facts">
                 <div><dt>Saison</dt><dd>{competition.season}</dd></div>
                 <div><dt>Format</dt><dd>{competition.format}</dd></div>
-                <div><dt>Équipes</dt><dd>{competition.clubIds.length ? `${competition.clubIds.length} clubs` : 'À publier'}</dd></div>
+                <div><dt>Équipes</dt><dd>{competition.clubIds.length ? `${competition.clubIds.length} clubs` : namedStanding ? `${namedStanding.rows.length} clubs` : 'À publier'}</dd></div>
               </dl>
               <p className="cp-note"><Info size={14} aria-hidden /> Résultats confirmés par la presse ivoirienne ou publiés par feuille de match officielle.</p>
             </div>

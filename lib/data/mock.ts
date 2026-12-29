@@ -1036,7 +1036,7 @@ export const competitions: Competition[] = [
   { id: 'comp-d3', slug: 'championnat-national-amateur', name: 'Championnat National Amateur (D3)', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: D3_CLUB_IDS, format: '4 poules de 10 clubs — début le 16 octobre 2026 à Korhogo', logoInitials: 'D3' },
   { id: 'comp-regional', slug: 'championnat-regional-d1', name: 'Championnat Régional D1', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: [], format: 'Championnat, matchs aller-retour — début des compétitions régionales et de district le 8 janvier 2027 (calendrier FIF 2026-2027 relayé par l’AIP)', logoInitials: 'R1' },
   { id: 'comp-coupe-districts', slug: 'coupe-des-districts', name: 'Coupe des Districts FIF', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: [], format: 'Élimination directe — début des compétitions régionales et de district le 8 janvier 2027 (calendrier FIF 2026-2027 relayé par l’AIP)', logoInitials: 'CD' },
-  { id: 'comp-fem', slug: 'championnat-feminin', name: 'Championnat National Féminin', category: 'Féminin', practice: null, gender: 'F', season: '2026-2027', clubIds: [], format: 'Division 1 — poule unique de 12 clubs, reprise le samedi 31 octobre 2026 ; promus : Yamoussoukro FC et Jeunesse Olympic Club (L’Infodrome, Foot Africa). Supercoupe féminine en ouverture, vendredi 30 octobre 2026 au Parc des Sports de Treichville : ASEC Mimosas 5-2 Yamoussoukro FC, meilleure joueuse Kayaba Tatiana (ASEC) — score à confirmer (Supersport CI). 1re journée, samedi 31 octobre 2026 au Parc des Sports de Treichville : FC Mouna 4-1 Stella Club — score à confirmer (Supersport CI). 11e journée (27 décembre 2026) : Yamoussoukro FC 3-1 Stella Club et ASEC Mimosas 4-0 AGIR — scores à confirmer (titres de Supersport CI : « D1 féminine (11e j) : Yakro humilie Stella (3-1) », « D1 féminine (11ej) : L’Asec domine Agir (4-0) »)', logoInitials: 'CF' },
+  { id: 'comp-fem', slug: 'championnat-feminin', name: 'Championnat National Féminin', category: 'Féminin', practice: null, gender: 'F', season: '2026-2027', clubIds: [], format: 'Division 1 — poule unique de 12 clubs, matchs aller-retour (phase aller terminée le 27 décembre 2026) ; promus : Yamoussoukro FC et Jeunesse Olympic Club', logoInitials: 'CF' },
   { id: 'comp-coupe-fem', slug: 'coupe-feminine', name: 'Coupe Nationale Féminine', category: 'Féminin', practice: null, gender: 'F', season: '2026-2027', clubIds: [], format: 'Élimination directe', logoInitials: 'CF' },
   { id: 'comp-u20', slug: 'championnat-u20', name: 'Championnat National U20', category: 'Jeunes', practice: null, gender: 'M', season: '2026-2027', clubIds: [], format: 'Championnat', logoInitials: 'U20' },
   { id: 'comp-u17', slug: 'championnat-u17', name: 'Championnat National U17', category: 'Jeunes', practice: null, gender: 'M', season: '2026-2027', clubIds: [], format: 'Championnat — début des compétitions Réserves et U17 le 3 octobre 2026 (calendrier FIF 2026-2027 relayé par l’AIP)', logoInitials: 'U17' },
@@ -1126,6 +1126,49 @@ export const PUBLISHED_TOP_SCORERS: Record<string, PublishedScorers> = {
     source: 'Classement des buteurs de Ligue 2 2026-2027 (poules A et B) publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026).',
     rows: [['Koné Seydou Baky', 'SC Gagnoa', 5], ['Komenan Malick', '2 Plateaux FC', 5], ['Coulibaly A. Junior', 'LYS FC', 5], ['Soumahoro Ben', 'AS Athletic', 5], ['Babo Mahi T.', 'JAC Angré', 4]],
   },
+}
+
+// Compétitions dont les clubs ne sont pas encore fiches du site (championnat
+// féminin) : classement et résultats publiés, affichés par nom de club.
+export interface NamedStanding { asOf: string; source: string; rows: [club: string, played: number, points: number, goalDiff: number][] }
+export const PUBLISHED_NAMED_STANDINGS: Record<string, NamedStanding> = {
+  'comp-fem': {
+    asOf: 'à l’issue de la 11e journée, fin de la phase aller (27 décembre 2026)',
+    source: 'Visuel officiel « Championnat national football féminin 2026-2027 — Classement phase aller » publié par Mondialsport (« D1 Féminine : résultats & classement au terme de la 11è journée », 28 décembre 2026). Matchs joués selon la colonne « J » du visuel ; l’ASEC Mimosas compte deux matchs de moins.',
+    rows: [
+      ['ASEC Mimosas', 9, 27, 41], ['Yakro FC', 11, 25, 18], ['Atletico FC', 11, 23, 24], ['Juventus FC', 10, 19, 4],
+      ['Stella Club', 11, 19, 3], ['FC Mouna', 11, 17, 3], ['AGIR FC', 10, 16, 1], ['Jeunesse Olympic', 10, 14, 2],
+      ['Sekala Sport', 11, 7, -15], ['Buyo FC', 11, 6, -12], ['CO Boni Achy', 11, 5, -27], ['Club Étoile Filante', 11, 4, -38],
+    ],
+  },
+}
+export interface NamedResult { home: string; homeScore: number; awayScore: number; away: string; detail?: string; confirmed: boolean }
+export interface NamedRound { label: string; date?: string; venue?: string; source: string; results: NamedResult[] }
+export const PUBLISHED_NAMED_RESULTS: Record<string, NamedRound[]> = {
+  'comp-fem': [
+    {
+      label: '11e journée (phase aller)', date: '2026-12-27',
+      source: 'Visuel officiel « Résultats 11e journée — phase aller » publié par Mondialsport (28 décembre 2026) ; Yakro FC – Stella Club et ASEC – AGIR également titrés par Supersport CI (scores confirmés) ; les quatre autres scores n’ont pour l’instant que cette source.',
+      results: [
+        { home: 'Atletico FC', homeScore: 1, awayScore: 0, away: 'FC Mouna', confirmed: false },
+        { home: 'Buyo FC', homeScore: 1, awayScore: 1, away: 'Sekala Sport', confirmed: false },
+        { home: 'ASEC Mimosas', homeScore: 4, awayScore: 0, away: 'AGIR FC', confirmed: true },
+        { home: 'Yakro FC', homeScore: 3, awayScore: 1, away: 'Stella Club', confirmed: true },
+        { home: 'Club Étoile Filante', homeScore: 4, awayScore: 5, away: 'Juventus FC', confirmed: false },
+        { home: 'Jeunesse Olympic', homeScore: 2, awayScore: 1, away: 'CO Boni Achy', confirmed: false },
+      ],
+    },
+    {
+      label: '1re journée', date: '2026-10-31', venue: 'Parc des Sports de Treichville',
+      source: 'Supersport CI ; classement officiel de la 1re journée publié par Mondialsport (5 novembre 2026 : FC Mouna +3, Stella Club −3), cohérent avec ce score.',
+      results: [{ home: 'FC Mouna', homeScore: 4, awayScore: 1, away: 'Stella Club', confirmed: false }],
+    },
+    {
+      label: 'Supercoupe féminine', date: '2026-10-30', venue: 'Parc des Sports de Treichville',
+      source: 'Mondialsport (« L’ASEC terrasse Yamoussoukro et remporte la Supercoupe Féminine », 30 octobre 2026) et Supersport CI (meilleure joueuse : Kayaba Tatiana, ASEC).',
+      results: [{ home: 'ASEC Mimosas', homeScore: 5, awayScore: 2, away: 'Yakro FC', confirmed: true, detail: 'ASEC : Brou Sopie (7e, 20e), Kayaba Tatiana (17e), Abbé Naomie (31e), Peace Ikediuba (75e) ; Yamoussoukro : Tra Lou Minouzan (9e), Gnoleba Grâce.' }],
+    },
+  ],
 }
 
 export function standingsFor(competitionId: string, group?: Club['group']): StandingRow[] {
