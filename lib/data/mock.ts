@@ -1031,6 +1031,7 @@ const proClubs = clubs.filter((c) => c.category === 'Professionnel')
 export const competitions: Competition[] = [
   { id: 'comp-l1', slug: 'ligue-1', name: 'Ligue 1', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: proClubs.slice(0, 16).map((c) => c.id), format: 'Championnat, matchs aller-retour', logoInitials: 'L1' },
   { id: 'comp-l2', slug: 'ligue-2', name: 'Ligue 2', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: proClubs.slice(16, 44).map((c) => c.id), format: '2 poules de 14 clubs, matchs aller-retour au sein de la poule', logoInitials: 'L2' },
+  { id: 'comp-supercoupe', slug: 'supercoupe-felix-houphouet-boigny', name: 'Supercoupe Félix Houphouët-Boigny', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: [], format: 'Match unique d’ouverture de saison entre le champion de Ligue 1 (ASEC Mimosas) et le vainqueur de la Coupe nationale (CO Korhogo) — édition 2026 jouée le 6 août 2026', logoInitials: 'SC' },
   { id: 'comp-coupe', slug: 'coupe-nationale', name: 'Coupe Nationale FIF', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: [], format: 'Élimination directe — début annoncé le 29 janvier 2027', logoInitials: 'CN' },
   { id: 'comp-super', slug: 'super-coupe', name: 'Super Coupe de Côte d’Ivoire', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: ['ASEC Mimosas', 'CO Korhogo'].map((n) => proClubs.find((c) => c.name === n)!.id), format: 'Match unique — 6 août 2026, Stade Félix Houphouët-Boigny : victoire de l’ASEC Mimosas face au CO Korhogo', logoInitials: 'SC' },
   { id: 'comp-d3', slug: 'championnat-national-amateur', name: 'Championnat National Amateur (D3)', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: D3_CLUB_IDS, format: '4 poules de 10 clubs — début le 16 octobre 2026 à Korhogo', logoInitials: 'D3' },
@@ -1145,6 +1146,13 @@ export const PUBLISHED_NAMED_STANDINGS: Record<string, NamedStanding> = {
 export interface NamedResult { home: string; homeScore: number; awayScore: number; away: string; detail?: string; confirmed: boolean }
 export interface NamedRound { label: string; date?: string; venue?: string; source: string; results: NamedResult[] }
 export const PUBLISHED_NAMED_RESULTS: Record<string, NamedRound[]> = {
+  'comp-supercoupe': [
+    {
+      label: 'Finale 2026', date: '2026-08-06', venue: 'Stade Félix Houphouët-Boigny, Abidjan',
+      source: 'Mondialsport (« Supercoupe Félix Houphouët-Boigny : l’ASEC Mimosas domine le COK et s’adjuge un 17è titre », 6 août 2026) et AIP (« L’ASEC Mimosas domine le CO Korhogo et remporte la Super coupe Félix Houphouët-Boigny ») ; 17e titre de l’ASEC dans la compétition.',
+      results: [{ home: 'ASEC Mimosas', homeScore: 2, awayScore: 0, away: 'CO Korhogo', confirmed: true, detail: 'ASEC : Sou Olivier (54e, sur une passe de Bedi), Kevin Bakaré (90+4).' }],
+    },
+  ],
   'comp-fem': [
     {
       label: '11e journée (phase aller)', date: '2026-12-27',

@@ -93,7 +93,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
         breadcrumb={[{ label: 'Compétitions', href: '/competitions' }, { label: competition.name }]}
         meta={[
           { value: String(competition.clubIds.length || '—'), label: 'Équipes engagées' },
-          { value: String(realMatches.length), label: 'Matchs joués' },
+          { value: String(realMatches.length || namedRounds.reduce((n, r) => n + r.results.length, 0)), label: 'Matchs joués' },
           ...(leaderClub ? [{ value: leaderClub.name, label: 'Leader' }] : []),
         ]}
       />
@@ -218,7 +218,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
               </div>
             )}
 
-            {realMatches.length === 0 && !upcomingFixtures.length && !isRealLigue1 && (
+            {realMatches.length === 0 && !namedRounds.length && !upcomingFixtures.length && !isRealLigue1 && (
               <div className="empty-state">
                 <strong>Saison {competition.season} en préparation</strong>
                 <span>La liste des clubs engagés, le calendrier et les résultats seront publiés ici dès leur annonce officielle par la FIF.</span>
