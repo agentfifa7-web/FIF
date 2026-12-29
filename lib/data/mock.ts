@@ -3606,9 +3606,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'ES Agboville',
     homeScore: 3,
     awayScore: 1,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 27 décembre 2026) — à confirmer. La victoire de l’ASEC est corroborée par le titre de Supersport CI (« Ligue 1 (11e journée) : L’ASEC reprend provisoirement les commandes », 27 décembre 2026), dont le texte n’a pas pu être lu. 11e journée ; stade et buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home', player: 'Adama Fofana' }, { type: 'goal', team: 'home', player: 'Zouzoua Caleb' }, { type: 'goal', team: 'away', player: 'Formoso Da Silva' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne, 27 décembre 2026) et confirmé par ami-sportif.com (« Ligue 1 ivoirienne/ J 11 : l’US Tchologo retrouve la victoire, l’ASEC Mimosas provisoirement leader », 28 décembre 2026) : but contre son camp du gardien d’Agboville, Adama Fofana et Zouzoua Caleb pour l’ASEC, Formoso Da Silva pour Agboville (minutes non communiquées). Victoire corroborée par Supersport CI (« L’ASEC reprend provisoirement les commandes »). L’ASEC (19 points) prend provisoirement la tête. 11e journée.',
   },
   {
     slug: 'l1-j11-yakro-fc-co-korhogo',
@@ -3620,9 +3619,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'CO Korhogo',
     homeScore: 1,
     awayScore: 0,
-    events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 27 décembre 2026) — à confirmer. 11e journée ; stade et buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ minute: 32, type: 'goal', team: 'home', player: 'Djibril Bastou' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne, 27 décembre 2026) et confirmé par ami-sportif.com (« Ligue 1 ivoirienne/ J 11 : l’US Tchologo retrouve la victoire, l’ASEC Mimosas provisoirement leader », 28 décembre 2026) : Djibril Bastou (32e). Yakro FC à 19 points, le CO Korhogo reste dernier (8 points). 11e journée.',
   },
   {
     slug: 'l1-j11-isca-inova-stade-d-abidjan',
@@ -3651,6 +3649,20 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayScore: 2,
     events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
     source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 28 décembre 2026) — à confirmer. 11e journée ; stade selon DailySports (« Ligue 1 ivoirienne : programme complet, dates, stades et horaires de la 11e journée ») ; buteurs non communiqués.',
+    scoreConfirmed: false,
+  },
+  {
+    slug: 'l1-j11-us-tchologo-bouake-fc',
+    competitionId: 'comp-l1',
+    matchday: 11,
+    date: '2026-12-27',
+    time: '15:30',
+    homeClub: 'US Tchologo',
+    awayClub: 'Bouaké FC',
+    homeScore: 1,
+    awayScore: 0,
+    events: [{ type: 'goal', team: 'home', player: 'Elvis Zouhoulé (sur penalty)' }],
+    source: 'Score publié par une seule source (ami-sportif.com (« Ligue 1 ivoirienne/ J 11 : l’US Tchologo retrouve la victoire, l’ASEC Mimosas provisoirement leader », 28 décembre 2026)) — à confirmer : victoire 1-0 de l’US Tchologo, la première de la saison, sur penalty d’Elvis Zouhoulé après l’heure de jeu ; Tchologo à 9 points (14e), Bouaké FC 9e (14 points). Footlive affichait 0-0, score non retenu. 11e journée.',
     scoreConfirmed: false,
   },
   {
@@ -4108,7 +4120,6 @@ const LIGUE1_J10_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 
 const J11_NOTE = 'Ligue 1 LONACI 2026-2027, 11e journée (26-28 décembre 2026) — programme publié par Footlive (page de la Ligue 1 ivoirienne, 25 décembre 2026) ; stades non communiqués ; 8e affiche (ISCA Inova – Stade d’Abidjan, 27 décembre) apparue ensuite sur Footlive ; susceptible de modifications.'
 const LIGUE1_J11_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'US Tchologo', away: 'Bouaké FC', date: '2026-12-27', time: '15:30', note: `${J11_NOTE} Footlive affiche 0-0 le 27 décembre ; non repris tant qu’une autre source ne l’a pas confirmé (Footlive a déjà affiché des 0-0 pour des matchs reportés).` },
   { home: 'AFAD Plateau', away: 'FC Mouna', date: '2026-12-28', time: '15:30', venue: 'Complexe sportif de Bingerville', note: `${J11_NOTE} Stade selon DailySports (« Ligue 1 ivoirienne : programme complet, dates, stades et horaires de la 11e journée »). Footlive affiche 0-0 le 28 décembre ; non repris tant qu’une autre source ne l’a pas confirmé.` },
 ]
 
