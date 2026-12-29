@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Info } from 'lucide-react'
-import { competitions, getCompetition, standingsFor, topScorersFor, topAssistsFor, refereesFor, matches, players, getClubById, realLigue1TopAssists, scorersFromMatches, publishedStandingFor, PUBLISHED_TOP_SCORERS, clubs, samePersonName } from '@/lib/data/mock'
+import { competitions, getCompetition, standingsFor, topScorersFor, topAssistsFor, refereesFor, matches, players, getClubById, realLigue1TopAssists, scorersFromMatches, platformTopScorers, goalCoverage, publishedStandingFor, PUBLISHED_TOP_SCORERS, clubs, samePersonName } from '@/lib/data/mock'
 import { PageHero } from '@/components/site/PageHero'
 import { CompetitionTabs } from '@/components/site/CompetitionTabs'
 import { RankingTable } from '@/components/site/widgets'
@@ -49,16 +49,22 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
   const realStandingBlocks = poules
     ? poules.map((p, i) => ({ label: `Classement réel — ${p.label}`, rows: p.standings.filter((r) => r.played > 0), published: publishedStandingFor(competition.id, pouleKeys![i]) })).filter((b) => b.rows.length)
     : [{ label: 'Classement réel (clubs ayant déjà joué)', rows: standings.filter((r) => r.played > 0), published: publishedStandingFor(competition.id) }].filter((b) => b.rows.length)
-  // Buteurs : classement publié s'il existe (les buteurs de nombreux matchs ne sont
-  // pas connus match par match), sinon décompte à partir des matchs.
+  // Buteurs et passeurs : aucun classement officiel n'est publié. La plateforme
+  // établit le sien à partir des comptes rendus de chaque match dès que le buteur
+  // d'au moins la moitié des buts est connu ; sinon, dernier classement publié.
+  const coverage = goalCoverage(competition.id)
+  const platformScorers = platformTopScorers(competition.id)
   const publishedScorers = PUBLISHED_TOP_SCORERS[competition.id]
-  const realScorers = publishedScorers
-    ? publishedScorers.rows.map(([player, club, goals]) => {
-      const clubId = clubs.find((c) => c.name === club)?.id
-      const p = players.find((x) => x.clubId === clubId && samePersonName(x.name, player))
-      return { player, club, goals, slug: p?.slug }
-    })
-    : scorersFromMatches(competition.id)
+  const usePlatform = platformScorers.length > 0 && (!publishedScorers || coverage.attributed * 2 >= coverage.goals)
+  const realScorers = usePlatform
+    ? platformScorers
+    : publishedScorers
+      ? publishedScorers.rows.map(([player, club, goals]) => {
+        const clubId = clubs.find((c) => c.name === club)?.id
+        const p = players.find((x) => x.clubId === clubId && samePersonName(x.name, player))
+        return { player, club, goals, slug: p?.slug }
+      })
+      : scorersFromMatches(competition.id)
   const realAssisters = realLigue1TopAssists(competition.id)
   const upcomingFixtures = compMatches.filter((m) => m.status !== 'Terminé')
   const byPoule = pouleKeys
@@ -135,7 +141,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
 
             {realScorers.length > 0 && (
               <div className="cp-block" id="statistiques">
-                <div className="cp-block-head"><h2>Statistiques</h2><span>{publishedScorers ? `Buteurs : ${publishedScorers.source}` : 'Buts et passes décisives confirmés'}</span></div>
+                <div className="cp-block-head"><h2>Statistiques</h2><span>{usePlatform && coverage.goals ? `Classement établi par la plateforme à partir des comptes rendus de chaque match (presse sportive, feuilles de match) : buteur connu pour ${coverage.attributed} des ${coverage.goals} buts (${Math.round((coverage.attributed / coverage.goals) * 100)} %) sur ${coverage.matches} matchs, ${coverage.assists} passes décisives connues. Mis à jour à chaque nouvelle source.` : publishedScorers ? `Buteurs : ${publishedScorers.source}` : 'Buts et passes décisives confirmés'}</span></div>
                 <div className="card-grid cols-2" style={{ alignItems: 'start' }}>
                   <div className="table-wrap">
                     <table className="data-table">
@@ -147,7 +153,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
                             <td>{i + 1}</td>
                             <td className="align-left">{s.slug ? <Link href={`/joueurs/${s.slug}`}>{s.player}</Link> : s.player}</td>
                             <td className="align-left">{s.club}</td>
-                            <td><b>{s.goals}</b></td>
+                            <td><b>{s.goals}</b>{'penalties' in s && Number(s.penalties) > 0 ? <span className="muted"> (dont {Number(s.penalties)} pen.)</span> : null}</td>
                           </tr>
                         ))}
                       </tbody>

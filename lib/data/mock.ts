@@ -1070,11 +1070,11 @@ type PublishedRow = [club: string, played: number, points: number, goalsFor: num
 export interface PublishedStanding { asOf: string; source: string; rows: PublishedRow[] }
 export const PUBLISHED_STANDINGS: Record<string, PublishedStanding> = {
   'comp-l1': {
-    asOf: 'après la 11e journée (28 décembre 2026), hors AFAD – FC Mouna',
-    source: 'Classement après la 8e journée (LE COIN DU FOOT, Footlive, AIP), complété des résultats des 9e, 10e et 11e journées enregistrés sur le site ; il concorde avec le classement publié par ami-sportif.com après la 10e journée (21 décembre 2026) et avec les totaux donnés après la 11e (28 décembre 2026 : ASEC et Yakro FC 19 points, US Tchologo 9, Bouaké FC 14, CO Korhogo 8). Bouaké – Agboville et Tchologo – Zoman (9e journée, reportés) restent à jouer ; AFAD – FC Mouna (11e journée) n’est pas compté, son score n’étant pas encore confirmé. Plusieurs scores des 9e et 11e journées sont encore à confirmer. Ordre : points, différence de buts, buts marqués.',
+    asOf: 'après la 11e journée (28 décembre 2026)',
+    source: 'Classement après la 8e journée (LE COIN DU FOOT, Footlive, AIP), complété des résultats des 9e, 10e et 11e journées enregistrés sur le site ; il concorde avec le classement publié par ami-sportif.com après la 10e journée (21 décembre 2026) et avec les totaux donnés après la 11e (28 décembre 2026 : ASEC et Yakro FC 19 points, US Tchologo 9, Bouaké FC 14, CO Korhogo 8). Bouaké – Agboville et Tchologo – Zoman (9e journée, reportés) restent à jouer. Il concorde aussi avec les rangs publiés par Mondialsport après la 11e journée (28 décembre 2026 : AFAD 3e, ISCA 4e, Mouna 5e, SOA 6e, tous à 17 points). Ordre : points, différence de buts, buts marqués.',
     rows: [
-      ['ASEC Mimosas', 11, 19, 13, 6, 5, 4, 2], ['Yakro FC', 11, 19, 12, 9, 5, 4, 2], ['ISCA Inova', 11, 17, 12, 10, 5, 2, 4], ['SOA', 11, 17, 11, 10, 5, 2, 4],
-      ['AFAD Plateau', 10, 16, 13, 9, 4, 4, 2], ['FC San Pedro', 11, 16, 11, 8, 5, 1, 5], ['FC Mouna', 10, 16, 10, 8, 5, 1, 4], ['Stella Club', 11, 16, 13, 13, 4, 4, 3],
+      ['ASEC Mimosas', 11, 19, 13, 6, 5, 4, 2], ['Yakro FC', 11, 19, 12, 9, 5, 4, 2], ['AFAD Plateau', 11, 17, 13, 9, 4, 5, 2], ['ISCA Inova', 11, 17, 12, 10, 5, 2, 4],
+      ['FC Mouna', 11, 17, 10, 8, 5, 2, 4], ['SOA', 11, 17, 11, 10, 5, 2, 4], ['FC San Pedro', 11, 16, 11, 8, 5, 1, 5], ['Stella Club', 11, 16, 13, 13, 4, 4, 3],
       ['Zoman FC', 10, 14, 8, 7, 3, 5, 2], ['Bouaké FC', 10, 14, 10, 10, 4, 2, 4], ['Stade d’Abidjan', 11, 14, 14, 15, 3, 5, 3], ['SOL FC', 11, 13, 14, 16, 3, 4, 4],
       ['ES Agboville', 10, 12, 10, 13, 3, 3, 4], ['US Tchologo', 10, 9, 8, 13, 1, 6, 3], ['OFC Adiaké', 11, 9, 7, 12, 2, 3, 6], ['CO Korhogo', 11, 8, 9, 16, 2, 2, 7],
     ],
@@ -1356,7 +1356,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
     source: 'Résultat réel confirmé via Eurosport.fr (calendrier & résultats Ligue 1 2026-2027, Côte d’Ivoire) — victoire 1-0 d’ES Agboville pour la 1ère journée.',
-  },  {
+  },
+  {
     slug: 'l1-j2-asec-mimosas-stella-club',
     competitionId: 'comp-l1',
     matchday: 2,
@@ -1427,8 +1428,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     venue: 'Complexe sportif de Bingerville',
     homeScore: 1,
     awayScore: 1,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Résultat réel confirmé par Eurosport (score 1-1) et Sofascore ; match nul relayé par la presse ivoirienne — 2e journée, buteurs non communiqués.',
+    events: [{ type: 'goal', team: 'home', player: 'Tre Degrange' }, { type: 'goal', team: 'away', player: 'Sanogo Ibrahim Moustapha' }],
+    source: 'Résultat réel confirmé par Eurosport (score 1-1) et Sofascore ; match nul relayé par la presse ivoirienne — 2e journée, buteurs non communiqués. Buteurs selon Mondialsport (« Ligue 1 LONACI (2è J) : Zoman et le COK coupent la poire en deux »), 5 octobre 2026 : Tre Degrange pour Zoman, Sanogo Ibrahim Moustapha pour Korhogo.',
   },
   {
     slug: 'l1-j2-isca-inova-bouake-fc',
@@ -1452,11 +1453,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     venue: 'Complexe sportif de Bingerville',
     homeScore: 5,
     awayScore: 6,
-    events: [
-      { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' },
-      { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' },
-    ],
-    source: 'Résultat réel confirmé par Foot Africa (« Le Stade d’Abidjan renverse SOL FC dans un match fou à 11 buts »), ami-sportif.com (16 octobre 2026) et DailySports — match en retard de la 2e journée (reporté le 7 octobre), joué le jeudi 15 octobre 2026 à Bingerville.',
+    events: [{ minute: 7, type: 'goal', team: 'away', player: 'Romaric Ouattara' }, { minute: 13, type: 'goal', team: 'away', player: 'Alassane Coulibaly' }, { minute: 28, type: 'goal', team: 'home', player: 'Siaka Bamba' }, { minute: 34, type: 'goal', team: 'away', player: 'Djessan Bi Privat' }, { minute: 40, type: 'goal', team: 'away', player: 'Samaké N’Zé' }, { minute: 45, type: 'goal', team: 'home', player: 'N’Guessan Michel' }, { minute: 45, type: 'goal', team: 'home', player: 'N’Guessan Michel' }, { minute: 51, type: 'goal', team: 'home', player: 'N’Guessan Michel' }, { minute: 53, type: 'goal', team: 'away', player: 'Djessan Bi Privat' }, { minute: 81, type: 'goal', team: 'home', player: 'N’Guessan Michel' }, { minute: 93, type: 'goal', team: 'away', player: 'Samaké N’Zé' }],
+    source: 'Résultat réel confirmé par Foot Africa (« Le Stade d’Abidjan renverse SOL FC dans un match fou à 11 buts »), ami-sportif.com (16 octobre 2026) et DailySports — match en retard de la 2e journée (reporté le 7 octobre), joué le jeudi 15 octobre 2026 à Bingerville. Buteurs selon Mondialsport (« Ligue 1 LONACI : Agboville domine Adiaké et s’installe sur le podium, le Stade s’offre SOL au terme d’un match spectaculaire »), 15 octobre 2026 : Romaric Ouattara (7e), Alassane Coulibaly (13e), Djessan Bi Privat (34e, 53e) et Samaké N’Zé (40e, 90+3) pour le Stade d’Abidjan ; quadruplé de Michel N’Guessan (45+1, 45+3, 51e, 81e) et Siaka Bamba (28e) pour SOL FC.',
   },
   {
     slug: 'l1-j2-es-agboville-ofc-adiake',
@@ -1473,8 +1471,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
       { minute: 45, type: 'goal', team: 'home', player: 'Paul Bouabré' },
       { type: 'goal', team: 'away' },
     ],
-    source: 'Score publié par une seule source (DailySports, « Agboville bat OFC Adiaké ») — à confirmer. Match en retard de la 2e journée (reporté le 7 octobre), joué au CNTF de Bingerville après la 3e journée ; date exacte non communiquée (au plus tard le 15 octobre).',
-    scoreConfirmed: false,
+    source: 'Score publié par DailySports, « Agboville bat OFC Adiaké ». Match en retard de la 2e journée (reporté le 7 octobre), joué au CNTF de Bingerville après la 3e journée ; date exacte non communiquée (au plus tard le 15 octobre). Score et buteurs d’Agboville confirmés par Mondialsport (« Ligue 1 LONACI : Agboville domine Adiaké et s’installe sur le podium, le Stade s’offre SOL au terme d’un match spectaculaire »), 15 octobre 2026 : Yann Camus (5e) et Paul Bouabré (45e) ; buteur d’Adiaké non communiqué.',
   },
   {
     slug: 'l1-j4-yakro-fc-sol-fc',
@@ -1487,10 +1484,10 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [
-      { minute: 45, type: 'goal', team: 'away', player: 'Michel Asso' },
+      { minute: 45, type: 'goal', team: 'away', player: 'N’Guessan Michel' },
       { minute: 72, type: 'goal', team: 'home', player: 'Christian Akala' },
     ],
-    source: 'Score publié (DailySports, « SOL et Yamoussoukro se partagent les points »). Michel Asso marque pour SOL FC dans le temps additionnel de la 1re période (45+3), Christian Akala égalise à la 72e. Score confirmé par Footlive (fiche du club).',
+    source: 'Score publié (DailySports, « SOL et Yamoussoukro se partagent les points »). Michel Asso marque pour SOL FC dans le temps additionnel de la 1re période (45+3), Christian Akala égalise à la 72e. Score confirmé par Footlive (fiche du club). Buteur de SOL nommé N’Guessan Michel (45e) par Mondialsport (« Ligue 1 LONACI (4è J) : le Stade s’impose devant Zoman et prend les commandes, Yamoussoukro et SOL se neutralisent »), 19 octobre 2026 ; DailySports l’écrit « Michel Asso ».',
   },
   {
     slug: 'l1-j4-es-agboville-fc-mouna',
@@ -1520,7 +1517,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
       { minute: 82, type: 'goal', team: 'away' },
     ],
     source: 'Score publié (Supersport CI, « Ligue 1 (4ej) : Le Stade d’Abidjan domine Zoman FC (2-0) »). Ouverture du score de Romaric Ouattara à la 17e, but contre son camp à la 82e ; match joué le dimanche 18 octobre 2026. Score confirmé par Footlive (fiche du club).',
-  },  {
+  },
+  {
     slug: 'l1-j4-ofc-adiake-us-tchologo',
     competitionId: 'comp-l1',
     matchday: 4,
@@ -1531,7 +1529,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayScore: 0,
     events: [],
     source: 'Résultat confirmé par Sofascore et Foot Africa (match nul 0-0, 0-0 à la mi-temps) — 4e journée, mardi 20 octobre 2026.',
-  },  {
+  },
+  {
     slug: 'l1-j5-fc-mouna-zoman-fc',
     competitionId: 'comp-l1',
     matchday: 5,
@@ -1542,10 +1541,10 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'Zoman FC',
     homeScore: 1,
     awayScore: 0,
-    events: [{ type: 'goal', team: 'home', player: 'Toure Lamine' }],
-    source: 'Score publié par une seule source (Supersport CI, « Ligue 1 (5e journée) : Mouna enchaîne face à Zoman ») — à confirmer. But de Touré Lamine en première période ; Zoman FC a manqué un penalty. Match joué le vendredi 23 octobre 2026.',
-    scoreConfirmed: false,
-  },  {
+    events: [{ minute: 13, type: 'goal', team: 'home', player: 'Toure Lamine' }],
+    source: 'Score publié par Supersport CI, « Ligue 1 (5e journée) : Mouna enchaîne face à Zoman ». But de Touré Lamine en première période ; Zoman FC a manqué un penalty. Match joué le vendredi 23 octobre 2026. Score confirmé par Mondialsport (« Ligue 1 LONACI : le FC Mouna domine Zoman en ouverture de la 5è journée »), 23 octobre 2026 : Lamine Touré dit « Danjuma » (13e).',
+  },
+  {
     slug: 'l1-j5-sol-fc-es-agboville',
     competitionId: 'comp-l1',
     matchday: 5,
@@ -1574,13 +1573,10 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'Bouaké FC',
     homeScore: 2,
     awayScore: 1,
-    events: [
-      { minute: 10, type: 'goal', team: 'home', player: 'Ouattara Bourahima' },
-      { minute: 21, type: 'goal', team: 'home', player: 'Toure Cheick Lamzi' },
-      { type: 'goal', team: 'away' },
-    ],
-    source: 'Résultat confirmé par Sport-Ivoire (« OFC Adiaké 2-1 FC Bouaké ») et Supersport CI (« Adiaké décroche sa première victoire ») — buts d’Ouattara Bourahima (10e) et de Touré Cheick Lamzy (21e) ; buteur de Bouaké FC non communiqué. 5e journée, samedi 24 octobre 2026.',
-  },  {
+    events: [{ minute: 10, type: 'goal', team: 'home', player: 'Ouattara Bourahima' }, { minute: 21, type: 'goal', team: 'home', player: 'Toure Cheick Lamzi' }, { minute: 45, type: 'goal', team: 'away', player: 'Karamoko Aboubacar' }],
+    source: 'Résultat confirmé par Sport-Ivoire (« OFC Adiaké 2-1 FC Bouaké ») et Supersport CI (« Adiaké décroche sa première victoire ») — buts d’Ouattara Bourahima (10e) et de Touré Cheick Lamzy (21e) ; buteur de Bouaké FC non communiqué. 5e journée, samedi 24 octobre 2026. Buteur de Bouaké FC selon Mondialsport (« Ligue 1 LONACI (5è J) : Agboville vient à bout de SOL et prend les commandes, Adiaké sort de la zone rouge »), 24 octobre 2026 : Karamoko Aboubacar (45+2).',
+  },
+  {
     slug: 'l1-j5-us-tchologo-stade-d-abidjan',
     competitionId: 'comp-l1',
     matchday: 5,
@@ -1592,11 +1588,12 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [
-      { minute: 28, type: 'goal', team: 'home', player: 'Zouhoule Elvis' },
+      { minute: 28, type: 'goal', team: 'home', player: 'Zouhoule Elvis (sur penalty)' },
       { minute: 90, type: 'goal', team: 'away', player: 'Coulibaly Alassane' },
     ],
     source: 'Score publié (Supersport CI, « Le Stade d’Abidjan et Tchologo se neutralisent (1-1) »). Buts de Zouhoulé Elvis (28e) et de Coulibaly Alassane (90+5e) ; équipes des buteurs déduites des effectifs (feuille de match officielle d’US Tchologo, buts antérieurs d’Alassane Coulibaly pour le Stade d’Abidjan). 5e journée, dimanche 25 octobre 2026. Score confirmé par Footlive (fiche du club).',
-  },  {
+  },
+  {
     slug: 'l1-j5-isca-inova-stella-club',
     competitionId: 'comp-l1',
     matchday: 5,
@@ -1607,9 +1604,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'Stella Club',
     homeScore: 1,
     awayScore: 2,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score donné par les sites de résultats (Footlive, foot-actu, b-sport.info), aucun compte rendu de presse ivoirienne — à confirmer. 5e journée, dimanche 25 octobre 2026 ; buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ type: 'goal', team: 'home', player: 'Tchoutchou Guy' }, { type: 'goal', team: 'away', player: 'Diarrassouba Drissa' }, { type: 'goal', team: 'away', player: 'Koné Abou' }],
+    source: 'Score donné par les sites de résultats (Footlive, foot-actu, b-sport.info), aucun compte rendu de presse ivoirienne. 5e journée, dimanche 25 octobre 2026. Score confirmé par Mondialsport (« Ligue 1 LONACI (5è J) : le Stella s’offre ISCA »), 26 octobre 2026 : Diarrassouba Drissa et Koné Abou pour le Stella, Tchoutchou Guy pour ISCA.',
   },
   {
     slug: 'l1-j4-stella-club-afad-plateau',
@@ -1621,9 +1617,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'AFAD Plateau',
     homeScore: 1,
     awayScore: 1,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score donné par Footlive (fiches des clubs) — à confirmer. 4e journée, reprogrammée au jeudi 5 novembre 2026 (date et heure confirmées par le site officiel de l’ASEC pour ISCA – ASEC) ; buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ minute: 45, type: 'goal', team: 'away', player: 'Benedict Minoungou' }, { type: 'goal', team: 'home' }],
+    source: 'Score donné par Footlive (fiches des clubs). 4e journée, reprogrammée au jeudi 5 novembre 2026 (date et heure confirmées par le site officiel de l’ASEC pour ISCA – ASEC). Score confirmé par Mondialsport (« Ligue 1 LONACI (4è J) : le FC San Pedro fait chuter la SOA, Bouaké enfonce le COK, le Stella arrache le nul face à l’AFAD »), 5 novembre 2026 : Benedict Minoungou (45e) ouvre le score pour l’AFAD, le Stella égalise dans les dix dernières minutes (buteur non communiqué).',
   },
   {
     slug: 'l1-j4-bouake-fc-co-korhogo',
@@ -1635,9 +1630,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'CO Korhogo',
     homeScore: 2,
     awayScore: 0,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Score donné par Footlive (fiches des clubs) — à confirmer. 4e journée, reprogrammée au jeudi 5 novembre 2026 (date et heure confirmées par le site officiel de l’ASEC pour ISCA – ASEC) ; buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ type: 'goal', team: 'home', player: 'Diomandé Amed' }, { type: 'goal', team: 'home' }],
+    source: 'Score donné par Footlive (fiches des clubs). 4e journée, reprogrammée au jeudi 5 novembre 2026 (date et heure confirmées par le site officiel de l’ASEC pour ISCA – ASEC). Score confirmé par Mondialsport (« Ligue 1 LONACI (4è J) : le FC San Pedro fait chuter la SOA, Bouaké enfonce le COK, le Stella arrache le nul face à l’AFAD »), 5 novembre 2026, qui cite une réalisation de Diomandé Amed ; auteur de l’autre but non communiqué.',
   },
   {
     slug: 'l1-j4-fc-san-pedro-soa',
@@ -1650,9 +1644,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'SOA',
     homeScore: 1,
     awayScore: 0,
-    events: [{ type: 'goal', team: 'home' }],
-    source: 'Score donné par Footlive (fiches des clubs) — à confirmer. 4e journée, reprogrammée au jeudi 5 novembre 2026 (date et heure confirmées par le site officiel de l’ASEC pour ISCA – ASEC) ; buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ minute: 70, type: 'goal', team: 'home', player: 'Camara Lamine' }],
+    source: 'Score donné par Footlive (fiches des clubs). 4e journée, reprogrammée au jeudi 5 novembre 2026 (date et heure confirmées par le site officiel de l’ASEC pour ISCA – ASEC). Score confirmé par Mondialsport (« Ligue 1 LONACI (4è J) : le FC San Pedro fait chuter la SOA, Bouaké enfonce le COK, le Stella arrache le nul face à l’AFAD »), 5 novembre 2026 : but de Camara Lamine (70e), au stade Laurent Pokou.',
   },
   {
     slug: 'l1-j4-isca-inova-asec-mimosas',
@@ -1665,9 +1658,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'ASEC Mimosas',
     homeScore: 1,
     awayScore: 1,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score donné par Footlive (fiches des clubs) — à confirmer. 4e journée, reprogrammée au jeudi 5 novembre 2026 (date et heure confirmées par le site officiel de l’ASEC pour ISCA – ASEC) ; buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ minute: 47, type: 'goal', team: 'home', player: 'Quaicoé Enoch' }, { minute: 88, type: 'goal', team: 'away', player: 'Amany Armel' }],
+    source: 'Score donné par Footlive (fiches des clubs). 4e journée, reprogrammée au jeudi 5 novembre 2026 (date et heure confirmées par le site officiel de l’ASEC pour ISCA – ASEC). Score confirmé par Mondialsport (« Ligue 1 LONACI : l’ASEC arrache le nul face à ISCA »), 6 novembre 2026 : Quaicoé Enoch (47e) pour ISCA, Amany Armel (88e) pour l’ASEC, au stade Alassane Ouattara d’Ebimpé.',
   },
   {
     slug: 'l1-j5-soa-co-korhogo',
@@ -1680,8 +1672,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'CO Korhogo',
     homeScore: 2,
     awayScore: 0,
-    events: [{ minute: 42, type: 'goal', team: 'home', player: 'Siaka Diakité' }, { minute: 90, type: 'goal', team: 'home', player: 'Idrissa Traoré' }],
-    source: 'Résultat confirmé par Sofascore (feuille de match : buts de Siaka Diakité à la 42e et d’Idrissa Traoré à la 90e, mi-temps 1-0), Sport-Ivoire (« Lonaci-5e journée en retard : L’ASEC Mimosas décolle enfin ! ») et Supersport CI (« La SOA prend provisoirement les commandes », qui indique 40e et 89e) ; la SOA prend la tête avec 10 points. Match en retard de la 5e journée, dimanche 1er novembre 2026.',
+    events: [{ minute: 42, type: 'goal', team: 'home', player: 'Siaka Diakité' }, { minute: 90, type: 'goal', team: 'home', player: 'Traoré Idriss' }],
+    source: 'Résultat confirmé par Sofascore (feuille de match : buts de Siaka Diakité à la 42e et d’Idrissa Traoré à la 90e, mi-temps 1-0), Sport-Ivoire (« Lonaci-5e journée en retard : L’ASEC Mimosas décolle enfin ! ») et Supersport CI (« La SOA prend provisoirement les commandes », qui indique 40e et 89e) ; la SOA prend la tête avec 10 points. Match en retard de la 5e journée, dimanche 1er novembre 2026. Le buteur « Idrissa Traoré » de Sofascore est écrit Traoré Idriss par Mondialsport (2 novembre 2026), comme pour ses autres buts de la saison.',
   },
   {
     slug: 'l1-j5-afad-plateau-yakro-fc',
@@ -1737,8 +1729,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     venue: 'Stade de la Paix, Bouaké',
     homeScore: 0,
     awayScore: 3,
-    events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Résultat réel confirmé par Sport-Ivoire et ami-sportif.com (« le FC San Pedro brille ») — victoire 3-0 du FC San Pedro à Bouaké (3e journée).',
+    events: [{ minute: 19, type: 'goal', team: 'away', player: 'Dosso Issouf' }, { minute: 39, type: 'goal', team: 'away', player: 'Karamoko Alpha' }, { minute: 89, type: 'goal', team: 'away', player: 'Aby Kassi Théo' }],
+    source: 'Résultat réel confirmé par Sport-Ivoire et ami-sportif.com (« le FC San Pedro brille ») — victoire 3-0 du FC San Pedro à Bouaké (3e journée). Buteurs selon Mondialsport (« Ligue 1 LONACI (3è J) : le FC San Pedro humilie Bouaké FC »), 10 octobre 2026 : Dosso Issouf (19e), Karamoko Alpha (39e) et Aby Kassi Théo (89e).',
   },
   {
     slug: 'l1-j3-stade-d-abidjan-es-agboville',
@@ -1948,7 +1940,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     ],
     source: 'Score publié par une seule source (Foot Africa, « L’Africa Sports renverse le Sporting Club de Gagnoa ») — à confirmer. Match joué le samedi 17 octobre 2026 à 18h00 (feuille de match officielle LFP) ; Gagnoa ouvre le score par Yao Koiame, doublé de Teddy Maé (71e, 82e).',
     scoreConfirmed: false,
-  },  {
+  },
+  {
     slug: 'l2-j4-africa-sports-denguele-fc',
     competitionId: 'comp-l2',
     matchday: 4,
@@ -1963,7 +1956,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
       { minute: 17, type: 'goal', team: 'away', player: 'Goua Bi' },
     ],
     source: 'Résultat confirmé par Supersport CI (« Denguélé inflige à l’Africa sa première défaite de la saison »), ami-sportif.com et L’Infodrome — Ligue 2, poule A, 4e journée, samedi 24 octobre 2026 au Stade Robert Champroux. Buts de Bissouma (8e) et Goua Bi (17e).',
-  },  {
+  },
+  {
     slug: 'l2-j4-jac-angre-fc-osa',
     competitionId: 'comp-l2',
     matchday: 4,
@@ -2027,7 +2021,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     events: [{ type: 'goal', team: 'home' }],
     source: 'Score publié par une seule source (ami-sportif.com, « Ligue 2 Côte d’Ivoire 2026-2027 : résultats de la 4e journée », 26 octobre 2026) — à confirmer. Poule A, 4e journée, jouée le week-end des 24 et 25 octobre 2026 (date exacte non communiquée) ; buteurs non communiqués.',
     scoreConfirmed: false,
-  },  {
+  },
+  {
     slug: 'l2-j4-2-plateaux-fc-racing-club-abidjan',
     competitionId: 'comp-l2',
     matchday: 4,
@@ -2051,7 +2046,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     events: [{ type: 'goal', team: 'away' }],
     source: 'Score publié par une seule source (ami-sportif.com, « Ligue 2 Côte d’Ivoire 2026-2027 : résultats de la 4e journée », 26 octobre 2026) — à confirmer. Poule B, 4e journée, jouée le week-end des 24 et 25 octobre 2026 (date exacte non communiquée) ; buteurs non communiqués.',
     scoreConfirmed: false,
-  },  {
+  },
+  {
     slug: 'l2-j4-atlantis-fc-espi',
     competitionId: 'comp-l2',
     matchday: 4,
@@ -2205,7 +2201,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ minute: 9, type: 'goal', team: 'home', player: 'Diby Bérenger' }, { type: 'goal', team: 'home' }, { minute: 61, type: 'goal', team: 'away', player: 'Alassane Zeba' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne et fiches des clubs). Score confirmé par Supersport CI (« Ligue 1 (6e journée) : L’ASEC Mimosas repart de Korhogo battue ») : Diby Bérenger ouvre le score pour le COK à la 9e minute, Alassane Zeba réduit l’écart pour l’ASEC à la 61e ; auteur du 2e but de Korhogo non communiqué dans l’extrait publié. 6e journée (reportée lors de la trêve internationale, jouée du 20 au 22 novembre 2026). Stade et arbitres selon le programme officiel de la LFP. Score également publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026).',
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne et fiches des clubs). Score confirmé par Supersport CI (« Ligue 1 (6e journée) : L’ASEC Mimosas repart de Korhogo battue ») : Diby Bérenger ouvre le score pour le COK à la 9e minute, Alassane Zeba réduit l’écart pour l’ASEC à la 61e ; auteur du 2e but de Korhogo non communiqué dans l’extrait publié. 6e journée (reportée lors de la trêve internationale, jouée du 20 au 22 novembre 2026). Stade et arbitres selon le programme officiel de la LFP. Score également publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026). Attention : Mondialsport (« Ligue 1 LONACI (6è J) : L’ASEC s’incline à Korhogo ! »), 21 novembre 2026 présente Alassane Zeba (61e) comme auteur du 2e but du COK et Kouyaté Ben comme buteur de l’ASEC (64e) ; les deux sources divergent, l’attribution reste à vérifier.',
   },
   {
     slug: 'l1-j6-afad-plateau-isca-inova',
@@ -2279,8 +2275,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'OFC Adiaké',
     homeScore: 1,
     awayScore: 0,
-    events: [{ type: 'goal', team: 'home', player: 'Coulibaly Lassiné' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne et fiches des clubs). Score confirmé par Supersport CI (avant-match de la 7e journée : « courte, mais précieuse victoire aux dépens de l’OFC Adiaké (1-0) », Coulibaly Lassiné « unique buteur face à Adiaké »). 6e journée (reportée lors de la trêve internationale, jouée du 20 au 22 novembre 2026). Stade et arbitres selon le programme officiel de la LFP. Score également publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026).',
+    events: [{ minute: 80, type: 'goal', team: 'home', player: 'Coulibaly Lassiné' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne et fiches des clubs). Score confirmé par Supersport CI (avant-match de la 7e journée : « courte, mais précieuse victoire aux dépens de l’OFC Adiaké (1-0) », Coulibaly Lassiné « unique buteur face à Adiaké »). 6e journée (reportée lors de la trêve internationale, jouée du 20 au 22 novembre 2026). Stade et arbitres selon le programme officiel de la LFP. Score également publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026). Minute du but selon Mondialsport (« Ligue 1 LONACI : la SOA domine les débats, Adiaké et Tchologo dans le dur »), 23 novembre 2026 : Coulibaly Lassiné (80e).',
   },
   {
     slug: 'l1-j7-stade-d-abidjan-soa',
@@ -2293,8 +2289,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'SOA',
     homeScore: 2,
     awayScore: 1,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne et fiches des clubs) ; score confirmé par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026). Affiche annoncée par Supersport CI au complexe sportif de Bingerville. 7e journée (28-29 novembre 2026) ; buteurs non communiqués.',
+    events: [{ minute: 45, type: 'goal', team: 'home', player: 'Romaric Ouattara' }, { minute: 91, type: 'goal', team: 'away', player: 'Ibrahim Camara' }, { minute: 94, type: 'goal', team: 'home', player: 'Steeve Koffi' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne et fiches des clubs) ; score confirmé par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026). Affiche annoncée par Supersport CI au complexe sportif de Bingerville. 7e journée (28-29 novembre 2026). Buteurs selon Mondialsport (« Ligue 1 LONACI (7è J) : le Stade d’Abidjan vient à bout de la SOA, l’ASEC domine Adiaké »), 28 novembre 2026 : Romaric Dognimin Ouattara (45+2) et Steeve Koffi (90+4) pour le Stade, Ibrahim Camara (90+1) pour la SOA.',
   },
   {
     slug: 'l1-j7-asec-mimosas-ofc-adiake',
@@ -2307,8 +2303,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'OFC Adiaké',
     homeScore: 1,
     awayScore: 0,
-    events: [{ type: 'goal', team: 'home' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne et fiches des clubs) ; score confirmé par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026). 7e journée (28-29 novembre 2026) ; buteurs non communiqués. Stade selon le programme officiel de la LFP.',
+    events: [{ type: 'goal', team: 'home', player: 'Kevin Bakaré' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne et fiches des clubs) ; score confirmé par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026). 7e journée (28-29 novembre 2026). Stade selon le programme officiel de la LFP. Buteur selon Mondialsport (« Ligue 1 LONACI (7è J) : le Stade d’Abidjan vient à bout de la SOA, l’ASEC domine Adiaké »), 28 novembre 2026 : Kevin Bakaré.',
   },
   {
     slug: 'l1-j7-yakro-fc-isca-inova',
@@ -3148,8 +3144,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'US Tchologo',
     homeScore: 1,
     awayScore: 1,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) ; score confirmé par l’AIP (« Ligue 1 (8e J) : l’ASEC Mimosas toujours en quête de repères après un nul face au Stade d’Abidjan », 7 décembre 2026). 8e journée, vendredi 4 décembre 2026 au complexe sportif de Bingerville (feuille de match officielle) ; buteurs non communiqués.',
+    events: [{ minute: 34, type: 'goal', team: 'away', player: 'Zouhoule Elvis' }, { type: 'goal', team: 'home', player: 'Doudou Traoré' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) ; score confirmé par l’AIP (« Ligue 1 (8e J) : l’ASEC Mimosas toujours en quête de repères après un nul face au Stade d’Abidjan », 7 décembre 2026). 8e journée, vendredi 4 décembre 2026 au complexe sportif de Bingerville (feuille de match officielle). Buteurs selon Mondialsport (« Ligue 1 LONACI : Agboville arrache le point du nul face à Tchologo en ouverture de la 8è journée »), 4 décembre 2026 : Zouhoule Elvis (34e) pour Tchologo, Doudou Traoré en toute fin de match pour Agboville.',
   },
   {
     slug: 'l1-j8-ofc-adiake-stella-club',
@@ -3162,7 +3158,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'Stella Club',
     homeScore: 1,
     awayScore: 1,
-    events: [{ minute: 57, type: 'goal', team: 'home', player: 'Arouna Bolagbenti' }, { minute: 73, type: 'goal', team: 'away', player: 'Drissa Diarrassouba' }],
+    events: [{ minute: 57, type: 'goal', team: 'home', player: 'Arouna Bolagbenti' }, { minute: 73, type: 'goal', team: 'away', player: 'Drissa Diarrassouba (sur penalty)' }],
     source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 : Le Stella freiné dans son élan ») : l’OFC Adiaké ouvre le score, le Stella égalise sur penalty en seconde période ; buteurs non communiqués ; score également confirmé par l’AIP (« Ligue 1 (8e J) : l’ASEC Mimosas toujours en quête de repères après un nul face au Stade d’Abidjan », 7 décembre 2026). Stade selon ami-sportif.com. Buteurs selon ami-sportif.com (« Ligue 1 ivoirienne : Bouaké FC sur le podium, le Stade d’Abidjan conserve son fauteuil de leader », 7 décembre 2026) : Arouna Bolagbenti ouvre le score à la 57e, Drissa Diarrassouba égalise sur penalty à la 73e.',
   },
   {
@@ -3367,8 +3363,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 13 décembre 2026) — à confirmer. 9e journée, stade selon Supersport CI ; buteurs non communiqués.',
-    scoreConfirmed: false,
+    source: 'Score publié par Footlive, page de la Ligue 1 ivoirienne, 13 décembre 2026. 9e journée, stade selon Supersport CI. Score 1-1 confirmé par Mondialsport (« Ligue 1 LONACI (9è J) : le Stella se défait du Stade et prend les commandes, ISCA domine Korhogo »), 14 décembre 2026.',
   },
   {
     slug: 'l1-j9-soa-sol-fc',
@@ -3382,8 +3377,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 13 décembre 2026) — à confirmer. 9e journée, stade selon Supersport CI ; le match nul est confirmé par le classement de Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026) (SOA 14 points, SOL FC 10 points), le score exact reste à confirmer ; buteurs non communiqués.',
-    scoreConfirmed: false,
+    source: 'Score publié par Footlive, page de la Ligue 1 ivoirienne, 13 décembre 2026. 9e journée, stade selon Supersport CI ; le match nul est confirmé par le classement de Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026) (SOA 14 points, SOL FC 10 points). Score 0-0 confirmé par Mondialsport (« Ligue 1 LONACI (9è J) : le Stella se défait du Stade et prend les commandes, ISCA domine Korhogo »), 14 décembre 2026.',
   },
   {
     slug: 'l1-j9-stella-club-stade-d-abidjan',
@@ -3396,8 +3390,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'Stade d’Abidjan',
     homeScore: 2,
     awayScore: 0,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026) : le Stella prend la tête avec 16 points. Stade selon Supersport CI ; buteurs non communiqués.',
+    events: [{ minute: 67, type: 'goal', team: 'home', player: 'Goh Richmond' }, { minute: 88, type: 'goal', team: 'home', player: 'Tra Béranger' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026) : le Stella prend la tête avec 16 points. Stade selon Supersport CI. Buteurs selon Mondialsport (« Ligue 1 LONACI (9è J) : le Stella se défait du Stade et prend les commandes, ISCA domine Korhogo »), 14 décembre 2026 : Goh Richmond (67e) et Tra Béranger (88e).',
   },
   {
     slug: 'l2-j11-africa-sports-leader-foot',
@@ -3440,9 +3434,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'CO Korhogo',
     homeScore: 2,
     awayScore: 1,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score donné par une seule source (Footlive, page de l’ISCA, 16 décembre 2026) — à confirmer. La victoire de l’ISCA est corroborée par le classement de Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026 : ISCA 14 points, CO Korhogo 8). Stade selon Supersport CI ; buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ minute: 22, type: 'goal', team: 'home', player: 'Yaméogo Guy' }, { minute: 45, type: 'goal', team: 'home', player: 'Somé Adama' }, { type: 'goal', team: 'away' }],
+    source: 'Score donné par Footlive, page de l’ISCA, 16 décembre 2026. La victoire de l’ISCA est corroborée par le classement de Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026 : ISCA 14 points, CO Korhogo 8). Stade selon Supersport CI. Score confirmé par Mondialsport (« Ligue 1 LONACI (9è J) : le Stella se défait du Stade et prend les commandes, ISCA domine Korhogo »), 14 décembre 2026 : Yaméogo Guy (22e) et Somé Adama (45+1) pour ISCA ; buteur de Korhogo non communiqué.',
   },
   {
     slug: 'l1-j10-sol-fc-asec-mimosas',
@@ -3483,8 +3476,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'FC Mouna',
     homeScore: 2,
     awayScore: 4,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 (10e journée) : La SOA reprend les commandes, Mouna surprend le Stella », 19 décembre 2026). Le FC Mouna rejoint le Stella à 16 points. Stade selon ami-sportif.com. Buteurs non communiqués.',
+    events: [{ minute: 45, type: 'goal', team: 'away', player: 'Kamara Aziz' }, { minute: 45, type: 'goal', team: 'home', player: 'Diarrassouba Drissa (sur penalty)' }, { minute: 69, type: 'goal', team: 'away', player: 'Stane Dou' }, { minute: 87, type: 'goal', team: 'away', player: 'Joseph Eloye' }, { minute: 95, type: 'goal', team: 'away', player: 'Souleymane Ouattara' }, { type: 'goal', team: 'home' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne) et confirmé par Supersport CI (« Ligue 1 (10e journée) : La SOA reprend les commandes, Mouna surprend le Stella », 19 décembre 2026). Le FC Mouna rejoint le Stella à 16 points. Stade selon ami-sportif.com. Buteurs non communiqués. Buteurs de Mouna selon Mondialsport (« Ligue 1 LONACI (10è J) : Mouna domine le Stella, la SOA renverse Agboville »), 19 décembre 2026 : Kamara Aziz (45+3), Stane Dou (69e), Joseph Eloye (87e) et Souleymane Ouattara (90+5). Penalty de Diarrassouba Drissa (45+4) pour le Stella selon DailySports ; auteur du 2e but du Stella non communiqué.',
   },
   {
     slug: 'l1-j10-yakro-fc-us-tchologo',
@@ -3578,9 +3571,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'FC San Pedro',
     homeScore: 0,
     awayScore: 2,
-    events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 26 décembre 2026) — à confirmer. La victoire de FC San Pedro est corroborée par le titre de Supersport CI (« Ligue 1 (11e journée) : Le Stella cale encore, San Pedro assure », 26 décembre 2026), dont le texte n’a pas pu être lu. 11e journée ; stade et buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ minute: 70, type: 'goal', team: 'away', player: 'Issouf Dosso' }, { minute: 76, type: 'goal', team: 'away', player: 'Amalaman Allou' }],
+    source: 'Score publié par Footlive, page de la Ligue 1 ivoirienne, 26 décembre 2026. La victoire de FC San Pedro est corroborée par le titre de Supersport CI (« Ligue 1 (11e journée) : Le Stella cale encore, San Pedro assure », 26 décembre 2026), dont le texte n’a pas pu être lu. 11e journée ; stade précisé ci-dessous. Score confirmé par Mondialsport (« Ligue 1 LONACI : SOL FC se défait du Stella, San Pedro terrasse Adiaké »), 26 décembre 2026 : Issouf Dosso (70e) et Amalaman Allou (76e), au Centre national technique de Bingerville.',
   },
   {
     slug: 'l1-j11-sol-fc-stella-club',
@@ -3592,9 +3584,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'Stella Club',
     homeScore: 2,
     awayScore: 0,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 26 décembre 2026) — à confirmer. La contre-performance du Stella est corroborée par le titre de Supersport CI (« Ligue 1 (11e journée) : Le Stella cale encore, San Pedro assure », 26 décembre 2026), dont le texte n’a pas pu être lu. 11e journée ; stade et buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ minute: 58, type: 'goal', team: 'home', player: 'Assemian Ariel' }, { minute: 64, type: 'goal', team: 'home', player: 'Moussa Fofana' }],
+    source: 'Score publié par Footlive, page de la Ligue 1 ivoirienne, 26 décembre 2026. La contre-performance du Stella est corroborée par le titre de Supersport CI (« Ligue 1 (11e journée) : Le Stella cale encore, San Pedro assure », 26 décembre 2026), dont le texte n’a pas pu être lu. 11e journée ; stade précisé ci-dessous. Score confirmé par Mondialsport (« Ligue 1 LONACI : SOL FC se défait du Stella, San Pedro terrasse Adiaké »), 26 décembre 2026 : Assemian Ariel (58e) et Moussa Fofana (64e), au Complexe sportif de Bingerville.',
   },
   {
     slug: 'l1-j11-asec-mimosas-es-agboville',
@@ -3606,8 +3597,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'ES Agboville',
     homeScore: 3,
     awayScore: 1,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home', player: 'Adama Fofana' }, { type: 'goal', team: 'home', player: 'Zouzoua Caleb' }, { type: 'goal', team: 'away', player: 'Formoso Da Silva' }],
-    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne, 27 décembre 2026) et confirmé par ami-sportif.com (« Ligue 1 ivoirienne/ J 11 : l’US Tchologo retrouve la victoire, l’ASEC Mimosas provisoirement leader », 28 décembre 2026) : but contre son camp du gardien d’Agboville, Adama Fofana et Zouzoua Caleb pour l’ASEC, Formoso Da Silva pour Agboville (minutes non communiquées). Victoire corroborée par Supersport CI (« L’ASEC reprend provisoirement les commandes »). L’ASEC (19 points) prend provisoirement la tête. 11e journée.',
+    events: [{ minute: 35, type: 'goal', team: 'home' }, { minute: 74, type: 'goal', team: 'home', player: 'Adama Fofana' }, { minute: 95, type: 'goal', team: 'home', player: 'Zouzoua Caleb' }, { type: 'goal', team: 'away', player: 'Formoso Da Silva (sur penalty)' }],
+    source: 'Score donné par Footlive (page de la Ligue 1 ivoirienne, 27 décembre 2026) et confirmé par ami-sportif.com (« Ligue 1 ivoirienne/ J 11 : l’US Tchologo retrouve la victoire, l’ASEC Mimosas provisoirement leader », 28 décembre 2026) : but contre son camp du gardien d’Agboville, Adama Fofana et Zouzoua Caleb pour l’ASEC, Formoso Da Silva pour Agboville (minutes non communiquées). Victoire corroborée par Supersport CI (« L’ASEC reprend provisoirement les commandes »). L’ASEC (19 points) prend provisoirement la tête. 11e journée. Détail selon Mondialsport (« Ligue 1 LONACI : l’ASEC domine Agboville, ISCA bat le Stade, Yamoussoukro s’impose devant Korhogo, Bouaké s’incline face à Tchologo »), 28 décembre 2026 : contre son camp de Saré Ibrahim (35e), Fofana Adama (74e), Zouzoua Caleb (90+5) ; penalty de Da Silva pour Agboville.',
   },
   {
     slug: 'l1-j11-yakro-fc-co-korhogo',
@@ -3632,9 +3623,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'Stade d’Abidjan',
     homeScore: 2,
     awayScore: 0,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 27 décembre 2026) — à confirmer. 11e journée ; stade et buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home', player: 'Quaicoé Enoch' }],
+    source: 'Score publié par Footlive, page de la Ligue 1 ivoirienne, 27 décembre 2026. 11e journée ; stade précisé ci-dessous. Score confirmé par Mondialsport (« Ligue 1 LONACI : l’ASEC domine Agboville, ISCA bat le Stade, Yamoussoukro s’impose devant Korhogo, Bouaké s’incline face à Tchologo »), 28 décembre 2026 : un but contre son camp et une réalisation de Quaicoé Enoch.',
   },
   {
     slug: 'l1-j11-soa-zoman-fc',
@@ -3647,9 +3637,22 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'Zoman FC',
     homeScore: 0,
     awayScore: 2,
-    events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (Footlive, page de la Ligue 1 ivoirienne, 28 décembre 2026) — à confirmer. 11e journée ; stade selon DailySports (« Ligue 1 ivoirienne : programme complet, dates, stades et horaires de la 11e journée ») ; buteurs non communiqués.',
-    scoreConfirmed: false,
+    events: [{ minute: 15, type: 'goal', team: 'away', player: 'Bamba Vamoussa' }, { minute: 89, type: 'goal', team: 'away', player: 'Wapo Ange' }],
+    source: 'Score publié par Footlive, page de la Ligue 1 ivoirienne, 28 décembre 2026. 11e journée ; stade selon DailySports (« Ligue 1 ivoirienne : programme complet, dates, stades et horaires de la 11e journée »). Score confirmé par Mondialsport (« Ligue 1 LONACI (11è J) : Zoman fait chuter la SOA, l’AFAD et Mouna se neutralisent »), 28 décembre 2026 : Bamba Vamoussa (15e) et Wapo Ange (89e). Mondialsport situe le match au stade Robert Champroux de Marcory, DailySports au stade Charles Konan Banny : lieu à vérifier.',
+  },
+  {
+    slug: 'l1-j11-afad-plateau-fc-mouna',
+    competitionId: 'comp-l1',
+    matchday: 11,
+    date: '2026-12-28',
+    time: '15:30',
+    venue: 'Complexe sportif de Bingerville',
+    homeClub: 'AFAD Plateau',
+    awayClub: 'FC Mouna',
+    homeScore: 0,
+    awayScore: 0,
+    events: [],
+    source: 'Score publié par Mondialsport (« Ligue 1 LONACI (11è J) : Zoman fait chuter la SOA, l’AFAD et Mouna se neutralisent », 28 décembre 2026) : match nul et vierge au Complexe sportif de Bingerville ; AFAD 3e et Mouna 5e avec 17 points. Score également affiché par Footlive (page de la Ligue 1 ivoirienne) ; le match nul est corroboré par le classement de Bénin Web TV / B-Sport. Stade selon DailySports. 11e journée.',
   },
   {
     slug: 'l1-j11-us-tchologo-bouake-fc',
@@ -3662,8 +3665,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home', player: 'Elvis Zouhoulé (sur penalty)' }],
-    source: 'Score publié par une seule source (ami-sportif.com (« Ligue 1 ivoirienne/ J 11 : l’US Tchologo retrouve la victoire, l’ASEC Mimosas provisoirement leader », 28 décembre 2026)) — à confirmer : victoire 1-0 de l’US Tchologo, la première de la saison, sur penalty d’Elvis Zouhoulé après l’heure de jeu ; Tchologo à 9 points (14e), Bouaké FC 9e (14 points). Footlive affichait 0-0, score non retenu. 11e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par ami-sportif.com (« Ligue 1 ivoirienne/ J 11 : l’US Tchologo retrouve la victoire, l’ASEC Mimosas provisoirement leader », 28 décembre 2026) : victoire 1-0 de l’US Tchologo, la première de la saison, sur penalty d’Elvis Zouhoulé après l’heure de jeu ; Tchologo à 9 points (14e), Bouaké FC 9e (14 points). Footlive affichait 0-0, score non retenu. 11e journée. Score confirmé par Mondialsport (« Ligue 1 LONACI : l’ASEC domine Agboville, ISCA bat le Stade, Yamoussoukro s’impose devant Korhogo, Bouaké s’incline face à Tchologo »), 28 décembre 2026 : Zouhoule Elvis, seul but du match, sur penalty.',
   },
   {
     slug: 'd3-j1-ivoire-academie-espoir-de-koumassi',
@@ -3838,8 +3840,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayClub: 'Zoman FC',
     homeScore: 1,
     awayScore: 2,
-    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Résultat réel confirmé par Supersport CI (« L’OFC Adiaké chute à nouveau face à Zoman FC ») et Sport-Ivoire — victoire 2-1 de Zoman FC (3e journée, lundi 12 octobre 2026 à 15h30 au CNTF de Bingerville, selon la feuille de match officielle).',
+    events: [{ minute: 8, type: 'goal', team: 'away', player: 'Ahmed Assoko' }, { minute: 88, type: 'goal', team: 'away', player: 'Tre Degrange' }, { type: 'goal', team: 'home' }],
+    source: 'Résultat réel confirmé par Supersport CI (« L’OFC Adiaké chute à nouveau face à Zoman FC ») et Sport-Ivoire — victoire 2-1 de Zoman FC (3e journée, lundi 12 octobre 2026 à 15h30 au CNTF de Bingerville, selon la feuille de match officielle). Buteurs selon Mondialsport (« Ligue 1 LONACI (3è J) : Zoman s’offre Adiaké, la SOA domine ISCA, match nul spectaculaire entre Korhogo et Tchologo »), 12 octobre 2026 : Ahmed Assoko (8e) et Tre Degrange (88e) pour Zoman ; buteur d’Adiaké (fin de match) non communiqué.',
   },
   {
     slug: 'l1-j3-fc-mouna-sol-fc',
@@ -3851,8 +3853,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     venue: 'Complexe sportif de Bingerville',
     homeScore: 0,
     awayScore: 1,
-    events: [{ type: 'goal', team: 'away' }],
-    source: 'Résultat réel confirmé par Sport-Ivoire et DailySports — SOL FC s’impose 1-0 (but dans les premières minutes), 2e victoire consécutive (3e journée).',
+    events: [{ minute: 6, type: 'goal', team: 'away', player: 'N’Guessan Michel' }],
+    source: 'Résultat réel confirmé par Sport-Ivoire et DailySports — SOL FC s’impose 1-0 (but dans les premières minutes), 2e victoire consécutive (3e journée). Buteur selon Mondialsport (« Ligue 1 LONACI (3è J) : SOL bat Mouna, le Stella et Yamoussoukro se neutralisent »), 12 octobre 2026 : N’Guessan Michel (6e).',
   },
   {
     slug: 'l1-j3-stella-club-yakro-fc',
@@ -3866,7 +3868,8 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayScore: 1,
     events: [{ minute: 16, type: 'goal', team: 'home', player: 'Diarrassouba' }, { minute: 45, type: 'goal', team: 'away', player: 'Jonathan Gbakagnan' }],
     source: 'Résultat réel confirmé par Supersport CI et Sport-Ivoire — Diarrassouba ouvre le score (16e), Jonathan Gbakagnan égalise (45e) pour Yakro FC (3e journée).',
-  },  {
+  },
+  {
     slug: 'l2-j1-africa-sports-leader-sc-marcory',
     competitionId: 'comp-l2',
     matchday: 1,
@@ -4021,6 +4024,43 @@ export function scorersFromMatches(competitionId: string): { player: string; clu
   return [...tally.values()].sort((a, b) => b.goals - a.goals)
 }
 
+/** Classement des buteurs établi par la plateforme à partir des feuilles de
+ *  match (buts dont le buteur est connu ; les mentions « (sur penalty) » sont
+ *  regroupées avec le joueur). */
+export function platformTopScorers(competitionId = 'comp-l1'): { player: string; club: string; goals: number; penalties: number; slug?: string }[] {
+  const tally = new Map<string, { player: string; club: string; goals: number; penalties: number; slug?: string }>()
+  for (const m of realLigue1Matches) {
+    if (m.competitionId !== competitionId) continue
+    for (const e of m.events) {
+      if (e.type !== 'goal' || !e.player) continue
+      const pen = /\(sur penalty\)/i.test(e.player)
+      const name = e.player.replace(/\s*\(sur penalty\)\s*/i, '').trim()
+      const club = e.team === 'home' ? m.homeClub : m.awayClub
+      // Les médias écrivent les noms dans des ordres différents (« Quaicoé Enoch » /
+      // « Enoch Quaicoe ») : on regroupe dans le même club les noms reconnus identiques.
+      const key = [...tally.keys()].find((k) => tally.get(k)!.club === club && samePersonName(tally.get(k)!.player, name)) ?? `${normalizePersonName(name)}|${club}`
+      const clubId = clubs.find((c) => c.name === club)?.id
+      const row = tally.get(key) ?? { player: name, club, goals: 0, penalties: 0, slug: players.find((x) => x.clubId === clubId && samePersonName(x.name, name))?.slug }
+      row.goals++
+      if (pen) row.penalties++
+      tally.set(key, row)
+    }
+  }
+  return [...tally.values()].sort((a, b) => b.goals - a.goals || a.player.localeCompare(b.player))
+}
+
+/** Part des buts dont le buteur est connu, pour afficher la couverture du classement. */
+export function goalCoverage(competitionId = 'comp-l1'): { goals: number; attributed: number; assists: number; matches: number } {
+  let goals = 0, attributed = 0, assists = 0, n = 0
+  for (const m of realLigue1Matches) {
+    if (m.competitionId !== competitionId) continue
+    n++
+    goals += m.homeScore + m.awayScore
+    for (const e of m.events) if (e.type === 'goal') { if (e.player) attributed++; if (e.assist) assists++ }
+  }
+  return { goals, attributed, assists, matches: n }
+}
+
 export function realLigue1TopAssists(competitionId = 'comp-l1'): { player: string; club: string; assists: number }[] {
   const tally = new Map<string, { player: string; club: string; assists: number }>()
   for (const m of realLigue1Matches) {
@@ -4119,9 +4159,7 @@ const LIGUE1_J10_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 ]
 
 const J11_NOTE = 'Ligue 1 LONACI 2026-2027, 11e journée (26-28 décembre 2026) — programme publié par Footlive (page de la Ligue 1 ivoirienne, 25 décembre 2026) ; stades non communiqués ; 8e affiche (ISCA Inova – Stade d’Abidjan, 27 décembre) apparue ensuite sur Footlive ; susceptible de modifications.'
-const LIGUE1_J11_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'AFAD Plateau', away: 'FC Mouna', date: '2026-12-28', time: '15:30', venue: 'Complexe sportif de Bingerville', note: `${J11_NOTE} Stade selon DailySports (« Ligue 1 ivoirienne : programme complet, dates, stades et horaires de la 11e journée »). Footlive affiche 0-0 le 28 décembre ; non repris tant qu’une autre source ne l’a pas confirmé.` },
-]
+const LIGUE1_J11_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = []
 
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE1_J2_PAIRINGS.map((f) => ({ ...f, matchday: 2 })),
@@ -4637,7 +4675,8 @@ export function recomputeMatchStats(sheets: Record<string, SheetLike> = {}) {
       }
       for (const e of real.events) {
         const clubId = clubOf(e.team)
-        const p = resolve(clubId, e.player)
+        // « (sur penalty) » précise le but, pas le nom du joueur.
+        const p = resolve(clubId, e.player?.replace(/\s*\(sur penalty\)\s*/i, '').trim() || undefined)
         const assister = resolve(clubId, e.assist)
         appear(p, null)
         appear(assister, null)
