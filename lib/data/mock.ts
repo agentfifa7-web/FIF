@@ -1070,13 +1070,13 @@ type PublishedRow = [club: string, played: number, points: number, goalsFor: num
 export interface PublishedStanding { asOf: string; source: string; rows: PublishedRow[] }
 export const PUBLISHED_STANDINGS: Record<string, PublishedStanding> = {
   'comp-l1': {
-    asOf: 'après la 8e journée (6 décembre 2026)',
-    source: 'Classement publié par LE COIN DU FOOT après la 7e journée (identique à celui de Footlive), complété avec les 8 résultats de la 8e journée confirmés par l’AIP (7 décembre 2026) ; ordre : points, puis différence de buts, puis buts marqués.',
+    asOf: 'après la 11e journée (28 décembre 2026), hors AFAD – FC Mouna',
+    source: 'Classement après la 8e journée (LE COIN DU FOOT, Footlive, AIP), complété des résultats des 9e, 10e et 11e journées enregistrés sur le site ; il concorde avec le classement publié par ami-sportif.com après la 10e journée (21 décembre 2026) et avec les totaux donnés après la 11e (28 décembre 2026 : ASEC et Yakro FC 19 points, US Tchologo 9, Bouaké FC 14, CO Korhogo 8). Bouaké – Agboville et Tchologo – Zoman (9e journée, reportés) restent à jouer ; AFAD – FC Mouna (11e journée) n’est pas compté, son score n’étant pas encore confirmé. Plusieurs scores des 9e et 11e journées sont encore à confirmer. Ordre : points, différence de buts, buts marqués.',
     rows: [
-      ['Stade d’Abidjan', 8, 14, 13, 9, 3, 5, 0], ['Stella Club', 8, 13, 9, 7, 3, 4, 1], ['Bouaké FC', 8, 13, 10, 9, 4, 1, 3], ['SOA', 8, 13, 8, 7, 4, 1, 3],
-      ['FC Mouna', 8, 13, 6, 5, 4, 1, 3], ['AFAD Plateau', 8, 12, 10, 7, 3, 3, 2], ['ES Agboville', 8, 12, 8, 7, 3, 3, 2], ['Yakro FC', 8, 12, 7, 7, 3, 3, 2],
-      ['ISCA Inova', 8, 11, 8, 8, 3, 2, 3], ['ASEC Mimosas', 8, 10, 6, 5, 2, 4, 2], ['Zoman FC', 8, 10, 6, 7, 2, 4, 2], ['FC San Pedro', 8, 9, 7, 7, 3, 0, 5],
-      ['SOL FC', 8, 9, 12, 13, 2, 3, 3], ['CO Korhogo', 8, 8, 8, 12, 2, 2, 4], ['US Tchologo', 8, 6, 6, 10, 0, 6, 2], ['OFC Adiaké', 8, 5, 5, 9, 1, 2, 5],
+      ['ASEC Mimosas', 11, 19, 13, 6, 5, 4, 2], ['Yakro FC', 11, 19, 12, 9, 5, 4, 2], ['ISCA Inova', 11, 17, 12, 10, 5, 2, 4], ['SOA', 11, 17, 11, 10, 5, 2, 4],
+      ['AFAD Plateau', 10, 16, 13, 9, 4, 4, 2], ['FC San Pedro', 11, 16, 11, 8, 5, 1, 5], ['FC Mouna', 10, 16, 10, 8, 5, 1, 4], ['Stella Club', 11, 16, 13, 13, 4, 4, 3],
+      ['Zoman FC', 10, 14, 8, 7, 3, 5, 2], ['Bouaké FC', 10, 14, 10, 10, 4, 2, 4], ['Stade d’Abidjan', 11, 14, 14, 15, 3, 5, 3], ['SOL FC', 11, 13, 14, 16, 3, 4, 4],
+      ['ES Agboville', 10, 12, 10, 13, 3, 3, 4], ['US Tchologo', 10, 9, 8, 13, 1, 6, 3], ['OFC Adiaké', 11, 9, 7, 12, 2, 3, 6], ['CO Korhogo', 11, 8, 9, 16, 2, 2, 7],
     ],
   },
 
