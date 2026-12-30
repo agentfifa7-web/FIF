@@ -2,13 +2,13 @@ import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { SettingsForm } from '@/components/admin/SettingsForm'
 import { StorageNotice } from '@/components/admin/StorageNotice'
-import { loadCms } from '@/lib/cms/server'
+import { loadCmsForEdit } from '@/lib/cms/server'
 import { storageMode } from '@/lib/cms/store'
 
 export const metadata = { title: 'Paramètres — Administration FIF' }
 
 export default async function SettingsPage() {
-  const cms = await loadCms()
+  const cms = await loadCmsForEdit()
   const mode = storageMode()
   return (
     <main className="adm-page">

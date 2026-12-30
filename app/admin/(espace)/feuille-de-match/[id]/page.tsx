@@ -3,7 +3,7 @@ import { matches, players, competitions, getClubById, standingsFor } from '@/lib
 import { Breadcrumb } from '@/components/site/PageHero'
 import { MatchSheetForm } from '@/components/site/MatchSheetForm'
 import { matchWhen } from '@/lib/format'
-import { loadCms } from '@/lib/cms/server'
+import { loadCms, loadCmsForEdit } from '@/lib/cms/server'
 
 export async function generateStaticParams() {
   await loadCms()
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 }
 
 export default async function MatchSheetPage({ params }: { params: Promise<{ id: string }> }) {
-  await loadCms()
+  await loadCmsForEdit()
   const { id } = await params
   const match = matches.find((m) => m.id === id)
   if (!match) notFound()

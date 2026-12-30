@@ -3,7 +3,7 @@ import { elephantsFixtures, getElephantsFixture, elephantsCallUp, elephantsFlag 
 import { Breadcrumb } from '@/components/site/PageHero'
 import { MatchSheetForm } from '@/components/site/MatchSheetForm'
 import { formatDate } from '@/lib/format'
-import { loadCms } from '@/lib/cms/server'
+import { loadCms, loadCmsForEdit } from '@/lib/cms/server'
 
 export async function generateStaticParams() {
   await loadCms()
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ElephantsMatchSheetPage({ params }: { params: Promise<{ slug: string }> }) {
-  await loadCms()
+  await loadCmsForEdit()
   const { slug } = await params
   const fixture = getElephantsFixture(slug)
   if (!fixture) notFound()
