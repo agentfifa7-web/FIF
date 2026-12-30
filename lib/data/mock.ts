@@ -1092,13 +1092,13 @@ export const PUBLISHED_STANDINGS: Record<string, PublishedStanding> = {
     ],
   },
   'comp-l2|B': {
-    asOf: 'après la 12e journée (20 décembre 2026)',
-    source: 'Classement officiel de la Ligue de Football Professionnel, poule B, 12e journée, publié par Mondialsport (« Ligue 2 : le programme de la 13è journée », 23 décembre 2026).',
+    asOf: 'après la 13e journée, fin de la phase aller (classement provisoire, 28 décembre 2026)',
+    source: 'Classement « Poule B — 13e journée provisoire » publié par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Victoires, nuls et défaites déduits du classement de la 12e journée et des résultats de la 13e.',
     rows: [
-      ['Siguilolo FC', 12, 23, 15, 9, 6, 5, 1], ['WAC', 12, 21, 13, 6, 6, 3, 3], ['Nour FC', 12, 18, 17, 11, 5, 3, 4], ['2 Plateaux FC', 11, 18, 13, 7, 5, 3, 3],
-      ['LYS FC', 12, 18, 10, 9, 5, 3, 4], ['Issia Wazy', 12, 17, 9, 8, 4, 5, 3], ['Atlantis FC', 8, 14, 12, 7, 4, 2, 2], ['Agir FC', 11, 14, 10, 12, 4, 2, 5],
-      ['Séwé Sport', 12, 13, 16, 18, 3, 4, 5], ['ES Bingerville', 12, 13, 7, 10, 3, 4, 5], ['JAC Zuénoula', 11, 13, 9, 15, 4, 1, 6], ['ESPI', 12, 13, 5, 12, 3, 4, 5],
-      ['RFC Aboisso', 11, 12, 7, 15, 3, 3, 5], ['Racing Club Abidjan', 12, 9, 7, 11, 1, 6, 5],
+      ['Siguilolo FC', 13, 26, 16, 9, 7, 5, 1], ['WAC', 13, 24, 15, 6, 7, 3, 3], ['LYS FC', 13, 19, 10, 9, 5, 4, 4], ['Nour FC', 13, 18, 17, 12, 5, 3, 5],
+      ['2 Plateaux FC', 12, 18, 13, 9, 5, 3, 4], ['Issia Wazy', 12, 17, 9, 8, 4, 5, 3], ['Séwé Sport', 13, 16, 17, 18, 4, 4, 5], ['Agir FC', 12, 15, 10, 12, 4, 3, 5],
+      ['Atlantis FC', 8, 14, 12, 7, 4, 2, 2], ['ES Bingerville', 12, 13, 7, 10, 3, 4, 5], ['JAC Zuénoula', 12, 13, 10, 17, 4, 1, 7], ['ESPI', 13, 13, 5, 13, 3, 4, 6],
+      ['Racing Club Abidjan', 13, 12, 9, 12, 2, 6, 5], ['RFC Aboisso', 11, 12, 7, 15, 3, 3, 5],
     ],
   },
   'comp-d3|A': {
@@ -1136,11 +1136,11 @@ export const PUBLISHED_TOP_SCORERS: Record<string, PublishedScorers> = {
 export interface NamedStanding { asOf: string; source: string; rows: [club: string, played: number, points: number, goalDiff: number][] }
 export const PUBLISHED_NAMED_STANDINGS: Record<string, NamedStanding> = {
   'comp-fem': {
-    asOf: 'à l’issue de la 11e journée, fin de la phase aller (27 décembre 2026)',
-    source: 'Visuel officiel « Championnat national football féminin 2026-2027 — Classement phase aller » publié par Mondialsport (« D1 Féminine : résultats & classement au terme de la 11è journée », 28 décembre 2026). Matchs joués selon la colonne « J » du visuel ; l’ASEC Mimosas compte deux matchs de moins.',
+    asOf: 'à l’issue de la 11e journée, fin de la phase aller (27 décembre 2026), mis à jour avec ASEC Mimosas 6-0 Jeunesse Olympic (match en retard de la 5e journée, 30 décembre 2026)',
+    source: 'Visuel officiel « Championnat national football féminin 2026-2027 — Classement phase aller » publié par Mondialsport (« D1 Féminine : résultats & classement au terme de la 11è journée », 28 décembre 2026). Matchs joués selon la colonne « J » du visuel ; après le match en retard du 30 décembre, l’ASEC Mimosas compte encore un match de moins et 5 points d’avance sur Yakro FC (Mondialsport).',
     rows: [
-      ['ASEC Mimosas', 9, 27, 41], ['Yakro FC', 11, 25, 18], ['Atletico FC', 11, 23, 24], ['Juventus FC', 10, 19, 4],
-      ['Stella Club', 11, 19, 3], ['FC Mouna', 11, 17, 3], ['AGIR FC', 10, 16, 1], ['Jeunesse Olympic', 10, 14, 2],
+      ['ASEC Mimosas', 10, 30, 47], ['Yakro FC', 11, 25, 18], ['Atletico FC', 11, 23, 24], ['Juventus FC', 10, 19, 4],
+      ['Stella Club', 11, 19, 3], ['FC Mouna', 11, 17, 3], ['AGIR FC', 10, 16, 1], ['Jeunesse Olympic', 11, 14, -4],
       ['Sekala Sport', 11, 7, -15], ['Buyo FC', 11, 6, -12], ['CO Boni Achy', 11, 5, -27], ['Club Étoile Filante', 11, 4, -38],
     ],
   },
@@ -1156,6 +1156,11 @@ export const PUBLISHED_NAMED_RESULTS: Record<string, NamedRound[]> = {
     },
   ],
   'comp-fem': [
+    {
+      label: '5e journée (match en retard)', date: '2026-12-30', venue: 'Lycée scientifique, Yamoussoukro',
+      source: 'Mondialsport (« D1 Féminine (5è J) : l’ASEC humilie Jeunesse FC », 30 décembre 2026) ; une seule source pour l’instant.',
+      results: [{ home: 'ASEC Mimosas', homeScore: 6, awayScore: 0, away: 'Jeunesse Olympic', confirmed: false, detail: 'ASEC : Kayaba Tatiana (8e, 32e, 82e), Grâce N’Dri (37e, 81e), Naomie Abbé (44e).' }],
+    },
     {
       label: '11e journée (phase aller)', date: '2026-12-27',
       source: 'Visuel officiel « Résultats 11e journée — phase aller » publié par Mondialsport (28 décembre 2026) ; Yakro FC – Stella Club et ASEC – AGIR également titrés par Supersport CI (scores confirmés) ; les quatre autres scores n’ont pour l’instant que cette source.',
