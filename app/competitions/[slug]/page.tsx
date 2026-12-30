@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Info } from 'lucide-react'
-import { competitions, getCompetition, standingsFor, topScorersFor, topAssistsFor, refereesFor, matches, players, getClubById, realLigue1TopAssists, scorersFromMatches, platformTopScorers, goalCoverage, publishedStandingFor, PUBLISHED_TOP_SCORERS, PUBLISHED_NAMED_STANDINGS, PUBLISHED_NAMED_RESULTS, clubs, samePersonName } from '@/lib/data/mock'
+import { competitions, getCompetition, standingsFor, topScorersFor, topAssistsFor, refereesFor, matches, players, getClubById, realLigue1TopAssists, scorersFromMatches, goalCoverage, publishedStandingFor, PUBLISHED_TOP_SCORERS, PUBLISHED_NAMED_STANDINGS, PUBLISHED_NAMED_RESULTS, clubs, samePersonName } from '@/lib/data/mock'
 import { PageHero } from '@/components/site/PageHero'
 import { CompetitionTabs } from '@/components/site/CompetitionTabs'
 import { RankingTable } from '@/components/site/widgets'
@@ -53,7 +53,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
   // établit le sien à partir des comptes rendus de chaque match dès que le buteur
   // d'au moins la moitié des buts est connu ; sinon, dernier classement publié.
   const coverage = goalCoverage(competition.id)
-  const platformScorers = platformTopScorers(competition.id)
+  const platformScorers = scorersFromMatches(competition.id)
   const publishedScorers = PUBLISHED_TOP_SCORERS[competition.id]
   const usePlatform = platformScorers.length > 0 && (!publishedScorers || coverage.attributed * 2 >= coverage.goals)
   const realScorers = usePlatform
@@ -62,9 +62,9 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
       ? publishedScorers.rows.map(([player, club, goals]) => {
         const clubId = clubs.find((c) => c.name === club)?.id
         const p = players.find((x) => x.clubId === clubId && samePersonName(x.name, player))
-        return { player, club, goals, slug: p?.slug }
+        return { player, club, goals, penalties: 0, slug: p?.slug }
       })
-      : scorersFromMatches(competition.id)
+      : platformScorers
   const realAssisters = realLigue1TopAssists(competition.id)
   const upcomingFixtures = compMatches.filter((m) => m.status !== 'Terminé')
   const byPoule = pouleKeys
@@ -196,7 +196,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
                             <td>{i + 1}</td>
                             <td className="align-left">{s.slug ? <Link href={`/joueurs/${s.slug}`}>{s.player}</Link> : s.player}</td>
                             <td className="align-left">{s.club}</td>
-                            <td><b>{s.goals}</b>{'penalties' in s && Number(s.penalties) > 0 ? <span className="muted"> (dont {Number(s.penalties)} pen.)</span> : null}</td>
+                            <td><b>{s.goals}</b>{s.penalties > 0 && <span className="muted"> (dont {s.penalties} pen.)</span>}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -262,7 +262,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
                 <h3>Meilleurs buteurs</h3>
                 <ul className="cp-mini">
                   {realScorers.slice(0, 5).map((s, i) => (
-                    <li key={`${s.player}-${s.club}`}><span>{i + 1}</span><span>{s.slug ? <Link href={`/joueurs/${s.slug}`}>{s.player}</Link> : s.player}<small>{s.club}</small></span><b>{s.goals}</b></li>
+                    <li key={`${s.player}-${s.club}`}><span>{i + 1}</span><span>{s.slug ? <Link href={`/joueurs/${s.slug}`}>{s.player}</Link> : s.player}<small>{s.club}{s.penalties > 0 && ` · dont ${s.penalties} pen.`}</small></span><b>{s.goals}</b></li>
                   ))}
                 </ul>
               </div>

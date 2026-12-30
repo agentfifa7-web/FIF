@@ -41,7 +41,7 @@ export default async function DataCenterPage() {
             <thead><tr><th>POS</th><th className="align-left">JOUEUR</th><th>BUTS</th></tr></thead>
             <tbody>
               {ligue1Scorers.map((s, i) => (
-                <tr key={s.player.id}><td>{i + 1}</td><td className="align-left"><Link href={`/joueurs/${s.player.slug}`}>{s.player.name}</Link></td><td><b>{s.goals}</b></td></tr>
+                <tr key={s.player.id}><td>{i + 1}</td><td className="align-left"><Link href={`/joueurs/${s.player.slug}`}>{s.player.name}</Link></td><td><b>{s.goals}</b>{s.penalties > 0 && <span className="muted"> (dont {s.penalties} pen.)</span>}</td></tr>
               ))}
               {!ligue1Scorers.length && <tr><td colSpan={3}>Aucune donnée disponible.</td></tr>}
             </tbody>

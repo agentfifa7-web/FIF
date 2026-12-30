@@ -34,7 +34,7 @@ export function CompetitionTabs({
   competition: Competition
   standings: StandingRow[]
   poules?: { label: string; standings: StandingRow[]; clubIds: string[] }[]
-  scorers: { player: Player; goals: number }[]
+  scorers: { player: Player; goals: number; penalties: number }[]
   assisters: { player: Player; assists: number }[]
   officiatingReferees: { referee: Referee; count: number }[]
   compPlayers: Player[]
@@ -130,7 +130,7 @@ export function CompetitionTabs({
                     <td>{i + 1}</td>
                     <td className="align-left"><Link href={`/joueurs/${s.player.slug}`}>{s.player.name}</Link></td>
                     <td className="align-left">{club?.name}</td>
-                    <td><b>{s.goals}</b></td>
+                    <td><b>{s.goals}</b>{s.penalties > 0 && <span className="muted"> (dont {s.penalties} pen.)</span>}</td>
                   </tr>
                 )
               })}

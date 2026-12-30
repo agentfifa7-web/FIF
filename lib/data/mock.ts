@@ -1221,14 +1221,18 @@ export function standingsFor(competitionId: string, group?: Club['group']): Stan
 
 export function topScorersFor(competitionId: string) {
   const compMatches = matches.filter((m) => m.competitionId === competitionId)
-  const tally = new Map<string, number>()
+  const tally = new Map<string, { goals: number; penalties: number }>()
   for (const m of compMatches) {
     for (const e of m.events) {
-      if (e.type === 'goal' && e.playerId) tally.set(e.playerId, (tally.get(e.playerId) ?? 0) + 1)
+      if (e.type !== 'goal' || !e.playerId) continue
+      const row = tally.get(e.playerId) ?? { goals: 0, penalties: 0 }
+      row.goals++
+      if (e.penalty) row.penalties++
+      tally.set(e.playerId, row)
     }
   }
   return [...tally.entries()]
-    .map(([playerId, goals]) => ({ player: players.find((p) => p.id === playerId)!, goals }))
+    .map(([playerId, row]) => ({ player: players.find((p) => p.id === playerId)!, ...row }))
     .filter((r) => r.player)
     .sort((a, b) => b.goals - a.goals)
     .slice(0, 10)
@@ -5222,44 +5226,20 @@ export function realLigue1TopScorers(): { player: string; club: string; goals: n
 
 /** Meilleurs buteurs d'une compétition, calculés à partir des matchs (résultats
  *  réels et feuilles de match publiées). */
-export function scorersFromMatches(competitionId: string): { player: string; club: string; goals: number; slug?: string }[] {
-  const tally = new Map<string, { player: string; club: string; goals: number; slug?: string }>()
+export function scorersFromMatches(competitionId: string): { player: string; club: string; goals: number; penalties: number; slug?: string }[] {
+  const tally = new Map<string, { player: string; club: string; goals: number; penalties: number; slug?: string }>()
   for (const m of matches) {
     if (m.competitionId !== competitionId || m.status !== 'Terminé') continue
     for (const e of m.events) {
       if (e.type !== 'goal') continue
       const p = e.playerId ? players.find((x) => x.id === e.playerId) : undefined
-      const name = p?.name ?? e.detail
+      const name = p?.name ?? e.detail?.replace(/\s*\(sur penalty\)\s*/i, '').trim()
       if (!name) continue
       const club = clubs.find((c) => c.id === (e.team === 'home' ? m.homeClubId : m.awayClubId))?.name ?? ''
       const key = `${name}|${club}`
-      const row = tally.get(key) ?? { player: name, club, goals: 0, slug: p?.slug }
+      const row = tally.get(key) ?? { player: name, club, goals: 0, penalties: 0, slug: p?.slug }
       row.goals++
-      tally.set(key, row)
-    }
-  }
-  return [...tally.values()].sort((a, b) => b.goals - a.goals)
-}
-
-/** Classement des buteurs établi par la plateforme à partir des feuilles de
- *  match (buts dont le buteur est connu ; les mentions « (sur penalty) » sont
- *  regroupées avec le joueur). */
-export function platformTopScorers(competitionId = 'comp-l1'): { player: string; club: string; goals: number; penalties: number; slug?: string }[] {
-  const tally = new Map<string, { player: string; club: string; goals: number; penalties: number; slug?: string }>()
-  for (const m of realLigue1Matches) {
-    if (m.competitionId !== competitionId) continue
-    for (const e of m.events) {
-      if (e.type !== 'goal' || !e.player) continue
-      const pen = /\(sur penalty\)/i.test(e.player)
-      const name = e.player.replace(/\s*\(sur penalty\)\s*/i, '').trim()
-      const club = e.team === 'home' ? m.homeClub : m.awayClub
-      // Les médias écrivent les noms dans des ordres différents (« Quaicoé Enoch » /
-      // « Enoch Quaicoe ») : on regroupe dans le même club les noms reconnus identiques.
-      const key = [...tally.keys()].find((k) => tally.get(k)!.club === club && samePersonName(tally.get(k)!.player, name)) ?? `${normalizePersonName(name)}|${club}`
-      const clubId = clubs.find((c) => c.name === club)?.id
-      const row = tally.get(key) ?? { player: name, club, goals: 0, penalties: 0, slug: players.find((x) => x.clubId === clubId && samePersonName(x.name, name))?.slug }
-      row.goals++
-      if (pen) row.penalties++
+      if (e.penalty || /\(sur penalty\)/i.test(e.detail ?? '')) row.penalties++
       tally.set(key, row)
     }
   }
@@ -5268,14 +5248,14 @@ export function platformTopScorers(competitionId = 'comp-l1'): { player: string;
 
 /** Part des buts dont le buteur est connu, pour afficher la couverture du classement. */
 export function goalCoverage(competitionId = 'comp-l1'): { goals: number; attributed: number; assists: number; matches: number } {
-  let goals = 0, attributed = 0, assists = 0, n = 0
-  for (const m of realLigue1Matches) {
-    if (m.competitionId !== competitionId) continue
+  let goals = 0, attributed = 0, n = 0
+  for (const m of matches) {
+    if (m.competitionId !== competitionId || m.status !== 'Terminé') continue
     n++
-    goals += m.homeScore + m.awayScore
-    for (const e of m.events) if (e.type === 'goal') { if (e.player) attributed++; if (e.assist) assists++ }
+    goals += (m.homeScore ?? 0) + (m.awayScore ?? 0)
+    for (const e of m.events) if (e.type === 'goal' && (e.playerId || e.detail)) attributed++
   }
-  return { goals, attributed, assists, matches: n }
+  return { goals, attributed, assists: realLigue1TopAssists(competitionId).reduce((sum, r) => sum + r.assists, 0), matches: n }
 }
 
 export function realLigue1TopAssists(competitionId = 'comp-l1'): { player: string; club: string; assists: number }[] {
