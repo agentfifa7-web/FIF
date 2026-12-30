@@ -1092,13 +1092,13 @@ export const PUBLISHED_STANDINGS: Record<string, PublishedStanding> = {
     ],
   },
   'comp-l2|B': {
-    asOf: 'après la 12e journée (20 décembre 2026)',
-    source: 'Classement officiel de la Ligue de Football Professionnel, poule B, 12e journée, publié par Mondialsport (« Ligue 2 : le programme de la 13è journée », 23 décembre 2026).',
+    asOf: 'après la 13e journée, fin de la phase aller (29 décembre 2026)',
+    source: 'Classement officiel de la LFP après la 12e journée, complété des résultats de la 13e ; il concorde avec le classement provisoire publié par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026), auquel s’ajoute ES Bingerville – RFC Aboisso (0-1). Matchs reportés d’Atlantis FC encore à jouer.',
     rows: [
-      ['Siguilolo FC', 12, 23, 15, 9, 6, 5, 1], ['WAC', 12, 21, 13, 6, 6, 3, 3], ['Nour FC', 12, 18, 17, 11, 5, 3, 4], ['2 Plateaux FC', 11, 18, 13, 7, 5, 3, 3],
-      ['LYS FC', 12, 18, 10, 9, 5, 3, 4], ['Issia Wazy', 12, 17, 9, 8, 4, 5, 3], ['Atlantis FC', 8, 14, 12, 7, 4, 2, 2], ['Agir FC', 11, 14, 10, 12, 4, 2, 5],
-      ['Séwé Sport', 12, 13, 16, 18, 3, 4, 5], ['ES Bingerville', 12, 13, 7, 10, 3, 4, 5], ['JAC Zuénoula', 11, 13, 9, 15, 4, 1, 6], ['ESPI', 12, 13, 5, 12, 3, 4, 5],
-      ['RFC Aboisso', 11, 12, 7, 15, 3, 3, 5], ['Racing Club Abidjan', 12, 9, 7, 11, 1, 6, 5],
+      ['Siguilolo FC', 13, 26, 16, 9, 7, 5, 1], ['WAC', 13, 24, 15, 6, 7, 3, 3], ['LYS FC', 13, 19, 10, 9, 5, 4, 4], ['Nour FC', 13, 18, 17, 12, 5, 3, 5],
+      ['2 Plateaux FC', 12, 18, 13, 9, 5, 3, 4], ['Issia Wazy', 12, 17, 9, 8, 4, 5, 3], ['Séwé Sport', 13, 16, 17, 18, 4, 4, 5], ['Agir FC', 12, 15, 10, 12, 4, 3, 5],
+      ['RFC Aboisso', 12, 15, 8, 15, 4, 3, 5], ['Atlantis FC', 8, 14, 12, 7, 4, 2, 2], ['ES Bingerville', 13, 13, 7, 11, 3, 4, 6], ['JAC Zuénoula', 12, 13, 10, 17, 4, 1, 7],
+      ['ESPI', 13, 13, 5, 13, 3, 4, 6], ['Racing Club Abidjan', 13, 12, 9, 12, 2, 6, 5],
     ],
   },
   'comp-d3|A': {
@@ -1136,11 +1136,11 @@ export const PUBLISHED_TOP_SCORERS: Record<string, PublishedScorers> = {
 export interface NamedStanding { asOf: string; source: string; rows: [club: string, played: number, points: number, goalDiff: number][] }
 export const PUBLISHED_NAMED_STANDINGS: Record<string, NamedStanding> = {
   'comp-fem': {
-    asOf: 'à l’issue de la 11e journée, fin de la phase aller (27 décembre 2026)',
-    source: 'Visuel officiel « Championnat national football féminin 2026-2027 — Classement phase aller » publié par Mondialsport (« D1 Féminine : résultats & classement au terme de la 11è journée », 28 décembre 2026). Matchs joués selon la colonne « J » du visuel ; l’ASEC Mimosas compte deux matchs de moins.',
+    asOf: 'après le match en retard ASEC – Jeunesse (30 décembre 2026)',
+    source: 'Visuel officiel « Championnat national football féminin 2026-2027 — Classement phase aller » publié par Mondialsport (« D1 Féminine : résultats & classement au terme de la 11è journée », 28 décembre 2026). Matchs joués selon la colonne « J » du visuel ; l’ASEC Mimosas comptait deux matchs de moins. Complété du match en retard de la 5e journée, Jeunesse – ASEC (0-6, 30 décembre 2026) ; 5 points d’avance pour l’ASEC, comme l’indique Mondialsport.',
     rows: [
-      ['ASEC Mimosas', 9, 27, 41], ['Yakro FC', 11, 25, 18], ['Atletico FC', 11, 23, 24], ['Juventus FC', 10, 19, 4],
-      ['Stella Club', 11, 19, 3], ['FC Mouna', 11, 17, 3], ['AGIR FC', 10, 16, 1], ['Jeunesse Olympic', 10, 14, 2],
+      ['ASEC Mimosas', 10, 30, 47], ['Yakro FC', 11, 25, 18], ['Atletico FC', 11, 23, 24], ['Juventus FC', 10, 19, 4],
+      ['Stella Club', 11, 19, 3], ['FC Mouna', 11, 17, 3], ['AGIR FC', 10, 16, 1], ['Jeunesse Olympic', 11, 14, -4],
       ['Sekala Sport', 11, 7, -15], ['Buyo FC', 11, 6, -12], ['CO Boni Achy', 11, 5, -27], ['Club Étoile Filante', 11, 4, -38],
     ],
   },
@@ -1156,6 +1156,11 @@ export const PUBLISHED_NAMED_RESULTS: Record<string, NamedRound[]> = {
     },
   ],
   'comp-fem': [
+    {
+      label: '5e journée (match en retard)', date: '2026-12-30', venue: 'Lycée scientifique de Yamoussoukro',
+      source: 'Mondialsport (« D1 Féminine (5è J) : l’ASEC humilie Jeunesse FC », 30 décembre 2026), avec l’affiche de fin de match ; une seule source pour le score.',
+      results: [{ home: 'Jeunesse Olympic', homeScore: 0, awayScore: 6, away: 'ASEC Mimosas', confirmed: false, detail: 'ASEC : Kayaba Tatiana (8e, 32e, 82e), N’Dri Grâce (37e, 81e), Abbé Naomie (44e).' }],
+    },
     {
       label: '11e journée (phase aller)', date: '2026-12-27',
       source: 'Visuel officiel « Résultats 11e journée — phase aller » publié par Mondialsport (28 décembre 2026) ; Yakro FC – Stella Club et ASEC – AGIR également titrés par Supersport CI (scores confirmés) ; les quatre autres scores n’ont pour l’instant que cette source.',
@@ -4038,7 +4043,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026). Affiche et stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date exacte non publiée (au plus tard le 26 décembre). Poule A, 13e journée. Une seule source pour le score : à confirmer.',
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026). Affiche et stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule A, 13e journée. Une seule source pour le score : à confirmer.',
     scoreConfirmed: false,
   },
   {
@@ -4053,7 +4058,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home', player: 'Gnali Christ' }, { type: 'goal', team: 'home', player: 'Da Frédéric' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026) : Gnali Christ et Da Frédéric. Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date exacte non publiée (au plus tard le 26 décembre). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026) : Gnali Christ et Da Frédéric. Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
     scoreConfirmed: false,
   },
   {
@@ -4068,7 +4073,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date exacte non publiée (au plus tard le 26 décembre). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
     scoreConfirmed: false,
   },
   {
@@ -4083,7 +4088,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date exacte non publiée (au plus tard le 26 décembre). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
     scoreConfirmed: false,
   },
   {
@@ -4098,7 +4103,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ minute: 62, type: 'goal', team: 'home', player: 'Koné Baky' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026) : Koné Baky (62e). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date exacte non publiée (week-end des 26-28 décembre). Poule A, 13e journée. Une seule source pour le score : à confirmer.',
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026) : Koné Baky (62e). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule A, 13e journée. Une seule source pour le score : à confirmer.',
     scoreConfirmed: false,
   },
   {
@@ -4113,7 +4118,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ minute: 68, type: 'goal', team: 'home', player: 'Cissé Sékou' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026) : Cissé Sékou (68e). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date exacte non publiée (week-end des 26-28 décembre). Poule A, 13e journée. Une seule source pour le score : à confirmer.',
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026) : Cissé Sékou (68e). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule A, 13e journée. Une seule source pour le score : à confirmer.',
     scoreConfirmed: false,
   },
   {
@@ -4128,7 +4133,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ minute: 58, type: 'goal', team: 'home', player: 'Zébéyou Emmanuel' }, { minute: 90, type: 'goal', team: 'away', player: 'Gouré' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026) : Zébéyou Emmanuel (58e), égalisation de Gouré (90e). Heure et stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date exacte non publiée (week-end des 26-28 décembre). Poule A, 13e journée. Une seule source pour le score : à confirmer.',
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026) : Zébéyou Emmanuel (58e), égalisation de Gouré (90e). Heure et stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule A, 13e journée. Une seule source pour le score : à confirmer.',
     scoreConfirmed: false,
   },
   {
@@ -4143,7 +4148,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date exacte non publiée (week-end des 26-28 décembre). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
     scoreConfirmed: false,
   },
   {
@@ -4158,7 +4163,67 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date exacte non publiée (week-end des 26-28 décembre). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
+    scoreConfirmed: false,
+  },
+  {
+    slug: 'l2-j13-as-tanda-leader-sc-marcory',
+    competitionId: 'comp-l2',
+    matchday: 13,
+    date: '2026-12-26',
+    time: '18:00',
+    venue: 'Stade Robert Champroux, Marcory',
+    homeClub: 'AS Tanda',
+    awayClub: 'Leader SC Marcory',
+    homeScore: 1,
+    awayScore: 2,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
+    source: 'Score, date, heure et stade publiés par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buteurs non communiqués. Poule A, 13e journée. Une seule source pour le score : à confirmer.',
+    scoreConfirmed: false,
+  },
+  {
+    slug: 'l2-j13-denguele-fc-sirocco-fc',
+    competitionId: 'comp-l2',
+    matchday: 13,
+    date: '2026-12-27',
+    time: '15:30',
+    venue: 'Parc des Sports de Treichville',
+    homeClub: 'Denguélé FC',
+    awayClub: 'Sirocco FC',
+    homeScore: 1,
+    awayScore: 2,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
+    source: 'Score, date, heure et stade publiés par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buteurs non communiqués. Poule A, 13e journée. Une seule source pour le score : à confirmer.',
+    scoreConfirmed: false,
+  },
+  {
+    slug: 'l2-j13-leader-foot-don-koff-fc',
+    competitionId: 'comp-l2',
+    matchday: 13,
+    date: '2026-12-28',
+    time: '15:30',
+    venue: 'CNTF de Bingerville',
+    homeClub: 'Leader Foot',
+    awayClub: 'Don Koff FC',
+    homeScore: 3,
+    awayScore: 0,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
+    source: 'Score, date, heure et stade publiés par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buteurs non communiqués. Poule A, 13e journée. Une seule source pour le score : à confirmer.',
+    scoreConfirmed: false,
+  },
+  {
+    slug: 'l2-j13-es-bingerville-rfc-aboisso',
+    competitionId: 'comp-l2',
+    matchday: 13,
+    date: '2026-12-29',
+    time: '15:30',
+    venue: 'Complexe sportif de Bingerville',
+    homeClub: 'ES Bingerville',
+    awayClub: 'RFC Aboisso',
+    homeScore: 0,
+    awayScore: 1,
+    events: [{ type: 'goal', team: 'away' }],
+    source: 'Score, date, heure et stade publiés par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buteurs non communiqués. Poule B, 13e journée. Une seule source pour le score : à confirmer.',
     scoreConfirmed: false,
   },
   {
@@ -5402,10 +5467,6 @@ const LIGUE2_J12: typeof LIGUE2_J1 = [
 
 const L2_J13_NOTE = 'Ligue 2 2026-2027, 13e et dernière journée de la phase aller (26-29 décembre 2026) — programme publié par Mondialsport (23 décembre 2026) ; score non encore publié.'
 const LIGUE2_J13: typeof LIGUE2_J1 = [
-  { home: 'AS Tanda', away: 'Leader SC Marcory', date: '2026-12-26', time: '18:00', venue: 'Stade Robert Champroux, Marcory', detail: 'Poule A.' },
-  { home: 'Denguélé FC', away: 'Sirocco FC', date: '2026-12-27', time: '15:30', venue: 'Parc des Sports de Treichville', detail: 'Poule A.' },
-  { home: 'Leader Foot', away: 'Don Koff FC', date: '2026-12-28', time: '15:30', venue: 'CNTF de Bingerville', detail: 'Poule A.' },
-  { home: 'ES Bingerville', away: 'RFC Aboisso', date: '2026-12-29', time: '15:30', venue: 'Complexe sportif de Bingerville', detail: 'Poule B.' },
   { home: 'Issia Wazy', away: 'Atlantis FC', postponed: true, venue: 'Stade Charles Konan Banny, Yamoussoukro', detail: 'Poule B. Match reporté.' },
 ]
 
