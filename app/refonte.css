@@ -285,8 +285,14 @@ a.chip:hover { background: var(--fif-green-100); }
 /* ------------------------------------------- Accueil : défilé des Éléphants
    Le grand visuel est le drapeau : orange (texte), blanc (joueur), vert (fiche). */
 .sq-hero { --stage-h: clamp(520px, 78vh, 760px); background: #fff; display: grid; grid-template-columns: minmax(0, 41fr) minmax(0, 59fr); isolation: isolate; min-height: var(--stage-h); overflow: hidden; position: relative; }
-.sq-copy { background: var(--fif-orange); color: var(--fif-green-950); display: flex; flex-direction: column; justify-content: center; padding: var(--sp-7) var(--sp-6) var(--sp-9) var(--page-x); position: relative; z-index: 2; }
-.sq-copy h1 { color: inherit; font-size: clamp(36px, 4.1vw, 62px); font-weight: 800; letter-spacing: -.035em; line-height: 1.04; margin: 0; max-width: 11em; text-wrap: balance; }
+.sq-copy { background: var(--fif-orange); color: var(--fif-green-950); container-type: inline-size; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: var(--sp-7) var(--sp-6) var(--sp-9) var(--page-x); position: relative; z-index: 2; }
+/* Slogan en lettrage de maillot, comme le nom géant du joueur. */
+.sq-copy > * { position: relative; }
+.sq-copy h1.sq-title { color: inherit; font-size: min(17cqw, var(--stage-h) * .17); font-weight: 800; letter-spacing: -.005em; line-height: 1; margin: 0; text-transform: uppercase; }
+.sq-line { display: block; margin-top: -.3em; overflow: hidden; padding: .22em 0 .14em; white-space: pre; }
+.sq-line > span { display: inline-block; transform-origin: 50% 100%; white-space: pre; }
+/* Plis de tissu qui traversent la bande orange. */
+.sq-copy::before { background: linear-gradient(90deg, transparent 0, rgba(255,255,255,.2) 25%, transparent 45%, rgba(120,45,0,.16) 70%, transparent 100%) 0 0 / 50% 100%; content: ''; inset: 0 -100% 0 0; position: absolute; }
 .sq-copy p { font-size: 18px; line-height: 1.55; margin: var(--sp-5) 0 var(--sp-6); max-width: 27em; }
 .sq-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .sq-actions .button-ghost:hover { background: var(--fif-green-950); border-color: var(--fif-green-950); color: #fff; }
@@ -323,9 +329,36 @@ a.chip:hover { background: var(--fif-green-100); }
   .sq-player { transition: transform 1s var(--ease), opacity .8s var(--ease), z-index 0s .25s; }
   .sq-name { animation: sq-name-in .7s .1s var(--ease) both; }
   .sq-player[data-slot='0'] > div { animation: sq-sway 9.2s ease-in-out infinite; }
-  .sq-stage[data-paused='true'] .sq-player > div { animation-play-state: paused; }
+  .sq-line > span { animation: sq-letter-in .8s calc(var(--i) * 24ms) var(--ease) backwards, sq-wave 6.9s calc(2s + var(--i) * 55ms) ease-in-out infinite; }
+  .sq-copy > p { animation: fif-rise .8s .75s var(--ease) both; }
+  .sq-actions > * { animation: fif-rise .7s .95s var(--ease) both; }
+  .sq-actions > :last-child { animation-delay: 1.08s; }
+  .sq-copy::before { animation: sq-folds 13.8s linear infinite; }
+  /* Le bouton pause arrête tout ce qui bouge en continu, sans bloquer les entrées. */
+  .sq-hero[data-paused='true'] .sq-player > div, .sq-hero[data-paused='true'] .sq-copy::before { animation-play-state: paused; }
+  .sq-hero[data-paused='true'] .sq-line > span { animation-play-state: running, paused; }
+
+  /* Reste de l'accueil : chaque bloc entre à son tour au défilement. */
+  .cascade { overflow-x: clip; }
+  .cascade .is-waiting { opacity: 0; }
+  .cascade .is-in { animation: fif-rise .8s var(--wait) var(--ease) backwards; }
+  .cascade .h-head.is-in h2 { animation: hm-wipe .9s .1s var(--ease) backwards; }
+  .cascade :is(.h-news-lead, .h-tv-screen).is-in { animation: hm-curtain 1.1s var(--wait) var(--ease) backwards; }
+  .cascade :is(.h-news-item, .h-comp-link, .h-tv-list > *).is-in { animation-name: hm-right; }
+  .cascade :is(tr, .h-programs > a).is-in { animation-name: hm-left; }
+  .cascade .h-team.is-in { animation-name: hm-stand; transform-origin: 50% 100%; }
+  .cascade :is(.h-foot > a, .h-fan-grid > a, .h-services > a).is-in { animation-name: fif-pop; animation-duration: .6s; }
 }
-@keyframes sq-name-in { from { clip-path: inset(0 0 100% 0); transform: translateY(45%); } to { clip-path: inset(-40% 0 -10% 0); transform: none; } }
+@keyframes sq-letter-in { from { transform: translateY(125%) rotate(12deg); } }
+@keyframes sq-wave { 0%, 22%, 100% { transform: none; } 7% { transform: translateY(-.09em) rotate(-3deg); } 15% { transform: translateY(.03em) rotate(1.5deg); } }
+/* Un motif vaut la moitié de la bande : la boucle se referme sans saut. */
+@keyframes sq-folds { from { transform: translateX(-50%); } to { transform: none; } }
+@keyframes hm-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-20% 0 -20% 0); } }
+@keyframes hm-curtain { from { clip-path: inset(100% 0 0 0); transform: translateY(40px); } to { clip-path: inset(0); transform: none; } }
+@keyframes hm-right { from { opacity: 0; transform: translateX(56px); } }
+@keyframes hm-left { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes hm-stand { from { opacity: 0; transform: perspective(900px) rotateX(-38deg) translateY(30px); } }
+@keyframes sq-name-in { from { clip-path: inset(0 0 100% 0); transform: translateY(45%); } to { clip-path: inset(-40% -5% -10% -5%); transform: none; } }
 /* À mi-parcours (4,6 s, durée d'un passage) le joueur est de face : aucun saut au changement. */
 @keyframes sq-sway { 0%, 50%, 100% { transform: none; } 25% { transform: rotateY(-15deg) translateX(-2%) scale(1.04); } 75% { transform: rotateY(15deg) translateX(2%) scale(1.04); } }
 
@@ -333,7 +366,7 @@ a.chip:hover { background: var(--fif-green-100); }
   .sq-hero { --stage-h: clamp(380px, 56vh, 520px); grid-template-columns: minmax(0, 1fr); }
   .sq-stage { order: -1; }
   .sq-copy { padding: var(--sp-6) var(--gutter) var(--sp-9); }
-  .sq-copy h1 { font-size: clamp(31px, 8.6vw, 46px); }
+  .sq-copy h1.sq-title { font-size: min(17cqw, 92px); }
   .sq-copy p { font-size: 16px; margin: var(--sp-4) 0 var(--sp-5); }
   .sq-actions .button { flex: 1 1 auto; justify-content: center; }
   .sq-player { bottom: -2px; height: min(80%, 90cqw); left: 32%; }

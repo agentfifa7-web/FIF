@@ -108,7 +108,7 @@ export default function HomePage() {
       </section>
 
       {/* C. ACTUALITÉS À LA UNE */}
-      <section className="h-section reveal" aria-labelledby="news-title">
+      <section className="h-section cascade" aria-labelledby="news-title">
         <div className="h-head">
           <div><span className="h-kicker">À la une</span><h2 id="news-title">L’actualité du football ivoirien</h2></div>
           <Link className="text-link" href="/actualites">Toutes les actualités <ArrowRight size={16} style={{ verticalAlign: 'middle' }} /></Link>
@@ -144,7 +144,7 @@ export default function HomePage() {
       </section>
 
       {/* D. ÉQUIPES NATIONALES */}
-      <section className="h-section section-alt reveal" aria-labelledby="teams-title">
+      <section className="h-section section-alt cascade" aria-labelledby="teams-title">
         <div className="h-head">
           <div><span className="h-kicker">Équipes nationales</span><h2 id="teams-title">Sept sélections, une seule fierté</h2></div>
           <Link className="text-link" href="/equipes-nationales">Toutes les sélections <ArrowRight size={16} style={{ verticalAlign: 'middle' }} /></Link>
@@ -153,7 +153,7 @@ export default function HomePage() {
       </section>
 
       {/* E. COMPÉTITIONS */}
-      <section className="h-section reveal" aria-labelledby="comp-title">
+      <section className="h-section cascade" aria-labelledby="comp-title">
         <div className="h-head">
           <div><span className="h-kicker">Compétitions</span><h2 id="comp-title">Saison 2026-2027</h2><p>Classements calculés à partir des résultats officiels publiés.</p></div>
           <Link className="text-link" href="/competitions">Toutes les compétitions <ArrowRight size={16} style={{ verticalAlign: 'middle' }} /></Link>
@@ -200,7 +200,7 @@ export default function HomePage() {
       </section>
 
       {/* F. FIF TV */}
-      <section className="h-section section-brand reveal" aria-labelledby="tv-title">
+      <section className="h-section section-brand cascade" aria-labelledby="tv-title">
         <div className="h-head">
           <div><span className="h-kicker">FIF TV</span><h2 id="tv-title">Le football ivoirien en images</h2></div>
           <Link className="text-link" style={{ color: '#fff' }} href="/fif-tv">Ouvrir FIF TV <ArrowRight size={16} style={{ verticalAlign: 'middle' }} /></Link>
@@ -227,7 +227,7 @@ export default function HomePage() {
       </section>
 
       {/* G. FOOTBALL IVOIRIEN */}
-      <section className="h-section reveal" aria-labelledby="foot-title">
+      <section className="h-section cascade" aria-labelledby="foot-title">
         <div className="h-head">
           <div><span className="h-kicker">Football ivoirien</span><h2 id="foot-title">Du quartier à l’élite</h2><p>Clubs, joueurs, formation et toutes les pratiques du football en Côte d’Ivoire.</p></div>
         </div>
@@ -242,7 +242,7 @@ export default function HomePage() {
       </section>
 
       {/* H. FIF FAN UNIVERSE */}
-      <section className="h-section compact reveal" aria-labelledby="fan-title">
+      <section className="h-section compact cascade" aria-labelledby="fan-title">
         <div className="h-fan">
           <div>
             <span className="h-kicker" style={{ color: 'var(--gray-900)' }}>FIF Fan Universe</span>
@@ -261,7 +261,7 @@ export default function HomePage() {
       </section>
 
       {/* I. SERVICES FÉDÉRAUX */}
-      <section className="h-section section-alt reveal" aria-labelledby="services-title">
+      <section className="h-section section-alt cascade" aria-labelledby="services-title">
         <div className="h-head">
           <div><span className="h-kicker">Services fédéraux</span><h2 id="services-title">Vos démarches en ligne</h2></div>
           <Link className="text-link" href="/services">Tous les services <ArrowRight size={16} style={{ verticalAlign: 'middle' }} /></Link>
@@ -277,7 +277,7 @@ export default function HomePage() {
       </section>
 
       {/* J. FOOTBALL POUR TOUS & PARTENAIRES */}
-      <section className="h-section reveal" aria-labelledby="all-title">
+      <section className="h-section cascade" aria-labelledby="all-title">
         <div className="h-for-all">
           <div>
             <span className="h-kicker">Football pour tous</span>

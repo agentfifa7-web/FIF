@@ -20,6 +20,10 @@ const CUTOUTS = new Set([
 ])
 const DELAY = 4600
 
+const SLOGAN = ['La fierté', 'd’une nation,', 'la passion', 'd’un peuple.']
+// Rang de chaque lettre dans le slogan entier : il décale l'entrée puis l'onde du drapeau.
+const sloganStart = SLOGAN.map((_, i) => SLOGAN.slice(0, i).join('').length)
+
 // Le défilé commence par Franck Kessié et répartit les maillots entre les photos.
 const withPhoto = elephantsCallUp.filter((p) => CUTOUTS.has(p.slug))
 const withShirt = elephantsCallUp.filter((p) => !CUTOUTS.has(p.slug))
@@ -75,9 +79,16 @@ export function SquadHero() {
   const name = surname(player.name)
 
   return (
-    <section className="sq-hero" aria-labelledby="hero-title">
+    <section className="sq-hero" data-paused={!playing} aria-labelledby="hero-title">
       <div className="sq-copy">
-        <h1 id="hero-title">La fierté d’une nation, la passion d’un peuple.</h1>
+        <h1 id="hero-title" className={`sq-title ${shirtFont.className}`}>
+          <span className="sr-only">{SLOGAN.join(' ')}</span>
+          {SLOGAN.map((line, l) => (
+            <span key={line} className="sq-line" aria-hidden="true">
+              {[...line].map((ch, i) => <span key={i} style={{ '--i': sloganStart[l] + i } as CSSProperties}>{ch}</span>)}
+            </span>
+          ))}
+        </h1>
         <p>Éléphants, championnats, clubs et supporters : suivez tout le football ivoirien, en direct et au quotidien.</p>
         <div className="sq-actions">
           <Link className="button button-secondary" href="/equipes-nationales/elephants">Découvrir les Éléphants</Link>
@@ -87,7 +98,6 @@ export function SquadHero() {
 
       <div
         className="sq-stage"
-        data-paused={!playing}
         onPointerDown={(e) => { dragX.current = e.clientX }}
         onPointerUp={(e) => {
           const dx = e.clientX - dragX.current
