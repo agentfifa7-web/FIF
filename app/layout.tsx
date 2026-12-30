@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, Manrope } from 'next/font/google'
+import { Archivo } from 'next/font/google'
 import './globals.css'
 import './ds.css'
 import './refonte.css'
@@ -16,17 +16,11 @@ import { connection } from 'next/server'
 import { loadCms, toPublicOverlay } from '@/lib/cms/server'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 
-const manrope = Manrope({
+// Une seule famille : largeur normale pour les textes, élargie pour les titres (--wide dans ds.css).
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-heading',
-  display: 'swap',
-})
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-body',
+  axes: ['wdth'],
+  variable: '--font-site',
   display: 'swap',
 })
 
@@ -65,7 +59,7 @@ export default async function RootLayout({
   await connection()
   const cms = await loadCms()
   return (
-    <html lang="fr" className={`${manrope.variable} ${inter.variable}`}>
+    <html lang="fr" className={archivo.variable}>
       <body className="antialiased">
         <JsonLd data={{
           '@context': 'https://schema.org', '@type': 'SportsOrganization', name: SITE_NAME, alternateName: 'FIF', sport: 'Football',

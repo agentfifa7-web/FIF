@@ -41,12 +41,12 @@ export default function DesignSystemPage() {
 
       <section className="page-section section-alt">
         <h2>Typographie</h2>
-        <p className="lede">Titres : Barlow Condensed 700. Texte : Barlow 400–600, 16 px minimum. Libellés : 12 px, capitales espacées.</p>
+        <p className="lede">Titres : Archivo large 700 à 900. Texte : Archivo 400–600, 16 px minimum. Libellés : 12 px, capitales espacées.</p>
         <div style={{ display: 'grid', gap: 12, marginTop: 24 }}>
-          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'var(--fs-display)', lineHeight: 1 }}>Display</span>
-          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'var(--fs-h1)', lineHeight: 1 }}>Titre 1</span>
-          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'var(--fs-h2)' }}>Titre 2</span>
-          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'var(--fs-h3)' }}>Titre 3</span>
+          <span style={{ fontFamily: 'var(--font-display)', fontStretch: 'var(--wide)', fontWeight: 700, fontSize: 'var(--fs-display)', lineHeight: 1 }}>Display</span>
+          <span style={{ fontFamily: 'var(--font-display)', fontStretch: 'var(--wide)', fontWeight: 700, fontSize: 'var(--fs-h1)', lineHeight: 1 }}>Titre 1</span>
+          <span style={{ fontFamily: 'var(--font-display)', fontStretch: 'var(--wide)', fontWeight: 700, fontSize: 'var(--fs-h2)' }}>Titre 2</span>
+          <span style={{ fontFamily: 'var(--font-display)', fontStretch: 'var(--wide)', fontWeight: 700, fontSize: 'var(--fs-h3)' }}>Titre 3</span>
           <span style={{ fontSize: 16 }}>Texte courant — le football ivoirien, du quartier à l’élite.</span>
           <span className="section-tag">Libellé de section</span>
         </div>

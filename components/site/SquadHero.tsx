@@ -1,14 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { Barlow_Condensed } from 'next/font/google'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { elephantsCallUp } from '@/lib/data/mock'
 import { PhotoCredit } from '@/components/site/PhotoCredit'
-
-// Lettrage de maillot : utilisé uniquement pour le nom géant et le flocage.
-const shirtFont = Barlow_Condensed({ subsets: ['latin'], weight: '800', display: 'swap' })
 
 // Joueurs dont la photo a été détourée (public/players/elephants/hero/<slug>.webp).
 // Les autres convoqués apparaissent avec un maillot floqué à leur nom.
@@ -37,12 +33,12 @@ const surname = (name: string) => name.split(' ').at(-1)!
 
 function Shirt({ name }: { name: string }) {
   return (
-    <svg viewBox="0 -70 760 760" className={shirtFont.className}>
+    <svg viewBox="-60 -190 880 880">
       <path d="M268 150 C320 182 440 182 492 150 L610 196 C660 218 690 300 716 420 L600 462 L574 392 L580 760 L180 760 L186 392 L160 462 L44 420 C70 300 100 218 150 196 Z" fill="#f77f00" />
       <path d="M268 150 C320 182 440 182 492 150 L506 156 C446 206 314 206 254 156 Z" fill="#087443" />
       <path d="M44 420 L50 394 L168 436 L160 462 Z M716 420 L710 394 L592 436 L600 462 Z" fill="#087443" />
       <path d="M186 392 L180 760 L206 760 L200 330 Z M574 392 L580 760 L554 760 L560 330 Z" fill="#d96a00" />
-      <text x="380" y="330" textAnchor="middle" fontSize={Math.min(96, 700 / name.length)} fill="#fff" letterSpacing="2">{name.toLocaleUpperCase('fr')}</text>
+      <text x="380" y="330" textAnchor="middle" fontSize={Math.min(80, 500 / name.length)} fontWeight={900} fill="#fff" letterSpacing="2">{name.toLocaleUpperCase('fr')}</text>
     </svg>
   )
 }
@@ -81,7 +77,7 @@ export function SquadHero() {
   return (
     <section className="sq-hero" data-paused={!playing} aria-labelledby="hero-title">
       <div className="sq-copy">
-        <h1 id="hero-title" className={`sq-title ${shirtFont.className}`}>
+        <h1 id="hero-title" className="sq-title">
           <span className="sr-only">{SLOGAN.join(' ')}</span>
           {SLOGAN.map((line, l) => (
             <span key={line} className="sq-line" aria-hidden="true">
@@ -110,7 +106,7 @@ export function SquadHero() {
         }}
       >
         <div className="sq-door" />
-        <span key={player.slug} className={`sq-name ${shirtFont.className}`} style={{ '--n': Math.max(name.length, 5) } as CSSProperties} aria-hidden="true">{name.toLocaleUpperCase('fr')}</span>
+        <span key={player.slug} className="sq-name" style={{ '--n': Math.max(name.length, 5) } as CSSProperties} aria-hidden="true">{name.toLocaleUpperCase('fr')}</span>
         {SLOTS.map((slot) => {
           const p = squad[(index + slot + squad.length) % squad.length]
           return (
