@@ -54,7 +54,7 @@ export function MatchCenter({ match }: { match: Match }) {
           minute: e.minute,
           label: eventLabel[e.type],
           team: e.team,
-          who: (e.playerId ? getPlayerById(e.playerId)?.name : undefined) ?? e.detail,
+          who: `${(e.playerId ? getPlayerById(e.playerId)?.name : undefined) ?? e.detail ?? ''}${e.penalty ? ' (sur penalty)' : ''}` || undefined,
         }))
     return rows.sort((a, b) => (a.minute ?? 999) - (b.minute ?? 999))
   }, [sheet, match.events])

@@ -5807,7 +5807,7 @@ export function recomputeMatchStats(sheets: Record<string, SheetLike> = {}) {
           if (e.type === 'red') l.red++
         }
         if (assister) line(assister.id, m.competitionId).assists++
-        events.push({ minute: e.minute, type: e.type, team: e.team, ...(p ? { playerId: p.id } : e.player ? { detail: e.player } : {}) })
+        events.push({ minute: e.minute, type: e.type, team: e.team, ...(p ? { playerId: p.id, ...(/\(sur penalty\)/i.test(e.player ?? '') ? { penalty: true } : {}) } : e.player ? { detail: e.player } : {}) })
       }
     } else {
       // Match saisi sans feuille (back-office) : faits de match déjà présents.

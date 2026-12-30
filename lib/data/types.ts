@@ -297,6 +297,8 @@ export interface MatchEvent {
   team: 'home' | 'away'
   playerId?: string
   detail?: string
+  /** But marqué sur penalty. */
+  penalty?: boolean
 }
 
 export interface Match {
