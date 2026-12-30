@@ -53,37 +53,65 @@ function normalize(raw: unknown): CmsData {
 
 /** Lève une erreur si la lecture échoue : des données vides seraient réenregistrées par updateCms. */
 export async function readCms(): Promise<CmsData> {
+  return parse(await readText())
+}
+
+const parse = (text: string) => normalize(text ? JSON.parse(text) : null)
+
+async function readText(): Promise<string> {
   const mode = storageMode()
-  if (mode === 'redis') {
-    const value = await redis(['GET', DATA_KEY])
-    return normalize(typeof value === 'string' ? JSON.parse(value) : null)
-  }
+  if (mode === 'redis') return ((await redis(['GET', DATA_KEY])) as string | null) ?? ''
   if (mode === 'file') {
-    const text = await fs.readFile(LOCAL_FILE, 'utf8').catch((e: NodeJS.ErrnoException) => {
+    return fs.readFile(LOCAL_FILE, 'utf8').catch((e: NodeJS.ErrnoException) => {
       if (e.code === 'ENOENT') return ''
       throw e
     })
-    return normalize(text ? JSON.parse(text) : null)
   }
-  return structuredClone(EMPTY_CMS)
+  return ''
+}
+
+// Écrit seulement si les données commencent toujours par ARGV[1] (leur version à la lecture).
+const WRITE_IF_UNCHANGED = `
+local current = redis.call('GET', KEYS[1]) or ''
+if (ARGV[1] == '' and current ~= '') or string.sub(current, 1, #ARGV[1]) ~= ARGV[1] then return 0 end
+redis.call('SET', KEYS[1], ARGV[2])
+return 1`
+
+async function writeText(before: string, text: string): Promise<boolean> {
+  if (storageMode() === 'redis') {
+    const expected = before.match(/^\{"version":\d+,/)?.[0] ?? before
+    return (await redis(['EVAL', WRITE_IF_UNCHANGED, 1, DATA_KEY, expected, text])) === 1
+  }
+  await fs.mkdir(LOCAL_DIR, { recursive: true })
+  await fs.writeFile(LOCAL_FILE, text)
+  return true
 }
 
 export class StorageUnavailableError extends Error {}
 
-/** Lit, modifie puis enregistre les données ; incrémente la version. */
-export async function updateCms(mutate: (data: CmsData) => void): Promise<CmsData> {
-  const mode = storageMode()
-  if (mode === 'unavailable') throw new StorageUnavailableError('Aucune base de données n’est connectée : connectez Upstash Redis au projet Vercel pour enregistrer les modifications.')
-  const data = await readCms()
-  mutate(data)
-  data.version = Math.max(data.version + 1, Date.now())
-  const text = JSON.stringify(data)
-  if (mode === 'redis') await redis(['SET', DATA_KEY, text])
-  else {
-    await fs.mkdir(LOCAL_DIR, { recursive: true })
-    await fs.writeFile(LOCAL_FILE, text)
+const MAX_ATTEMPTS = 8
+// shortcut: file d'attente propre à ce processus, le mode fichier suppose donc un seul serveur (sinon, utiliser Redis).
+let queue: Promise<unknown> = Promise.resolve()
+
+/** Lit, modifie puis enregistre les données ; incrémente la version.
+ *  `mutate` est rejouée sur les données à jour si un autre enregistrement a eu lieu entre-temps. */
+export function updateCms(mutate: (data: CmsData) => void): Promise<CmsData> {
+  const run = queue.then(() => applyUpdate(mutate))
+  queue = run.catch(() => {})
+  return run
+}
+
+async function applyUpdate(mutate: (data: CmsData) => void): Promise<CmsData> {
+  if (storageMode() === 'unavailable') throw new StorageUnavailableError('Aucune base de données n’est connectée : connectez Upstash Redis au projet Vercel pour enregistrer les modifications.')
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, Math.random() * 100 * attempt))
+    const before = await readText()
+    const data = parse(before)
+    mutate(data)
+    data.version = Math.max(data.version + 1, Date.now())
+    if (await writeText(before, JSON.stringify(data))) return data
   }
-  return data
+  throw new Error('D’autres modifications sont en cours : réessayez dans un instant.')
 }
 
 // --- Images envoyées depuis le back-office ---------------------------------
