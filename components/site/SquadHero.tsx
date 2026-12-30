@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { Barlow_Condensed } from 'next/font/google'
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { elephantsCallUp } from '@/lib/data/mock'
 
@@ -41,17 +41,22 @@ function Shirt({ name }: { name: string }) {
   )
 }
 
+// Places visibles de l'anneau : 0 au premier plan, ±1 derrière, ±2 cachées par les bandes du drapeau.
+const SLOTS = [-2, -1, 0, 1, 2]
+
 /**
- * Grand visuel d'accueil : les convoqués des Éléphants défilent à tour de rôle
- * sur le drapeau ivoirien. Ils entrent par la bande verte et sortent derrière
- * la bande orange. Défilement automatique arrêté si la personne préfère moins
- * d'animations ou économise ses données ; les boutons restent utilisables.
+ * Grand visuel d'accueil : les convoqués des Éléphants forment un anneau qui
+ * tourne devant le drapeau ivoirien ; chacun passe au premier plan à son tour.
+ * On peut aussi toucher un coéquipier, faire glisser ou utiliser les boutons.
+ * Pas de défilement automatique si la personne préfère moins d'animations ou
+ * économise ses données.
  */
 export function SquadHero() {
-  const [{ index, previous }, setTurn] = useState<{ index: number; previous: number | null }>({ index: 0, previous: null })
+  const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
+  const dragX = useRef(0)
   const player = squad[index]
-  const go = (step: number) => setTurn((t) => ({ index: (t.index + step + squad.length) % squad.length, previous: t.index }))
+  const go = (step: number) => setIndex((i) => (i + step + squad.length) % squad.length)
 
   useEffect(() => {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
@@ -60,14 +65,12 @@ export function SquadHero() {
 
   useEffect(() => {
     if (!playing) return
-    // Photo suivante chargée d'avance : le joueur n'entre jamais « vide ».
-    const next = squad[(index + 1) % squad.length].slug
-    if (CUTOUTS.has(next)) new Image().src = cutout(next)
     const timer = setTimeout(() => go(1), DELAY)
     return () => clearTimeout(timer)
   }, [index, playing])
 
   if (!player) return null
+  const name = surname(player.name)
 
   return (
     <section className="sq-hero" aria-labelledby="hero-title">
@@ -80,17 +83,29 @@ export function SquadHero() {
         </div>
       </div>
 
-      <div className="sq-stage" data-paused={!playing}>
-        {[previous, index].map((i) => {
-          if (i === null || (i === previous && i === index)) return null
-          const p = squad[i]
-          const name = surname(p.name)
+      <div
+        className="sq-stage"
+        data-paused={!playing}
+        onPointerDown={(e) => { dragX.current = e.clientX }}
+        onPointerUp={(e) => {
+          const dx = e.clientX - dragX.current
+          if (Math.abs(dx) > 40) return go(dx < 0 ? 1 : -1)
+          // Simple toucher : les coéquipiers en retrait sont aux deux bords de la bande blanche.
+          const box = e.currentTarget.getBoundingClientRect()
+          const x = (e.clientX - box.left) / box.width
+          if (x < .16) go(-1)
+          else if (x > .54 && x < .66) go(1)
+        }}
+      >
+        <div className="sq-door" />
+        <span key={player.slug} className={`sq-name ${shirtFont.className}`} style={{ '--n': Math.max(name.length, 5) } as CSSProperties} aria-hidden="true">{name.toLocaleUpperCase('fr')}</span>
+        {SLOTS.map((slot) => {
+          const p = squad[(index + slot + squad.length) % squad.length]
           return (
-            <div key={p.slug} className={i === index ? 'sq-turn is-in' : 'sq-turn is-out'} aria-hidden="true">
-              <span className={`sq-name ${shirtFont.className}`} style={{ '--n': Math.max(name.length, 5) } as CSSProperties}>{name.toLocaleUpperCase('fr')}</span>
-              <div className="sq-player"><div>
-                {CUTOUTS.has(p.slug) ? <img src={cutout(p.slug)} alt="" width={760} height={760} fetchPriority={i === index ? 'high' : 'auto'} /> : <Shirt name={name} />}
-              </div></div>
+            <div key={p.slug} className="sq-player" data-slot={slot} aria-hidden="true">
+              <div>
+                {CUTOUTS.has(p.slug) ? <img src={cutout(p.slug)} alt="" width={760} height={760} draggable={false} fetchPriority={slot ? 'low' : 'high'} /> : <Shirt name={surname(p.name)} />}
+              </div>
             </div>
           )
         })}
