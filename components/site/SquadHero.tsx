@@ -5,6 +5,7 @@ import { Barlow_Condensed } from 'next/font/google'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { elephantsCallUp } from '@/lib/data/mock'
+import { PhotoCredit } from '@/components/site/PhotoCredit'
 
 // Lettrage de maillot : utilisé uniquement pour le nom géant et le flocage.
 const shirtFont = Barlow_Condensed({ subsets: ['latin'], weight: '800', display: 'swap' })
@@ -12,13 +13,14 @@ const shirtFont = Barlow_Condensed({ subsets: ['latin'], weight: '800', display:
 // Joueurs dont la photo a été détourée (public/players/elephants/hero/<slug>.webp).
 // Les autres convoqués apparaissent avec un maillot floqué à leur nom.
 const CUTOUTS = new Set([
-  'franck-kessie', 'alban-lafont', 'bazoumana-toure', 'christ-inao-oulai', 'elye-wahi', 'emmanuel-agbadou', 'evan-ndicka', 'ibrahim-sangare',
-  'kassoum-ouattara', 'luck-zogbe', 'malick-yalcouye', 'mohamed-kone', 'nicolas-pepe', 'ousmane-diomande', 'patrick-zabi', 'yahia-fofana', 'yan-diomande',
+  'franck-kessie', 'abdoul-ouattara', 'abdoulaye-kante', 'alban-lafont', 'amad-diallo', 'bazoumana-toure', 'christ-inao-oulai',
+  'elye-wahi', 'emmanuel-agbadou', 'evan-ndicka', 'hassane-kamara', 'ibrahim-sangare', 'kassoum-ouattara', 'luck-zogbe',
+  'malick-yalcouye', 'mohamed-kone', 'nicolas-pepe', 'oumar-diakite', 'oumar-solet', 'ousmane-diomande', 'patrick-zabi',
+  'yahia-fofana', 'yan-diomande',
 ])
 const DELAY = 4600
 
-// Le défilé commence par Franck Kessié (brassard de capitaine sur sa photo)
-// et répartit les maillots entre les photos.
+// Le défilé commence par Franck Kessié et répartit les maillots entre les photos.
 const withPhoto = elephantsCallUp.filter((p) => CUTOUTS.has(p.slug))
 const withShirt = elephantsCallUp.filter((p) => !CUTOUTS.has(p.slug))
 const start = Math.max(0, withPhoto.findIndex((p) => p.slug === 'franck-kessie'))
@@ -122,6 +124,7 @@ export function SquadHero() {
             <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Mettre le défilé en pause' : 'Lancer le défilé'}>{playing ? <Pause aria-hidden /> : <Play aria-hidden />}</button>
             <button type="button" onClick={() => go(1)} aria-label="Joueur suivant"><ChevronRight aria-hidden /></button>
           </div>
+          <PhotoCredit slug={player.slug} />
         </div>
       </div>
     </section>

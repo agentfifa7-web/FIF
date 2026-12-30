@@ -313,6 +313,8 @@ a.chip:hover { background: var(--fif-green-100); }
 .sq-controls button { align-items: center; background: transparent; border: 1.5px solid rgba(255,255,255,.7); border-radius: 999px; color: #fff; cursor: pointer; display: flex; height: 44px; justify-content: center; width: 44px; }
 .sq-controls button:hover { background: #fff; color: var(--fif-green-900); }
 .sq-controls svg { height: 20px; width: 20px; }
+.photo-credit { color: inherit; font-size: 12px; line-height: 1.4; }
+.photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .sq-panel :focus-visible { outline-color: #fff; }
 .sq-copy :focus-visible { outline-color: var(--fif-green-950); }
 

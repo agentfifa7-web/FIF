@@ -4,6 +4,7 @@ import { Award, Flag, Trophy } from 'lucide-react'
 import { elephantsCallUp, getElephantsPlayer, KEY_ATTRS_BY_POSITION } from '@/lib/data/mock'
 import { Breadcrumb } from '@/components/site/PageHero'
 import { PlayerPhoto } from '@/components/site/PlayerPhoto'
+import { PhotoCredit } from '@/components/site/PhotoCredit'
 import { StarRating, PositionChips, AttributePanel } from '@/components/site/PlayerAttributes'
 import { PlayerRadar } from '@/components/site/PlayerRadar'
 import { radarAxesFor } from '@/lib/attributes'
@@ -43,6 +44,7 @@ export default async function ElephantsPlayerPage({ params }: { params: Promise<
             <div>
               <p className="eyebrow"><span /> {player.position} · {player.flag} {player.club} ({player.country})</p>
               <h1 style={{ fontSize: 'clamp(30px,4vw,48px)' }}>{player.name}</h1>
+              <PhotoCredit slug={player.slug} />
             </div>
           </div>
           <div className="page-hero-meta">
