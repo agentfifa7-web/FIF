@@ -1082,13 +1082,13 @@ export const PUBLISHED_STANDINGS: Record<string, PublishedStanding> = {
   },
 
   'comp-l2|A': {
-    asOf: 'après la 12e journée (20 décembre 2026)',
-    source: 'Classement officiel de la Ligue de Football Professionnel, poule A, 12e journée, publié par Mondialsport (« Ligue 2 : le programme de la 13è journée », 23 décembre 2026).',
+    asOf: 'après la 13e journée, fin de la phase aller (28 décembre 2026)',
+    source: 'Rangs, points et différences de buts : visuel « Classement J13 — Poule A » publié par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buts marqués et encaissés : classement officiel de la LFP après la 12e journée complété des résultats saisis, dont AS Athletic – Sirocco (2-1, à confirmer).',
     rows: [
-      ['SC Gagnoa', 12, 23, 18, 11, 7, 2, 3], ['FC OSA', 12, 21, 14, 10, 6, 3, 3], ['Denguélé FC', 12, 20, 15, 11, 6, 2, 4], ['Africa Sports', 12, 20, 14, 10, 5, 5, 2],
-      ['Don Koff FC', 12, 18, 19, 15, 4, 6, 2], ['CO Bouaflé', 12, 18, 10, 11, 4, 6, 2], ['AS Athletic', 11, 17, 15, 12, 5, 2, 4], ['Leader Foot', 12, 16, 16, 15, 4, 4, 4],
-      ['JAC Angré', 12, 13, 17, 18, 3, 4, 5], ['Leader SC Marcory', 12, 13, 8, 13, 3, 4, 5], ['AS Divo', 12, 12, 11, 15, 3, 3, 6], ['Sirocco FC', 11, 10, 13, 17, 2, 4, 5],
-      ['Lanfiara FC', 12, 10, 8, 14, 2, 4, 6], ['AS Tanda', 12, 10, 6, 12, 1, 7, 4],
+      ['SC Gagnoa', 13, 26, 19, 11, 8, 2, 3], ['FC OSA', 13, 24, 15, 10, 7, 3, 3], ['Africa Sports', 13, 21, 15, 11, 5, 6, 2], ['CO Bouaflé', 13, 21, 12, 11, 5, 6, 2],
+      ['Denguélé FC', 13, 20, 16, 13, 6, 2, 5], ['AS Athletic', 13, 20, 17, 14, 6, 2, 5], ['Leader Foot', 13, 19, 19, 15, 5, 4, 4], ['Don Koff FC', 13, 18, 19, 18, 4, 6, 3],
+      ['Leader SC Marcory', 13, 16, 10, 14, 4, 4, 5], ['JAC Angré', 13, 13, 17, 19, 3, 4, 6], ['Sirocco FC', 13, 13, 16, 20, 3, 4, 6], ['AS Divo', 13, 12, 11, 17, 3, 3, 7],
+      ['Lanfiara FC', 13, 11, 9, 15, 2, 5, 6], ['AS Tanda', 13, 10, 7, 14, 1, 7, 5],
     ],
   },
   'comp-l2|B': {
@@ -3695,6 +3695,19 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     scoreConfirmed: false,
   },
   {
+    slug: 'l2-j1-as-athletic-sirocco-fc',
+    competitionId: 'comp-l2',
+    matchday: 1,
+    date: '2026-12-24',
+    homeClub: 'AS Athletic',
+    awayClub: 'Sirocco FC',
+    homeScore: 2,
+    awayScore: 1,
+    events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
+    source: 'Match reporté de la 1re journée. Score et date relevés sur Checklive (résultat du 24 décembre 2026, vu par une recherche web ; page non consultée). Compatible avec le classement après la 13e journée publié par Mondialsport (30 décembre 2026), qui suppose une victoire de l’AS Athletic par un but d’écart. Stade et buteurs non communiqués. Poule A, 1re journée. Score à confirmer.',
+    scoreConfirmed: false,
+  },
+  {
     slug: 'l2-j1-leader-foot-lanfiara-fc',
     competitionId: 'comp-l2',
     matchday: 1,
@@ -5406,7 +5419,6 @@ export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
 const L2_J1_NOTE = 'Ligue 2 2026-2027, 1re journée (4-8 octobre 2026) — programme publié par la presse ivoirienne (ami-sportif.com).'
 const LIGUE2_J1: { home: string; away: string; date?: string; time?: string; venue?: string; detail?: string; postponed?: boolean }[] = [
   // Poule A
-  { home: 'AS Athletic', away: 'Sirocco FC', postponed: true, detail: 'Poule A. Match reporté (Mondialsport, 7 octobre 2026) ; toujours à jouer selon le classement de la LFP après la 12e journée.' },
   { home: 'AS Tanda', away: 'AS Divo', date: '2026-10-07', time: '15:30', venue: 'Parc des Sports de Treichville' },
   // Poule B
   { home: 'ES Bingerville', away: '2 Plateaux FC', date: '2026-10-08', time: '15:30', venue: 'Complexe sportif de Bingerville' },
