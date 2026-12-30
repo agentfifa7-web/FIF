@@ -51,19 +51,19 @@ function normalize(raw: unknown): CmsData {
   }
 }
 
+/** Lève une erreur si la lecture échoue : des données vides seraient réenregistrées par updateCms. */
 export async function readCms(): Promise<CmsData> {
-  try {
-    const mode = storageMode()
-    if (mode === 'redis') {
-      const value = await redis(['GET', DATA_KEY])
-      return normalize(typeof value === 'string' ? JSON.parse(value) : null)
-    }
-    if (mode === 'file') {
-      const text = await fs.readFile(LOCAL_FILE, 'utf8').catch(() => '')
-      return normalize(text ? JSON.parse(text) : null)
-    }
-  } catch (e) {
-    console.error('[cms] lecture impossible', e)
+  const mode = storageMode()
+  if (mode === 'redis') {
+    const value = await redis(['GET', DATA_KEY])
+    return normalize(typeof value === 'string' ? JSON.parse(value) : null)
+  }
+  if (mode === 'file') {
+    const text = await fs.readFile(LOCAL_FILE, 'utf8').catch((e: NodeJS.ErrnoException) => {
+      if (e.code === 'ENOENT') return ''
+      throw e
+    })
+    return normalize(text ? JSON.parse(text) : null)
   }
   return structuredClone(EMPTY_CMS)
 }

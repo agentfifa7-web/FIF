@@ -3,7 +3,7 @@
 import { cities, clubs, competitions, regions, stadiums } from '@/lib/data/mock'
 import { baseRecords, mergeCollection, recordId } from './apply'
 import { SCHEMAS, type Refs } from './schema'
-import { loadCms } from './server'
+import { loadCmsForEdit } from './server'
 import { storageMode } from './store'
 import { PRIVATE_COLLECTIONS, type CmsData, type CollectionDoc, type CollectionKey, type PrivateCollection, type PublicCollection } from './types'
 
@@ -32,7 +32,7 @@ function withTitle(collection: CollectionKey, r: any) {
 }
 
 export async function getAdminCollection(collection: CollectionKey) {
-  const cms = await loadCms()
+  const cms = await loadCmsForEdit()
   const doc = collectionDoc(cms, collection)
   const schema = SCHEMAS[collection]
   const base = baseRecords(collection)

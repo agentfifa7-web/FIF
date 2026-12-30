@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { ADMIN_COOKIE, verifyAdminSession } from '@/lib/admin-auth'
 import { baseRecords, mergeCollection, recordId } from '@/lib/cms/apply'
 import { isCollectionKey, missingFields, SCHEMAS, type FormValues } from '@/lib/cms/schema'
-import { loadCms } from '@/lib/cms/server'
+import { loadCmsForEdit } from '@/lib/cms/server'
 import { saveImage, StorageUnavailableError, updateCms } from '@/lib/cms/store'
 import { DEFAULT_SETTINGS, PRIVATE_COLLECTIONS, emptyDoc, type CmsData, type CollectionDoc, type CollectionKey, type PrivateCollection, type PublicCollection, type SiteSettings } from '@/lib/cms/types'
 import type { MatchSheetOverride } from '@/lib/matchsheet'
@@ -45,7 +45,7 @@ export async function saveRecordAction(collection: string, values: FormValues, i
     const missing = missingFields(schema, values)
     if (missing.length) return { error: `Champs obligatoires : ${missing.join(', ')}.` }
     if (collection === 'matches' && values.homeClubId === values.awayClubId) return { error: 'Les deux équipes doivent être différentes.' }
-    const cms = await loadCms()
+    const cms = await loadCmsForEdit()
     const current = id ? mergeCollection(collection, docOf(structuredClone(cms), collection)).find((r) => recordId(collection, r) === id) : undefined
     if (id && !current) return { error: 'Élément introuvable (il a peut-être été supprimé).' }
     const record = schema.fromForm(values, current)
@@ -68,7 +68,7 @@ export async function deleteRecordsAction(collection: string, ids: string[]): Pr
   try {
     await requireAdmin()
     if (!isCollectionKey(collection)) return { error: 'Module inconnu.' }
-    await loadCms()
+    await loadCmsForEdit()
     const baseIds = new Set(baseRecords(collection).map((r) => recordId(collection, r)))
     await updateCms((data) => {
       const doc = docOf(data, collection)
