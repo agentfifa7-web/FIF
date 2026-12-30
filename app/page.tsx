@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { HeroVideo } from '@/components/site/HeroVideo'
+import { SquadHero } from '@/components/site/SquadHero'
 import {
   ArrowRight, BadgeCheck, BookOpen, CalendarDays, ClipboardList, Clock3, FileText, GraduationCap, Heart, IdCard,
   MapPin, Megaphone, Newspaper, PlayCircle, Scale, Shield, Trophy, Users, Flag,
@@ -40,10 +40,9 @@ export default function HomePage() {
   return (
     <main>
       {/* A. HÉROS ÉDITORIAL */}
+      {settings.heroImage ? (
       <section className="h-hero" aria-labelledby="hero-title">
-        {settings.heroImage
-          ? <div className="h-hero-media" aria-hidden="true"><img src={settings.heroImage} alt="" fetchPriority="high" /></div>
-          : <HeroVideo src="/hero-elephants.mp4" poster="/media/hero-poster.jpg" />}
+        <div className="h-hero-media" aria-hidden="true"><img src={settings.heroImage} alt="" fetchPriority="high" /></div>
         <div className="h-hero-inner">
           <p className="eyebrow" style={{ color: '#fff' }}><span /> Fédération Ivoirienne de Football</p>
           <h1 id="hero-title">La fierté d’une nation,<br /><em>la passion d’un peuple.</em></h1>
@@ -53,8 +52,9 @@ export default function HomePage() {
             <Link className="button button-ghost" href="/matches">Prochains matchs</Link>
           </div>
         </div>
-        {settings.heroImage && settings.heroCredit && <span className="h-hero-credit">{settings.heroCredit}</span>}
+        {settings.heroCredit && <span className="h-hero-credit">{settings.heroCredit}</span>}
       </section>
+      ) : <SquadHero />}
 
       {/* B. MATCH CENTER */}
       <section className="h-mc" aria-labelledby="h-mc-title">

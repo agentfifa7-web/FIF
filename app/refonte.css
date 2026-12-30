@@ -281,3 +281,64 @@ a.chip:hover { background: var(--fif-green-100); }
 
 /* Pied de page : titres de colonnes alignés même sur deux lignes */
 @media (min-width: 1025px) { .sf-cols b { align-items: flex-end; display: flex; min-height: 2.9em; } }
+
+/* ------------------------------------------- Accueil : défilé des Éléphants
+   Le grand visuel est le drapeau : orange (texte), blanc (joueur), vert (fiche). */
+.sq-hero { --stage-h: clamp(520px, 78vh, 760px); background: #fff; display: grid; grid-template-columns: minmax(0, 41fr) minmax(0, 59fr); isolation: isolate; min-height: var(--stage-h); overflow: hidden; position: relative; }
+.sq-copy { background: var(--fif-orange); color: var(--fif-green-950); display: flex; flex-direction: column; justify-content: center; padding: var(--sp-7) var(--sp-6) var(--sp-9) var(--page-x); position: relative; z-index: 2; }
+.sq-copy h1 { color: inherit; font-size: clamp(36px, 4.1vw, 62px); font-weight: 800; letter-spacing: -.035em; line-height: 1.04; margin: 0; max-width: 11em; text-wrap: balance; }
+.sq-copy p { font-size: 18px; line-height: 1.55; margin: var(--sp-5) 0 var(--sp-6); max-width: 27em; }
+.sq-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.sq-actions .button-ghost:hover { background: var(--fif-green-950); border-color: var(--fif-green-950); color: #fff; }
+
+.sq-stage { background: linear-gradient(90deg, #fff 0 66%, var(--fif-green-600) 66%); container-type: inline-size; min-height: var(--stage-h); overflow: hidden; perspective: 1300px; position: relative; }
+.sq-turn { inset: 0; position: absolute; transform-style: preserve-3d; }
+.sq-name { color: var(--fif-orange); font-size: min(172cqw / var(--n), var(--stage-h) * .46); left: 2cqw; letter-spacing: -.01em; line-height: .8; position: absolute; top: 9%; white-space: nowrap; }
+.sq-player { bottom: 36px; height: min(92%, 88cqw); left: 35%; position: absolute; transform: translateX(-50%); aspect-ratio: 1; }
+.sq-player > div, .sq-player img, .sq-player svg { display: block; height: 100%; width: 100%; }
+.sq-player > div { transform-origin: 50% 100%; }
+
+.sq-panel { bottom: calc(var(--sp-7) + 24px); color: #fff; display: flex; flex-direction: column; gap: var(--sp-5); left: calc(66% + 24px); padding-right: 20px; position: absolute; right: 0; z-index: 1; }
+.sq-who { display: flex; flex-direction: column; font-size: 16px; gap: 2px; }
+.sq-who strong { font-family: var(--font-heading), sans-serif; font-size: clamp(20px, 1.9vw, 27px); font-weight: 800; letter-spacing: -.02em; line-height: 1.12; margin-bottom: 6px; }
+.sq-who a { align-self: flex-start; font-weight: 700; margin-top: 6px; padding-block: 6px; text-decoration: underline; text-underline-offset: 4px; }
+.sq-controls { display: flex; gap: 8px; }
+.sq-controls button { align-items: center; background: transparent; border: 1.5px solid rgba(255,255,255,.7); border-radius: 999px; color: #fff; cursor: pointer; display: flex; height: 44px; justify-content: center; width: 44px; }
+.sq-controls button:hover { background: #fff; color: var(--fif-green-900); }
+.sq-controls svg { height: 20px; width: 20px; }
+.sq-panel :focus-visible { outline-color: #fff; }
+.sq-copy :focus-visible { outline-color: var(--fif-green-950); }
+.sq-turn.is-out { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sq-turn.is-out { animation: sq-gone .7s forwards; display: block; }
+  .is-in .sq-player { animation: sq-enter .85s var(--ease) both; }
+  .is-out .sq-player { animation: sq-leave .6s cubic-bezier(.6,0,.9,.4) forwards; }
+  .is-in .sq-name { animation: sq-name-in .7s .12s var(--ease) both; }
+  .is-out .sq-name { animation: sq-name-out .35s ease-in forwards; }
+  /* Le joueur pivote et avance, son nom glisse en sens inverse : effet de profondeur. */
+  .sq-player > div { animation: sq-sway 4.6s ease-in-out infinite alternate; }
+  .sq-stage[data-paused='true'] .sq-player > div { animation-play-state: paused; }
+}
+@keyframes sq-enter { from { transform: translateX(75%); } to { transform: translateX(-50%); } }
+@keyframes sq-leave { from { transform: translateX(-50%); } to { transform: translateX(-190%); } }
+@keyframes sq-gone { 99% { visibility: visible; } to { visibility: hidden; } }
+@keyframes sq-name-in { from { clip-path: inset(0 0 100% 0); transform: translateY(45%); } to { clip-path: inset(-40% 0 -10% 0); transform: none; } }
+@keyframes sq-name-out { to { clip-path: inset(100% 0 0 0); transform: translateY(-30%); } }
+@keyframes sq-sway { from { transform: rotateY(-13deg) translateX(-2.5%) scale(.98); } to { transform: rotateY(13deg) translateX(2.5%) scale(1.05); } }
+
+@media (max-width: 860px) {
+  .sq-hero { --stage-h: clamp(380px, 56vh, 520px); grid-template-columns: minmax(0, 1fr); }
+  .sq-stage { order: -1; }
+  .sq-copy { padding: var(--sp-6) var(--gutter) var(--sp-9); }
+  .sq-copy h1 { font-size: clamp(31px, 8.6vw, 46px); }
+  .sq-copy p { font-size: 16px; margin: var(--sp-4) 0 var(--sp-5); }
+  .sq-actions .button { flex: 1 1 auto; justify-content: center; }
+  .sq-player { bottom: 0; }
+  .sq-panel { bottom: 20px; gap: 12px; left: calc(66% + 12px); padding-right: 8px; }
+  .sq-who { font-size: 13px; }
+  .sq-who strong { font-size: 17px; }
+  .sq-controls { gap: 2px; margin-left: -6px; }
+  .sq-controls button { border: 0; width: 36px; }
+  .sq-controls button:hover { background: transparent; color: #fff; }
+}
