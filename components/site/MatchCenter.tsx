@@ -46,7 +46,7 @@ export function MatchCenter({ match }: { match: Match }) {
   const timeline = useMemo<TimelineRow[]>(() => {
     const rows: TimelineRow[] = sheet
       ? [
-          ...sheet.goals.map((g) => ({ minute: g.minute, label: 'BUT', team: g.team, who: g.playerName })),
+          ...sheet.goals.map((g) => ({ minute: g.minute, label: 'BUT', team: g.team, who: `${g.playerName}${g.penalty ? ' (sur penalty)' : ''}` })),
           ...sheet.cards.map((c) => ({ minute: c.minute, label: c.type === 'red' ? 'CARTON ROUGE' : 'CARTON JAUNE', team: c.team, who: c.playerName })),
           ...(sheet.substitutions ?? []).map((s) => ({ minute: s.minute, label: 'REMPLACEMENT', team: s.team, who: `${s.inName} ↔ ${s.outName}` })),
         ]

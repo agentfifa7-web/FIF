@@ -3,6 +3,8 @@ export interface MatchSheetGoal {
   team: 'home' | 'away'
   playerId: string
   playerName: string
+  /** But marqué sur penalty. */
+  penalty?: boolean
 }
 
 export interface MatchSheetCard {

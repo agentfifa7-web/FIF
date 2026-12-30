@@ -203,10 +203,11 @@ export function MatchSheetForm({
         <p className="section-tag" style={{ marginTop: 24 }}>Buteurs</p>
         <div className="matchsheet-list">
           {goals.map((g, i) => (
-            <div className="matchsheet-row" key={i}>
+            <div className="matchsheet-row matchsheet-goal" key={i}>
               <TeamSelect value={g.team} clubs={clubs} onChange={(team) => setGoals((all) => all.map((x, xi) => xi === i ? { ...x, team, ...(firstOf(team) ?? { playerId: '', playerName: '' }) } : x))} />
               <PlayerSelect value={g.playerId} options={pool(g.team)} onChange={(id) => setGoals((all) => all.map((x, xi) => xi === i ? { ...x, playerId: id, playerName: nameOf(g.team, id) } : x))} />
               <MinuteInput value={g.minute} onChange={(minute) => setGoals((all) => all.map((x, xi) => xi === i ? { ...x, minute } : x))} />
+              <label className="adm-check"><input type="checkbox" checked={Boolean(g.penalty)} onChange={(e) => setGoals((all) => all.map((x, xi) => xi === i ? { ...x, penalty: e.target.checked || undefined } : x))} /> Penalty</label>
               <button type="button" className="matchsheet-remove" aria-label="Supprimer" onClick={() => setGoals((all) => all.filter((_, xi) => xi !== i))}><Trash2 size={14} /></button>
             </div>
           ))}

@@ -5686,7 +5686,7 @@ const COMPETITION_STAT_LABEL: Record<string, string> = { 'comp-l1': 'Ligue 1 LON
 interface SheetLike {
   lineups?: { home: { id: string; name: string; starter: boolean }[]; away: { id: string; name: string; starter: boolean }[] }
   substitutions?: { minute: number; team: 'home' | 'away'; outId: string; outName: string; inId: string; inName: string }[]
-  goals: { minute: number; team: 'home' | 'away'; playerId: string; playerName: string }[]
+  goals: { minute: number; team: 'home' | 'away'; playerId: string; playerName: string; penalty?: boolean }[]
   cards: { minute: number; team: 'home' | 'away'; playerId: string; playerName: string; type: 'yellow' | 'red' }[]
 }
 
@@ -5763,7 +5763,7 @@ export function recomputeMatchStats(sheets: Record<string, SheetLike> = {}) {
         const p = resolve(clubOf(g.team), g.playerName, g.playerId)
         appear(p, null)
         if (p) line(p.id, m.competitionId).goals++
-        events.push({ minute: g.minute, type: 'goal', team: g.team, ...(p ? { playerId: p.id } : { detail: g.playerName }) })
+        events.push({ minute: g.minute, type: 'goal', team: g.team, ...(p ? { playerId: p.id } : { detail: g.playerName }), ...(g.penalty ? { penalty: true } : {}) })
       }
       for (const c of sheet.cards) {
         const p = resolve(clubOf(c.team), c.playerName, c.playerId)
