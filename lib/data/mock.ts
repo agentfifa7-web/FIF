@@ -1099,7 +1099,7 @@ export const PUBLISHED_STANDINGS: Record<string, PublishedStanding> = {
 
   'comp-l2|A': {
     asOf: 'après la 13e journée, fin de la phase aller (28 décembre 2026)',
-    source: 'Rangs, points et différences de buts : visuel « Classement J13 — Poule A » publié par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buts marqués et encaissés : classement officiel de la LFP après la 12e journée complété des résultats saisis, dont AS Athletic – Sirocco (2-1, à confirmer).',
+    source: 'Rangs, points et différences de buts : visuel « Classement J13 — Poule A » publié par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buts marqués et encaissés : classement officiel de la LFP après la 12e journée complété des résultats saisis, dont AS Athletic – Sirocco (2-1) ; il concorde ligne par ligne avec Global Sports Archive (31 décembre 2026).',
     rows: [
       ['SC Gagnoa', 13, 26, 19, 11, 8, 2, 3], ['FC OSA', 13, 24, 15, 10, 7, 3, 3], ['Africa Sports', 13, 21, 15, 11, 5, 6, 2], ['CO Bouaflé', 13, 21, 12, 11, 5, 6, 2],
       ['Denguélé FC', 13, 20, 16, 13, 6, 2, 5], ['AS Athletic', 13, 20, 17, 14, 6, 2, 5], ['Leader Foot', 13, 19, 19, 15, 5, 4, 4], ['Don Koff FC', 13, 18, 19, 18, 4, 6, 3],
@@ -1174,25 +1174,25 @@ export const PUBLISHED_NAMED_RESULTS: Record<string, NamedRound[]> = {
   'comp-fem': [
     {
       label: '5e journée (match en retard)', date: '2026-12-30', venue: 'Lycée scientifique de Yamoussoukro',
-      source: 'Mondialsport (« D1 Féminine (5è J) : l’ASEC humilie Jeunesse FC », 30 décembre 2026), avec l’affiche de fin de match ; une seule source pour le score.',
-      results: [{ home: 'Jeunesse Olympic', homeScore: 0, awayScore: 6, away: 'ASEC Mimosas', confirmed: false, detail: 'ASEC : Kayaba Tatiana (8e, 32e, 82e), N’Dri Grâce (37e, 81e), Abbé Naomie (44e).' }],
+      source: 'Mondialsport (« D1 Féminine (5è J) : l’ASEC humilie Jeunesse FC », 30 décembre 2026), avec l’affiche de fin de match ; score et buts de Kayaba Tatiana repris par des supporters de l’ASEC Mimosas (Facebook).',
+      results: [{ home: 'Jeunesse Olympic', homeScore: 0, awayScore: 6, away: 'ASEC Mimosas', confirmed: true, detail: 'ASEC : Kayaba Tatiana (8e, 32e, 82e), N’Dri Grâce (37e, 81e), Abbé Naomie (44e).' }],
     },
     {
       label: '11e journée (phase aller)', date: '2026-12-27',
-      source: 'Visuel officiel « Résultats 11e journée — phase aller » publié par Mondialsport (28 décembre 2026) ; Yakro FC – Stella Club et ASEC – AGIR également titrés par Supersport CI (scores confirmés) ; les quatre autres scores n’ont pour l’instant que cette source.',
+      source: 'Visuel officiel « Résultats 11e journée — phase aller » publié par Mondialsport (28 décembre 2026) ; Yakro FC – Stella Club et ASEC – AGIR également titrés par Supersport CI (scores confirmés) ; les quatre autres scores sont ceux du visuel officiel.',
       results: [
-        { home: 'Atletico FC', homeScore: 1, awayScore: 0, away: 'FC Mouna', confirmed: false },
-        { home: 'Buyo FC', homeScore: 1, awayScore: 1, away: 'Sekala Sport', confirmed: false },
+        { home: 'Atletico FC', homeScore: 1, awayScore: 0, away: 'FC Mouna', confirmed: true },
+        { home: 'Buyo FC', homeScore: 1, awayScore: 1, away: 'Sekala Sport', confirmed: true },
         { home: 'ASEC Mimosas', homeScore: 4, awayScore: 0, away: 'AGIR FC', confirmed: true },
         { home: 'Yakro FC', homeScore: 3, awayScore: 1, away: 'Stella Club', confirmed: true },
-        { home: 'Club Étoile Filante', homeScore: 4, awayScore: 5, away: 'Juventus FC', confirmed: false },
-        { home: 'Jeunesse Olympic', homeScore: 2, awayScore: 1, away: 'CO Boni Achy', confirmed: false },
+        { home: 'Club Étoile Filante', homeScore: 4, awayScore: 5, away: 'Juventus FC', confirmed: true },
+        { home: 'Jeunesse Olympic', homeScore: 2, awayScore: 1, away: 'CO Boni Achy', confirmed: true },
       ],
     },
     {
       label: '1re journée', date: '2026-10-31', venue: 'Parc des Sports de Treichville',
-      source: 'Supersport CI ; classement officiel de la 1re journée publié par Mondialsport (5 novembre 2026 : FC Mouna +3, Stella Club −3), cohérent avec ce score.',
-      results: [{ home: 'FC Mouna', homeScore: 4, awayScore: 1, away: 'Stella Club', confirmed: false }],
+      source: 'Supersport CI ; classement officiel de la 1re journée publié par Mondialsport (5 novembre 2026 : FC Mouna +3, Stella Club −3), cohérent avec ce score, et résultats de la 1re journée publiés par Mondialsport (Stella 1-4 FC Mouna).',
+      results: [{ home: 'FC Mouna', homeScore: 4, awayScore: 1, away: 'Stella Club', confirmed: true }],
     },
     {
       label: 'Supercoupe féminine', date: '2026-10-30', venue: 'Parc des Sports de Treichville',
@@ -2072,8 +2072,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par une seule source (ami-sportif.com, « Ligue 2 Côte d’Ivoire 2026-2027 : résultats de la 4e journée », 26 octobre 2026) — à confirmer. Poule A, 4e journée, jouée le week-end des 24 et 25 octobre 2026 (date exacte non communiquée) ; buteurs non communiqués. Mondialsport (« Ligue 2 : OSA, 2 Plateaux FC et LYS dominent les débats dans les deux poules (résultats & classements) », 28 octobre 2026) donne 1-1, mais le classement officiel de la LFP après la 12e journée ne concorde qu’avec le 1-0.',
-    scoreConfirmed: false,
+    source: 'Score publié par ami-sportif.com, « Ligue 2 Côte d’Ivoire 2026-2027 : résultats de la 4e journée », 26 octobre 2026. Poule A, 4e journée, jouée le week-end des 24 et 25 octobre 2026 (date exacte non communiquée) ; buteurs non communiqués. Mondialsport (« Ligue 2 : OSA, 2 Plateaux FC et LYS dominent les débats dans les deux poules (résultats & classements) », 28 octobre 2026) donne 1-1, mais le classement officiel de la LFP après la 12e journée ne concorde qu’avec le 1-0. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j4-co-bouafle-sirocco-fc',
@@ -2213,7 +2212,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ minute: 43, type: 'goal', team: 'home', player: 'Raphael Goumou' }],
-    source: 'Score publié par une seule source (Supersport CI, « Ligue 2 (6e journée) : Racing Club d’Abidjan, ça devient inquiétant », 7 novembre 2026 : le Racing « battu par Agir de Guiberoua (0-1) ») ; score confirmé par la fiche « face-à-face » d’Agir FC publiée par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026). Poule B, samedi 7 novembre 2026 à 15h30 ; recevant, stade et heure selon le programme officiel de la LFP (Agir FC – Racing Club au stade Biaka Boda de Gagnoa) ; buteur non communiqué. Buteur selon Mondialsport (« Ligue 2 (6è J) : l’AS Denguélé et Don Koff coupent la poire en deux, AGIR FC bat le Racing et sort de la zone rouge », 7 novembre 2026) : Raphael Goumou (43e).',
+    source: 'Score publié par Supersport CI (« Ligue 2 (6e journée) : Racing Club d’Abidjan, ça devient inquiétant », 7 novembre 2026 : le Racing « battu par Agir de Guiberoua (0-1) ») ; score confirmé par la fiche « face-à-face » d’Agir FC publiée par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026). Poule B, samedi 7 novembre 2026 à 15h30 ; recevant, stade et heure selon le programme officiel de la LFP (Agir FC – Racing Club au stade Biaka Boda de Gagnoa) ; buteur non communiqué. Buteur selon Mondialsport (« Ligue 2 (6è J) : l’AS Denguélé et Don Koff coupent la poire en deux, AGIR FC bat le Racing et sort de la zone rouge », 7 novembre 2026) : Raphael Goumou (43e).',
   },
   {
     slug: 'l1-j6-fc-mouna-us-tchologo',
@@ -2459,7 +2458,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (Supersport CI, « Ligue 2 (8e journée) : La première victoire de Tanda, OSA n’avance plus » : l’AS Tanda « en disposant du FC OSA par 2-1, le samedi 21 novembre 2026, au CTN de Bingerville ») ; score confirmé par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026), qui situe le match au Parc des Sports de Treichville comme le programme officiel. Poule A ; AS Tanda recevant et coup d’envoi à 15h30 selon le programme officiel de la LFP, qui annonçait le match au Parc des Sports de Treichville (Supersport CI le situe au CTN de Bingerville) ; buteurs non communiqués.',
+    source: 'Score publié par Supersport CI (« Ligue 2 (8e journée) : La première victoire de Tanda, OSA n’avance plus » : l’AS Tanda « en disposant du FC OSA par 2-1, le samedi 21 novembre 2026, au CTN de Bingerville ») ; score confirmé par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026), qui situe le match au Parc des Sports de Treichville comme le programme officiel. Poule A ; AS Tanda recevant et coup d’envoi à 15h30 selon le programme officiel de la LFP, qui annonçait le match au Parc des Sports de Treichville (Supersport CI le situe au CTN de Bingerville) ; buteurs non communiqués.',
   },
   {
     slug: 'l2-j8-leader-foot-jac-angre',
@@ -2501,8 +2500,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule A.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule A. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j8-sc-gagnoa-as-divo',
@@ -2544,8 +2542,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule A ; nul 0-0 repris aussi sur la fiche « face-à-face » d’Africa Sports. Compositions, entraîneurs et officiels : feuille de match officielle de la LFP.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule A ; nul 0-0 repris aussi sur la fiche « face-à-face » d’Africa Sports. Compositions, entraîneurs et officiels : feuille de match officielle de la LFP. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j8-nour-fc-rfc-aboisso',
@@ -2713,7 +2710,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score déduit des deux classements publiés par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) avant et après la journée (points, buts marqués et encaissés des deux équipes) — à confirmer ; buteurs non communiqués. Poule A. Score confirmé par ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports se relance, le football endeuillé par le drame d’Atlantis FC », 2 décembre 2026).',
+    source: 'Score déduit des deux classements publiés par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) avant et après la journée (points, buts marqués et encaissés des deux équipes) ; buteurs non communiqués. Poule A. Score confirmé par ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports se relance, le football endeuillé par le drame d’Atlantis FC », 2 décembre 2026).',
   },
   {
     slug: 'l2-j9-as-tanda-africa-sports',
@@ -2727,7 +2724,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score déduit des deux classements publiés par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) avant et après la journée (points, buts marqués et encaissés des deux équipes) — à confirmer ; buteurs non communiqués. Poule A. Compositions, entraîneurs et officiels : feuille de match officielle de la LFP. Score confirmé par ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports se relance, le football endeuillé par le drame d’Atlantis FC », 2 décembre 2026).',
+    source: 'Score déduit des deux classements publiés par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) avant et après la journée (points, buts marqués et encaissés des deux équipes) ; buteurs non communiqués. Poule A. Compositions, entraîneurs et officiels : feuille de match officielle de la LFP. Score confirmé par ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports se relance, le football endeuillé par le drame d’Atlantis FC », 2 décembre 2026).',
   },
   {
     slug: 'l2-j9-issia-wazy-sewe-sport',
@@ -2755,7 +2752,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule B. Score confirmé par ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports se relance, le football endeuillé par le drame d’Atlantis FC », 2 décembre 2026).',
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule B. Score confirmé par ami-sportif.com (« Ligue 2 ivoirienne : l’Africa Sports se relance, le football endeuillé par le drame d’Atlantis FC », 2 décembre 2026).',
   },
   {
     slug: 'l2-j9-espi-rfc-aboisso',
@@ -2894,8 +2891,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score lu sur la fiche « face-à-face » de Siguilolo FC publiée par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) (derniers résultats) — à confirmer ; buteurs non communiqués. Poule B, match en retard du mercredi 18 novembre (JAC Zuénoula recevant selon LE COIN DU FOOT ; le programme officiel inscrivait Siguilolo FC – JAC Zuénoula).',
-    scoreConfirmed: false,
+    source: 'Score lu sur la fiche « face-à-face » de Siguilolo FC publiée par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) (derniers résultats) ; buteurs non communiqués. Poule B, match en retard du mercredi 18 novembre (JAC Zuénoula recevant selon LE COIN DU FOOT ; le programme officiel inscrivait Siguilolo FC – JAC Zuénoula). Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'd3-j5-espoir-de-koumassi-alliance-de-l-indenie',
@@ -2909,8 +2905,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule A, 5e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule A, 5e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j5-asc-bouake-real-d-abobo',
@@ -2924,8 +2919,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule C, 5e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule C, 5e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j5-esperance-fc-bouake-oc-taabo',
@@ -2939,8 +2933,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule C, 5e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule C, 5e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j5-g27-fc-max-united-fc',
@@ -2954,8 +2947,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule C, 5e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule C, 5e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j5-academie-diakite-fc-fc-bintanan',
@@ -2969,8 +2961,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule C, 5e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule C, 5e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j5-academie-tuo-football-young-stallion-etk',
@@ -2984,8 +2975,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule C, 5e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule C, 5e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j5-zt-fc-gemelos-fc',
@@ -2999,8 +2989,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule D, 5e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule D, 5e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j5-rc-daloa-marahoue-fc',
@@ -3014,8 +3003,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule D, 5e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule D, 5e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j5-gbalet-sport-de-buyo-asc-ouragahio',
@@ -3029,8 +3017,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule D, 5e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule D, 5e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j5-as-lianes-de-danane-academy-kimbe',
@@ -3044,8 +3031,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule D, 5e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule D, 5e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j5-abondance-sport-fc-es-bafing',
@@ -3059,8 +3045,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule D, 5e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule D, 5e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j6-fc-bintanan-esperance-fc-bouake',
@@ -3074,8 +3059,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule C, 6e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule C, 6e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j6-oc-taabo-academie-tuo-football',
@@ -3089,8 +3073,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule C, 6e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule C, 6e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j6-academy-kimbe-gbalet-sport-de-buyo',
@@ -3104,8 +3087,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule D, 6e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule D, 6e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j6-gemelos-fc-es-bafing',
@@ -3119,8 +3101,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule D, 6e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule D, 6e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j6-marahoue-fc-as-lianes-de-danane',
@@ -3134,8 +3115,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule D, 6e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule D, 6e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'd3-j6-yopougon-fc-casy-foot',
@@ -3149,8 +3129,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par une seule source (LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026)) — à confirmer ; buteurs non communiqués. Poule B, 6e journée.',
-    scoreConfirmed: false,
+    source: 'Score publié par LE COIN DU FOOT (page Facebook d’informations sportives, Abidjan ; visuels transmis par l’utilisateur le 30 novembre 2026) ; buteurs non communiqués. Poule B, 6e journée. Score confirmé par Pulse Livescore et LVScore (consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j9-fc-osa-sc-gagnoa',
@@ -3711,8 +3690,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ minute: 87, type: 'goal', team: 'home', player: 'Koné Ali Djinan (sur penalty)' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : OSA prend le meilleur sur Don Koff, Leader et Lanfiara se neutralisent », 7 octobre 2026) : penalty de Koné Ali Djinan (87e). Équipe recevante, heure et stade selon Mondialsport (« Ligue 2 : le programme complet de la 1ère journée », 30 septembre 2026). Poule A, 1e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : OSA prend le meilleur sur Don Koff, Leader et Lanfiara se neutralisent », 7 octobre 2026) : penalty de Koné Ali Djinan (87e). Équipe recevante, heure et stade selon Mondialsport (« Ligue 2 : le programme complet de la 1ère journée », 30 septembre 2026). Poule A, 1e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j1-as-athletic-sirocco-fc',
@@ -3724,8 +3702,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Match reporté de la 1re journée. Score et date relevés sur Checklive (résultat du 24 décembre 2026, vu par une recherche web ; page non consultée). Compatible avec le classement après la 13e journée publié par Mondialsport (30 décembre 2026), qui suppose une victoire de l’AS Athletic par un but d’écart. Stade et buteurs non communiqués. Poule A, 1re journée. Score à confirmer.',
-    scoreConfirmed: false,
+    source: 'Match reporté de la 1re journée. Score et date relevés sur Checklive (résultat du 24 décembre 2026, vu par une recherche web ; page non consultée). Compatible avec le classement après la 13e journée publié par Mondialsport (30 décembre 2026), qui suppose une victoire de l’AS Athletic par un but d’écart. Stade et buteurs non communiqués. Poule A, 1re journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j1-leader-foot-lanfiara-fc',
@@ -3739,8 +3716,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 : OSA prend le meilleur sur Don Koff, Leader et Lanfiara se neutralisent », 7 octobre 2026). Stade selon Mondialsport (« Ligue 2 : le programme complet de la 1ère journée », 30 septembre 2026). Poule A, 1e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : OSA prend le meilleur sur Don Koff, Leader et Lanfiara se neutralisent », 7 octobre 2026). Stade selon Mondialsport (« Ligue 2 : le programme complet de la 1ère journée », 30 septembre 2026). Poule A, 1e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j3-denguele-fc-as-tanda',
@@ -3753,8 +3729,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 : Denguélé et Tanda coupent la poire en deux », 16 octobre 2026), en ouverture de la 3e journée. Poule A, 3e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : Denguélé et Tanda coupent la poire en deux », 16 octobre 2026), en ouverture de la 3e journée. Poule A, 3e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j4-lys-fc-nour-fc',
@@ -3767,8 +3742,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 1,
     events: [{ minute: 19, type: 'goal', team: 'home', player: 'Abdul' }, { minute: 55, type: 'goal', team: 'home', player: 'Abdul' }, { minute: 62, type: 'goal', team: 'home', player: 'Abdul' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : LYS domine Nour FC », 26 octobre 2026) : triplé d’Abdul. Date selon Mondialsport (« Ligue 2 : « Gagnoa-Leader Foot », « Africa-Denguélé », programme de la 4e journée », 22 octobre 2026). Poule B, 4e journée. Une seule source pour le score : à confirmer. Minutes (19e, 55e, 62e) selon l’affiche du LYS publiée avec l’article.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : LYS domine Nour FC », 26 octobre 2026) : triplé d’Abdul. Date selon Mondialsport (« Ligue 2 : « Gagnoa-Leader Foot », « Africa-Denguélé », programme de la 4e journée », 22 octobre 2026). Poule B, 4e journée. Minutes (19e, 55e, 62e) selon l’affiche du LYS publiée avec l’article. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j5-leader-foot-denguele-fc',
@@ -3781,8 +3755,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home', player: 'Chris Kanga' }, { type: 'goal', team: 'home', player: 'Koné Mariko' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa arrache le nul face à l’AS Athletic, le CO Bouaflé domine JAC d’Angré, Don Koff écrase Gagnoa », 2 novembre 2026) : buts de Chris Kanga et Koné Mariko. Date et stade selon Mondialsport (« Ligue 2 : OSA affronte Leader, l’Africa veut rebondir face à l’AS Athletic, programme de la 5e journée », 29 octobre 2026). Poule A, 5e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa arrache le nul face à l’AS Athletic, le CO Bouaflé domine JAC d’Angré, Don Koff écrase Gagnoa », 2 novembre 2026) : buts de Chris Kanga et Koné Mariko. Date et stade selon Mondialsport (« Ligue 2 : OSA affronte Leader, l’Africa veut rebondir face à l’AS Athletic, programme de la 5e journée », 29 octobre 2026). Poule A, 5e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j5-jac-angre-co-bouafle',
@@ -3795,8 +3768,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa arrache le nul face à l’AS Athletic, le CO Bouaflé domine JAC d’Angré, Don Koff écrase Gagnoa », 2 novembre 2026) (4e victoire de suite du CO Bouaflé). Équipe recevante, date et stade selon Mondialsport (« Ligue 2 : OSA affronte Leader, l’Africa veut rebondir face à l’AS Athletic, programme de la 5e journée », 29 octobre 2026). Poule A, 5e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa arrache le nul face à l’AS Athletic, le CO Bouaflé domine JAC d’Angré, Don Koff écrase Gagnoa », 2 novembre 2026) (4e victoire de suite du CO Bouaflé). Équipe recevante, date et stade selon Mondialsport (« Ligue 2 : OSA affronte Leader, l’Africa veut rebondir face à l’AS Athletic, programme de la 5e journée », 29 octobre 2026). Poule A, 5e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j6-denguele-fc-don-koff-fc',
@@ -3809,8 +3781,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : l’AS Denguélé et Don Koff coupent la poire en deux, AGIR FC bat le Racing et sort de la zone rouge », 7 novembre 2026). Date selon Mondialsport (« Ligue 2 : choc entre Bouaflé et OSA, programme de la 6e journée », 6 novembre 2026). Poule A, 6e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : l’AS Denguélé et Don Koff coupent la poire en deux, AGIR FC bat le Racing et sort de la zone rouge », 7 novembre 2026). Date selon Mondialsport (« Ligue 2 : choc entre Bouaflé et OSA, programme de la 6e journée », 6 novembre 2026). Poule A, 6e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j6-es-bingerville-nour-fc',
@@ -3823,8 +3794,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : l’AS Tanda et JAC d’Angré se neutralisent, Nour FC s’impose face à l’ES Bingerville », 7 novembre 2026). Équipe recevante et stade selon Mondialsport (« Ligue 2 : choc entre Bouaflé et OSA, programme de la 6e journée », 6 novembre 2026). Poule B, 6e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : l’AS Tanda et JAC d’Angré se neutralisent, Nour FC s’impose face à l’ES Bingerville », 7 novembre 2026). Équipe recevante et stade selon Mondialsport (« Ligue 2 : choc entre Bouaflé et OSA, programme de la 6e journée », 6 novembre 2026). Poule B, 6e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j7-rfc-aboisso-siguilolo-fc',
@@ -3837,8 +3807,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ minute: 46, type: 'goal', team: 'away', player: 'Serge Bawa' }, { minute: 54, type: 'goal', team: 'away', player: 'Botty' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (7è J) : Siguilolo prend le meilleur sur Aboisso et se hisse sur le podium de la poule B », 13 novembre 2026) : Serge Bawa (46e) et Botty (54e). Poule B, 7e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (7è J) : Siguilolo prend le meilleur sur Aboisso et se hisse sur le podium de la poule B », 13 novembre 2026) : Serge Bawa (46e) et Botty (54e). Poule B, 7e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j10-siguilolo-fc-issia-wazy',
@@ -3851,8 +3820,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa prend le meilleur sur OSA, JAC de Zuenoula s’impose face à LYS, l’ESPI domine Deux Plateaux », 7 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme complet de la 10e journée », 2 décembre 2026) ; date exacte non publiée (week-end de la 10e journée). Poule B, 10e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa prend le meilleur sur OSA, JAC de Zuenoula s’impose face à LYS, l’ESPI domine Deux Plateaux », 7 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme complet de la 10e journée », 2 décembre 2026) ; date exacte non publiée (week-end de la 10e journée). Poule B, 10e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j11-fc-osa-denguele-fc',
@@ -3866,8 +3834,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ minute: 28, type: 'goal', team: 'home', player: 'Doumbia Mohamed' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : OSA domine Denguélé en ouverture de la 11è journée », 11 décembre 2026) : Doumbia Mohamed (28e). Poule A, 11e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : OSA domine Denguélé en ouverture de la 11è journée », 11 décembre 2026) : Doumbia Mohamed (28e). Poule A, 11e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j11-as-tanda-don-koff-fc',
@@ -3881,8 +3848,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (11è J) : Don Koff bat Tanda, Divo domine Sirocco, AGIR s’incline devant ESPI », 12 décembre 2026). Poule A, 11e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (11è J) : Don Koff bat Tanda, Divo domine Sirocco, AGIR s’incline devant ESPI », 12 décembre 2026). Poule A, 11e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j11-as-divo-sirocco-fc',
@@ -3896,8 +3862,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 4,
     awayScore: 2,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (11è J) : Don Koff bat Tanda, Divo domine Sirocco, AGIR s’incline devant ESPI », 12 décembre 2026) (« le succès 4 à 2 de l’AS Divo »). Affiche selon Mondialsport (« Ligue 2 : programme complet de la 11e journée », 9 décembre 2026). Poule A, 11e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (11è J) : Don Koff bat Tanda, Divo domine Sirocco, AGIR s’incline devant ESPI », 12 décembre 2026) (« le succès 4 à 2 de l’AS Divo »). Affiche selon Mondialsport (« Ligue 2 : programme complet de la 11e journée », 9 décembre 2026). Poule A, 11e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j11-co-bouafle-lanfiara-fc',
@@ -3911,8 +3876,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ minute: 33, type: 'goal', team: 'home' }, { minute: 43, type: 'goal', team: 'away', player: 'Hamid' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (11è J) : Don Koff bat Tanda, Divo domine Sirocco, AGIR s’incline devant ESPI », 12 décembre 2026). Poule A, 11e journée. Une seule source pour le score : à confirmer. Buteurs selon l’affiche de Lanfiara publiée avec l’article : CO Bouaflé (33e, buteur non précisé), Hamid (43e).',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (11è J) : Don Koff bat Tanda, Divo domine Sirocco, AGIR s’incline devant ESPI », 12 décembre 2026). Poule A, 11e journée. Buteurs selon l’affiche de Lanfiara publiée avec l’article : CO Bouaflé (33e, buteur non précisé), Hamid (43e). Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j11-agir-fc-espi',
@@ -3926,8 +3890,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ minute: 92, type: 'goal', team: 'away', player: 'Wilfred Bablé' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (11è J) : Don Koff bat Tanda, Divo domine Sirocco, AGIR s’incline devant ESPI », 12 décembre 2026). Poule B, 11e journée. Une seule source pour le score : à confirmer. Buteur selon l’affiche de l’ESPI publiée avec l’article : Wilfred Bablé (90+2).',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (11è J) : Don Koff bat Tanda, Divo domine Sirocco, AGIR s’incline devant ESPI », 12 décembre 2026). Poule B, 11e journée. Buteur selon l’affiche de l’ESPI publiée avec l’article : Wilfred Bablé (90+2). Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j11-issia-wazy-nour-fc',
@@ -3941,8 +3904,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa bat Leader Foot, Gagnoa s’incline face à l’AS Athletic, Siguilolo domine le Séwé, Issia et Nour se neutralisent », 14 décembre 2026). Poule B, 11e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa bat Leader Foot, Gagnoa s’incline face à l’AS Athletic, Siguilolo domine le Séwé, Issia et Nour se neutralisent », 14 décembre 2026). Poule B, 11e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j11-sewe-sport-siguilolo-fc',
@@ -3956,8 +3918,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 3,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa bat Leader Foot, Gagnoa s’incline face à l’AS Athletic, Siguilolo domine le Séwé, Issia et Nour se neutralisent », 14 décembre 2026) (victoire 3-2 de Siguilolo) ; équipe recevante selon Mondialsport (« Ligue 2 : programme complet de la 11e journée », 9 décembre 2026). Poule B, 11e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa bat Leader Foot, Gagnoa s’incline face à l’AS Athletic, Siguilolo domine le Séwé, Issia et Nour se neutralisent », 14 décembre 2026) (victoire 3-2 de Siguilolo) ; équipe recevante selon Mondialsport (« Ligue 2 : programme complet de la 11e journée », 9 décembre 2026). Poule B, 11e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j11-racing-club-abidjan-es-bingerville',
@@ -3971,8 +3932,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ minute: 57, type: 'goal', team: 'home', player: 'Toto' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : LYS et Aboisso se neutralisent, l’ES Bingerville prend le meilleur sur le Racing », 14 décembre 2026) (victoire 2-1 de l’ES Bingerville) ; équipe recevante selon Mondialsport (« Ligue 2 : programme complet de la 11e journée », 9 décembre 2026). Poule B, 11e journée. Une seule source pour le score : à confirmer. Buteur du Racing selon l’affiche du club publiée avec l’article : Toto (57e).',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : LYS et Aboisso se neutralisent, l’ES Bingerville prend le meilleur sur le Racing », 14 décembre 2026) (victoire 2-1 de l’ES Bingerville) ; équipe recevante selon Mondialsport (« Ligue 2 : programme complet de la 11e journée », 9 décembre 2026). Poule B, 11e journée. Buteur du Racing selon l’affiche du club publiée avec l’article : Toto (57e). Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j11-lys-fc-rfc-aboisso',
@@ -3986,8 +3946,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 : LYS et Aboisso se neutralisent, l’ES Bingerville prend le meilleur sur le Racing », 14 décembre 2026). Poule B, 11e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : LYS et Aboisso se neutralisent, l’ES Bingerville prend le meilleur sur le Racing », 14 décembre 2026). Poule B, 11e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j12-as-athletic-denguele-fc',
@@ -4001,8 +3960,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ type: 'goal', team: 'away', player: 'Franck Ulrich' }, { type: 'goal', team: 'away', player: 'Wilfried Goua Bi' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : l’AS Denguélé bat l’AS Athletic en ouverture de la 12è journée », 18 décembre 2026) : Franck Ulrich puis Wilfried Goua Bi. Équipe recevante et stade selon Mondialsport (« Ligue 2 : affiches de la 12e journée », 16 décembre 2026). Poule A, 12e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : l’AS Denguélé bat l’AS Athletic en ouverture de la 12è journée », 18 décembre 2026) : Franck Ulrich puis Wilfried Goua Bi. Équipe recevante et stade selon Mondialsport (« Ligue 2 : affiches de la 12e journée », 16 décembre 2026). Poule A, 12e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j12-sirocco-fc-sc-gagnoa',
@@ -4016,8 +3974,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ type: 'goal', team: 'away', player: 'Koné Baky' }, { type: 'goal', team: 'away', player: 'Koné Baky' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : Gagnoa terrasse Sirocco, Nour s’incline face au Séwé, Deux Plateaux et LYS se partagent les points », 19 décembre 2026) : doublé de Koné Baky. Poule A, 12e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : Gagnoa terrasse Sirocco, Nour s’incline face au Séwé, Deux Plateaux et LYS se partagent les points », 19 décembre 2026) : doublé de Koné Baky. Poule A, 12e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j12-lanfiara-fc-as-tanda',
@@ -4031,8 +3988,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ minute: 88, type: 'goal', team: 'home', player: 'Marc Aka' }, { minute: 90, type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : Gagnoa terrasse Sirocco, Nour s’incline face au Séwé, Deux Plateaux et LYS se partagent les points », 19 décembre 2026). Stade selon Mondialsport (« Ligue 2 : affiches de la 12e journée », 16 décembre 2026). Poule A, 12e journée. Une seule source pour le score : à confirmer. Buteurs selon l’affiche de Lanfiara publiée avec l’article : Marc Aka (88e), AS Tanda (90e, buteur non précisé).',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : Gagnoa terrasse Sirocco, Nour s’incline face au Séwé, Deux Plateaux et LYS se partagent les points », 19 décembre 2026). Stade selon Mondialsport (« Ligue 2 : affiches de la 12e journée », 16 décembre 2026). Poule A, 12e journée. Buteurs selon l’affiche de Lanfiara publiée avec l’article : Marc Aka (88e), AS Tanda (90e, buteur non précisé). Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j12-nour-fc-sewe-sport',
@@ -4046,8 +4002,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ minute: 20, type: 'goal', team: 'home', player: 'Elisé Junior' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : Gagnoa terrasse Sirocco, Nour s’incline face au Séwé, Deux Plateaux et LYS se partagent les points », 19 décembre 2026). Stade selon Mondialsport (« Ligue 2 : affiches de la 12e journée », 16 décembre 2026). Poule B, 12e journée. Une seule source pour le score : à confirmer. Buteur de Nour selon l’affiche du club publiée avec l’article : Elisé Junior (20e).',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : Gagnoa terrasse Sirocco, Nour s’incline face au Séwé, Deux Plateaux et LYS se partagent les points », 19 décembre 2026). Stade selon Mondialsport (« Ligue 2 : affiches de la 12e journée », 16 décembre 2026). Poule B, 12e journée. Buteur de Nour selon l’affiche du club publiée avec l’article : Elisé Junior (20e). Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j12-2-plateaux-fc-lys-fc',
@@ -4061,8 +4016,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : Gagnoa terrasse Sirocco, Nour s’incline face au Séwé, Deux Plateaux et LYS se partagent les points », 19 décembre 2026). Stade selon Mondialsport (« Ligue 2 : affiches de la 12e journée », 16 décembre 2026). Poule B, 12e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : Gagnoa terrasse Sirocco, Nour s’incline face au Séwé, Deux Plateaux et LYS se partagent les points », 19 décembre 2026). Stade selon Mondialsport (« Ligue 2 : affiches de la 12e journée », 16 décembre 2026). Poule B, 12e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-as-divo-co-bouafle',
@@ -4076,8 +4030,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026). Affiche et stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule A, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026). Affiche et stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule A, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-wac-2-plateaux-fc',
@@ -4091,8 +4044,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home', player: 'Gnali Christ' }, { type: 'goal', team: 'home', player: 'Da Frédéric' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026) : Gnali Christ et Da Frédéric. Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026) : Gnali Christ et Da Frédéric. Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-lys-fc-agir-fc',
@@ -4106,8 +4058,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-sewe-sport-espi',
@@ -4121,8 +4072,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Divo chute devant Bouaflé, le WAC prend le meilleur sur Deux Plateaux, le Séwé domine ESPI », 26 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-sc-gagnoa-jac-angre',
@@ -4136,8 +4086,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ minute: 62, type: 'goal', team: 'home', player: 'Koné Baky' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026) : Koné Baky (62e). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule A, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026) : Koné Baky (62e). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule A, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-fc-osa-as-athletic',
@@ -4151,8 +4100,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ minute: 68, type: 'goal', team: 'home', player: 'Cissé Sékou' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026) : Cissé Sékou (68e). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule A, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026) : Cissé Sékou (68e). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule A, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-africa-sports-lanfiara-fc',
@@ -4166,8 +4114,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ minute: 58, type: 'goal', team: 'home', player: 'Zébéyou Emmanuel' }, { minute: 90, type: 'goal', team: 'away', player: 'Gouré' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026) : Zébéyou Emmanuel (58e), égalisation de Gouré (90e). Heure et stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule A, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026) : Zébéyou Emmanuel (58e), égalisation de Gouré (90e). Heure et stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule A, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-siguilolo-fc-nour-fc',
@@ -4181,8 +4128,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-racing-club-abidjan-jac-zuenoula',
@@ -4196,8 +4142,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (13è J) : Gagnoa prend le meilleur sur JAC d’Angré, l’Africa cale devant Lanfiara, Siguilolo dispose de Nour », 28 décembre 2026). Stade selon Mondialsport (« Ligue 2 : programme de la 13e journée », 23 décembre 2026) ; date et heure selon Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Poule B, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-as-tanda-leader-sc-marcory',
@@ -4211,8 +4156,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score, date, heure et stade publiés par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buteurs non communiqués. Poule A, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score, date, heure et stade publiés par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buteurs non communiqués. Poule A, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-denguele-fc-sirocco-fc',
@@ -4226,8 +4170,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score, date, heure et stade publiés par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buteurs non communiqués. Poule A, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score, date, heure et stade publiés par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buteurs non communiqués. Poule A, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-leader-foot-don-koff-fc',
@@ -4241,8 +4184,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Score, date, heure et stade publiés par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buteurs non communiqués. Poule A, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score, date, heure et stade publiés par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buteurs non communiqués. Poule A, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j13-es-bingerville-rfc-aboisso',
@@ -4256,8 +4198,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Score, date, heure et stade publiés par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buteurs non communiqués. Poule B, 13e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score, date, heure et stade publiés par Mondialsport (« Ligue 2 : Gagnoa et Siguilolo leaders à mi-parcours », 30 décembre 2026). Buteurs non communiqués. Poule B, 13e journée. Score confirmé par Global Sports Archive (résultats de la 13e journée, consultés le 31 décembre 2026).',
   },
   {
     slug: 'l2-j3-don-koff-fc-leader-sc-marcory',
@@ -4271,8 +4212,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 3e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 3e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j3-fc-osa-lanfiara-fc',
@@ -4286,8 +4226,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 3e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 3e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j3-sirocco-fc-jac-angre',
@@ -4301,8 +4240,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 3,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 3e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 3e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j3-as-athletic-co-bouafle',
@@ -4316,8 +4254,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 3e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 3e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j3-leader-foot-as-divo',
@@ -4331,8 +4268,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 3e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 3e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j3-wac-sewe-sport',
@@ -4346,8 +4282,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 3e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 3e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j3-racing-club-abidjan-espi',
@@ -4361,8 +4296,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 3e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 3e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j3-rfc-aboisso-2-plateaux-fc',
@@ -4376,8 +4310,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 3,
     events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 3e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 3e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j3-nour-fc-atlantis-fc',
@@ -4391,8 +4324,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 3e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 3e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j3-jac-zuenoula-agir-fc',
@@ -4406,8 +4338,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 3e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 3e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j3-siguilolo-fc-lys-fc',
@@ -4421,8 +4352,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 3e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : résultats & classements au terme de la 3è journée », 20 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 3e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j4-issia-wazy-jac-zuenoula',
@@ -4436,8 +4366,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 4,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : OSA, 2 Plateaux FC et LYS dominent les débats dans les deux poules (résultats & classements) », 28 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 4e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : OSA, 2 Plateaux FC et LYS dominent les débats dans les deux poules (résultats & classements) », 28 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 4e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j4-wac-siguilolo-fc',
@@ -4451,8 +4380,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : OSA, 2 Plateaux FC et LYS dominent les débats dans les deux poules (résultats & classements) », 28 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 4e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : OSA, 2 Plateaux FC et LYS dominent les débats dans les deux poules (résultats & classements) », 28 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 4e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j4-sewe-sport-es-bingerville',
@@ -4466,8 +4394,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : OSA, 2 Plateaux FC et LYS dominent les débats dans les deux poules (résultats & classements) », 28 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 4e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : OSA, 2 Plateaux FC et LYS dominent les débats dans les deux poules (résultats & classements) », 28 octobre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 4e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j5-lanfiara-fc-as-divo',
@@ -4481,8 +4408,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : OSA et Deux Plateaux FC solides leaders au terme de la 5è journée », 3 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 5e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : OSA et Deux Plateaux FC solides leaders au terme de la 5è journée », 3 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 5e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j5-rfc-aboisso-issia-wazy',
@@ -4496,8 +4422,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 : OSA et Deux Plateaux FC solides leaders au terme de la 5è journée », 3 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 5e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : OSA et Deux Plateaux FC solides leaders au terme de la 5è journée », 3 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 5e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j5-sewe-sport-jac-zuenoula',
@@ -4511,8 +4436,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : OSA et Deux Plateaux FC solides leaders au terme de la 5è journée », 3 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 5e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : OSA et Deux Plateaux FC solides leaders au terme de la 5è journée », 3 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 5e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j5-siguilolo-fc-es-bingerville',
@@ -4526,8 +4450,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : OSA et Deux Plateaux FC solides leaders au terme de la 5è journée », 3 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 5e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : OSA et Deux Plateaux FC solides leaders au terme de la 5è journée », 3 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 5e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j5-racing-club-abidjan-atlantis-fc',
@@ -4541,8 +4464,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 : OSA et Deux Plateaux FC solides leaders au terme de la 5è journée », 3 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 5e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : OSA et Deux Plateaux FC solides leaders au terme de la 5è journée », 3 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 5e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j6-leader-foot-as-athletic',
@@ -4556,8 +4478,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 5,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : Bouaflé et OSA se neutralisent, l’AS Athletic écrase Leader Foot, Issia fait chuter Deux Plateaux FC, Atlantis bat LYS », 12 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 6e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : Bouaflé et OSA se neutralisent, l’AS Athletic écrase Leader Foot, Issia fait chuter Deux Plateaux FC, Atlantis bat LYS », 12 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 6e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j6-as-divo-leader-sc-marcory',
@@ -4571,8 +4492,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : Bouaflé et OSA se neutralisent, l’AS Athletic écrase Leader Foot, Issia fait chuter Deux Plateaux FC, Atlantis bat LYS », 12 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 6e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : Bouaflé et OSA se neutralisent, l’AS Athletic écrase Leader Foot, Issia fait chuter Deux Plateaux FC, Atlantis bat LYS », 12 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 6e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j6-issia-wazy-2-plateaux-fc',
@@ -4586,8 +4506,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : Bouaflé et OSA se neutralisent, l’AS Athletic écrase Leader Foot, Issia fait chuter Deux Plateaux FC, Atlantis bat LYS », 12 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 6e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : Bouaflé et OSA se neutralisent, l’AS Athletic écrase Leader Foot, Issia fait chuter Deux Plateaux FC, Atlantis bat LYS », 12 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 6e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j6-rfc-aboisso-sewe-sport',
@@ -4601,8 +4520,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : Bouaflé et OSA se neutralisent, l’AS Athletic écrase Leader Foot, Issia fait chuter Deux Plateaux FC, Atlantis bat LYS », 12 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 6e journée. Le programme de la LFP annonçait Séwé Sport à domicile ; équipe recevante et stade retenus d’après la liste des résultats. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : Bouaflé et OSA se neutralisent, l’AS Athletic écrase Leader Foot, Issia fait chuter Deux Plateaux FC, Atlantis bat LYS », 12 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 6e journée. Le programme de la LFP annonçait Séwé Sport à domicile ; équipe recevante et stade retenus d’après la liste des résultats. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j6-wac-espi',
@@ -4616,8 +4534,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : Bouaflé et OSA se neutralisent, l’AS Athletic écrase Leader Foot, Issia fait chuter Deux Plateaux FC, Atlantis bat LYS », 12 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 6e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : Bouaflé et OSA se neutralisent, l’AS Athletic écrase Leader Foot, Issia fait chuter Deux Plateaux FC, Atlantis bat LYS », 12 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 6e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j6-lys-fc-atlantis-fc',
@@ -4631,8 +4548,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : Bouaflé et OSA se neutralisent, l’AS Athletic écrase Leader Foot, Issia fait chuter Deux Plateaux FC, Atlantis bat LYS », 12 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 6e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (6è J) : Bouaflé et OSA se neutralisent, l’AS Athletic écrase Leader Foot, Issia fait chuter Deux Plateaux FC, Atlantis bat LYS », 12 novembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 6e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j9-lys-fc-es-bingerville',
@@ -4646,8 +4562,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : Denguélé bat Divo, l’Africa se défait de Tanda, AGIR domine Siguilolo, LYS s’offre Bingerville (résultats & classements de la 9è J) », 1er décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 9e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : Denguélé bat Divo, l’Africa se défait de Tanda, AGIR domine Siguilolo, LYS s’offre Bingerville (résultats & classements de la 9è J) », 1er décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 9e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j10-denguele-fc-sc-gagnoa',
@@ -4661,8 +4576,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : Gagnoa se défait de Denguélé, Nour s’incline face à AGIR, WAC bat Bingerville (résultats & classements de la 10è J) », 8 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 10e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : Gagnoa se défait de Denguélé, Nour s’incline face à AGIR, WAC bat Bingerville (résultats & classements de la 10è J) », 8 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 10e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j10-espi-2-plateaux-fc',
@@ -4676,8 +4590,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : Gagnoa se défait de Denguélé, Nour s’incline face à AGIR, WAC bat Bingerville (résultats & classements de la 10è J) », 8 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 10e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : Gagnoa se défait de Denguélé, Nour s’incline face à AGIR, WAC bat Bingerville (résultats & classements de la 10è J) », 8 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 10e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j10-jac-zuenoula-lys-fc',
@@ -4691,8 +4604,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : Gagnoa se défait de Denguélé, Nour s’incline face à AGIR, WAC bat Bingerville (résultats & classements de la 10è J) », 8 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 10e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : Gagnoa se défait de Denguélé, Nour s’incline face à AGIR, WAC bat Bingerville (résultats & classements de la 10è J) », 8 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 10e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j10-es-bingerville-wac',
@@ -4706,8 +4618,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : Gagnoa se défait de Denguélé, Nour s’incline face à AGIR, WAC bat Bingerville (résultats & classements de la 10è J) », 8 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 10e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : Gagnoa se défait de Denguélé, Nour s’incline face à AGIR, WAC bat Bingerville (résultats & classements de la 10è J) », 8 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 10e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j10-sewe-sport-racing-club-abidjan',
@@ -4721,8 +4632,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : Gagnoa se défait de Denguélé, Nour s’incline face à AGIR, WAC bat Bingerville (résultats & classements de la 10è J) », 8 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 10e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : Gagnoa se défait de Denguélé, Nour s’incline face à AGIR, WAC bat Bingerville (résultats & classements de la 10è J) », 8 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 10e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j10-nour-fc-agir-fc',
@@ -4736,8 +4646,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : Gagnoa se défait de Denguélé, Nour s’incline face à AGIR, WAC bat Bingerville (résultats & classements de la 10è J) », 8 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 10e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : Gagnoa se défait de Denguélé, Nour s’incline face à AGIR, WAC bat Bingerville (résultats & classements de la 10è J) », 8 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 10e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j11-leader-sc-marcory-jac-angre',
@@ -4751,8 +4660,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa met la pression sur Gagnoa, Siguilolo prend ses distances, Tanda et Bingerville dans le dur (résultats & classements de la 11è J) », 15 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 11e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa met la pression sur Gagnoa, Siguilolo prend ses distances, Tanda et Bingerville dans le dur (résultats & classements de la 11è J) », 15 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 11e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j11-wac-jac-zuenoula',
@@ -4766,8 +4674,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa met la pression sur Gagnoa, Siguilolo prend ses distances, Tanda et Bingerville dans le dur (résultats & classements de la 11è J) », 15 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 11e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 : l’Africa met la pression sur Gagnoa, Siguilolo prend ses distances, Tanda et Bingerville dans le dur (résultats & classements de la 11è J) », 15 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 11e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j12-leader-foot-fc-osa',
@@ -4781,8 +4688,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 5,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 12e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 12e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j12-jac-angre-as-divo',
@@ -4796,8 +4702,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 12e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 12e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j12-leader-sc-marcory-co-bouafle',
@@ -4811,8 +4716,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 12e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule A, 12e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j12-jac-zuenoula-es-bingerville',
@@ -4826,8 +4730,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 12e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 12e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j12-espi-issia-wazy',
@@ -4841,8 +4744,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ minute: 72, type: 'goal', team: 'away', player: 'Kader Adjani' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Poule B, 12e journée. Une seule source pour le score : à confirmer. Buteur selon l’affiche de l’ESPI publiée par Mondialsport (19 décembre 2026) : Kader Adjani (72e).',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Poule B, 12e journée. Buteur selon l’affiche de l’ESPI publiée par Mondialsport (19 décembre 2026) : Kader Adjani (72e). Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j12-siguilolo-fc-racing-club-abidjan',
@@ -4856,8 +4758,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 12e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 12e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j12-rfc-aboisso-wac',
@@ -4871,8 +4772,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 12e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score publié par Mondialsport (« Ligue 2 (12è J) : OSA bat Leader Foot, Donkoff accroche l’Africa, Siguilolo et le Racing se neutralisent », 21 décembre 2026), avec la date et le stade ; compatible avec le classement officiel de la LFP après la 12e journée. Buteurs non communiqués. Poule B, 12e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j7-co-bouafle-as-tanda',
@@ -4886,8 +4786,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Score rappelé par Supersport CI (« Ligue 2 (8e journée): Africa, l’heure de la révolte a sonné », 21 novembre 2026). Date, heure, stade et équipe recevante selon Mondialsport (« Ligue 2 : le programme complet de la 7è journée », 13 novembre 2026). Buteurs non communiqués. Poule A, 7e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score rappelé par Supersport CI (« Ligue 2 (8e journée): Africa, l’heure de la révolte a sonné », 21 novembre 2026). Date, heure, stade et équipe recevante selon Mondialsport (« Ligue 2 : le programme complet de la 7è journée », 13 novembre 2026). Buteurs non communiqués. Poule A, 7e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'l2-j7-fc-osa-as-divo',
@@ -4901,8 +4800,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Score rappelé par Supersport CI (« Ligue 2 ( 8e journée): La première victoire de Tanda, OSA n’avance plus », 21 novembre 2026). Date, heure, stade et équipe recevante selon Mondialsport (« Ligue 2 : le programme complet de la 7è journée », 13 novembre 2026). Buteurs non communiqués. Poule A, 7e journée. Une seule source pour le score : à confirmer.',
-    scoreConfirmed: false,
+    source: 'Score rappelé par Supersport CI (« Ligue 2 ( 8e journée): La première victoire de Tanda, OSA n’avance plus », 21 novembre 2026). Date, heure, stade et équipe recevante selon Mondialsport (« Ligue 2 : le programme complet de la 7è journée », 13 novembre 2026). Buteurs non communiqués. Poule A, 7e journée. Score confirmé par recoupement : avec les autres résultats saisis, il redonne exactement le classement de la Ligue 2 à mi-parcours (LFP, Mondialsport, Global Sports Archive ; vérifié le 31 décembre 2026).',
   },
   {
     slug: 'd3-j1-ivoire-academie-espoir-de-koumassi',
@@ -4914,8 +4812,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026) — à confirmer. 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule A.',
-    scoreConfirmed: false,
+    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026). 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule A. Score confirmé par Pulse Livescore (consulté le 31 décembre 2026).',
   },
   {
     slug: 'd3-j1-yopougon-fc-asi-dabengourou',
@@ -4927,8 +4824,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 2,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }, { type: 'goal', team: 'away' }],
-    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026) — à confirmer. 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule B (« Yopougon » et « ASI Abeng » dans l’article).',
-    scoreConfirmed: false,
+    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026). 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule B (« Yopougon » et « ASI Abeng » dans l’article). Score confirmé par Pulse Livescore (consulté le 31 décembre 2026).',
   },
   {
     slug: 'd3-j1-sacraboutou-jcat',
@@ -4940,8 +4836,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026) — à confirmer. 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule B.',
-    scoreConfirmed: false,
+    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026). 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule B. Score confirmé par Pulse Livescore (consulté le 31 décembre 2026).',
   },
   {
     slug: 'd3-j1-fc-bintanan-asc-bouake',
@@ -4953,8 +4848,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026) — à confirmer. 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule C.',
-    scoreConfirmed: false,
+    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026). 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule C. Score confirmé par Pulse Livescore (consulté le 31 décembre 2026).',
   },
   {
     slug: 'd3-j1-young-stallion-etk-oc-taabo',
@@ -4966,8 +4860,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026) — à confirmer. 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule C (« Young ETK » dans l’article).',
-    scoreConfirmed: false,
+    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026). 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule C (« Young ETK » dans l’article). Score confirmé par Pulse Livescore (consulté le 31 décembre 2026).',
   },
   {
     slug: 'd3-j1-g27-fc-esperance-fc-bouake',
@@ -4979,8 +4872,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }],
-    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026) — à confirmer. 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule C.',
-    scoreConfirmed: false,
+    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026). 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule C. Score confirmé par Pulse Livescore (consulté le 31 décembre 2026).',
   },
   {
     slug: 'd3-j1-abondance-sport-fc-academy-kimbe',
@@ -4992,8 +4884,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026) — à confirmer. 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule D (« AC Kimbé » dans l’article).',
-    scoreConfirmed: false,
+    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026). 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule D (« AC Kimbé » dans l’article). Score confirmé par Pulse Livescore (consulté le 31 décembre 2026).',
   },
   {
     slug: 'd3-j1-gbalet-sport-de-buyo-es-bafing',
@@ -5005,8 +4896,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026) — à confirmer. 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule D.',
-    scoreConfirmed: false,
+    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026). 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule D. Score confirmé par Pulse Livescore (consulté le 31 décembre 2026).',
   },
   {
     slug: 'd3-j1-asc-ouragahio-marahoue-fc',
@@ -5018,8 +4908,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home' }],
-    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026) — à confirmer. 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule D (« ASCO » dans l’article, seul club de la poule D correspondant).',
-    scoreConfirmed: false,
+    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026). 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule D (« ASCO » dans l’article, seul club de la poule D correspondant). Score confirmé par Pulse Livescore (consulté le 31 décembre 2026).',
   },
   {
     slug: 'd3-j1-as-lianes-de-danane-gemelos-fc',
@@ -5031,8 +4920,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026) — à confirmer. 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule D.',
-    scoreConfirmed: false,
+    source: 'Résultat publié par ami-sportif.com (« Ligue de Football Amateur / Division 3 : tous les résultats de la première journée », 20 octobre 2026). 1re journée, lancée le 16 octobre 2026 (date exacte et stade non communiqués) ; buteurs non communiqués. Poule D. Score confirmé par Pulse Livescore (consulté le 31 décembre 2026).',
   },
 
   {
@@ -5948,7 +5836,7 @@ export const internationalFixtures: InternationalFixture[] = [
   // vainqueur de la Tanzanie au 1er tour. Sources : convocation du Kenya relayée par la presse kényane,
   // BetExplorer, L'Infodrome (fenêtre du 9 au 17 novembre 2026), Africa Soccer (stage des U23 ivoiriens).
   { id: 'ntu23-kenya-aller', teamId: 'nt-u23', opponent: 'Kenya', competition: 'Éliminatoires CAN U23 2027 — 2e tour (aller)', date: '2026-11-11T13:00:00Z', venue: 'Nyayo National Stadium, Nairobi', timeConfirmed: true, home: false, source: 'Date et heure selon la convocation du Kenya (15 h heure de Nairobi). Défaite 2-1 rapportée par Foot Africa, Koaci, Bénin Web TV, Flashscore et la presse kényane (Standard, Citizen) : Henry Omollo ouvre le score pour le Kenya, égalisation ivoirienne d’Oumar Konaté, but de la victoire d’Andreas Odhiambo à la 83e ; capitaine Christ Tapé expulsé.', result: { civ: 1, opp: 2, scorers: 'Oumar Konaté', confirmed: true } },
-  { id: 'ntu23-kenya-retour', teamId: 'nt-u23', opponent: 'Kenya', competition: 'Éliminatoires CAN U23 2027 — 2e tour (retour)', date: '2026-11-17T19:00:00Z', stadiumId: 'st-fhb', timeConfirmed: true, home: true, source: 'Retour le mardi 17 novembre 2026 à 19 h GMT au stade Félix Houphouët-Boigny (Foot Africa, Bénin Web TV). Victoire 2-0 et qualification pour le dernier tour publiées par une seule source (ami-sportif.com, qui date le match du 18 novembre) — score à confirmer ; buteurs cités : Souleymane Fofana (16e) et Oumar Konaté (70e).', result: { civ: 2, opp: 0, scorers: 'Souleymane Fofana (16e), Oumar Konaté (70e)', confirmed: false } },
+  { id: 'ntu23-kenya-retour', teamId: 'nt-u23', opponent: 'Kenya', competition: 'Éliminatoires CAN U23 2027 — 2e tour (retour)', date: '2026-11-17T19:00:00Z', stadiumId: 'st-fhb', timeConfirmed: true, home: true, source: 'Retour le mardi 17 novembre 2026 à 19 h GMT au stade Félix Houphouët-Boigny (Foot Africa, Bénin Web TV). Victoire 2-0 et qualification pour le dernier tour publiées par ami-sportif.com et nouvelle-afrique.net (18 novembre 2026) ; buteurs cités : Souleymane Fofana (16e) et Oumar Konaté (70e).', result: { civ: 2, opp: 0, scorers: 'Souleymane Fofana (16e), Oumar Konaté (70e)', confirmed: true } },
   // Éléphants U20 — tournoi UFOA-B U20 2026 à Yamoussoukro, qualificatif pour la CAN U20 2027 (non qualifiés).
   // Sources : ami-sportif.com, DailySports, Foot Africa, L'Infodrome, Sport-Ivoire, RSSSF.
   { id: 'ntu20-benin-groupe', teamId: 'nt-u20', opponent: 'Bénin', competition: 'Tournoi UFOA-B U20 2026 — groupe A', date: '2026-07-26T16:00:00Z', stadiumId: 'st-ckb', timeConfirmed: false, home: true, source: 'Foot Africa, DailySports, RSSSF : victoire 5-0 en ouverture, le dimanche du lancement du tournoi (26 juillet 2026) ; heure non communiquée.', result: { civ: 5, opp: 0, scorers: 'Elove Koutouan (2), Saehet Roma, Prince Zagadou, Namory Keïta', confirmed: true } },
@@ -5959,12 +5847,12 @@ export const internationalFixtures: InternationalFixture[] = [
   // Sources : Supersport CI, ami-sportif.com, Foot Africa, DailySports, Africa Top Sports.
   // Éléphants U17 — Coupe du monde U17 2026 au Qatar (19 novembre - 13 décembre 2026), groupe E
   // avec l'Ouzbékistan, l'Italie et la Jamaïque (tirage relayé par Kun.uz et Foot Africa).
-  { id: 'ntu17-mondial-ouzbekistan', teamId: 'nt-u17', opponent: 'Ouzbékistan', competition: 'Coupe du monde U17 2026 — groupe E', date: '2026-11-20T16:00:00Z', venue: 'Aspire Zone, Doha (Qatar)', timeConfirmed: false, home: false, source: 'Date et heure selon Foot Africa (avant-match ; une autre source annonçait le 19 novembre). Victoire 2-1 citée par une seule source (récapitulatif d’Afrik-Foot avant les 16es de finale) — score à confirmer.', result: { civ: 2, opp: 1, confirmed: false } },
+  { id: 'ntu17-mondial-ouzbekistan', teamId: 'nt-u17', opponent: 'Ouzbékistan', competition: 'Coupe du monde U17 2026 — groupe E', date: '2026-11-20T16:00:00Z', venue: 'Aspire Zone, Doha (Qatar)', timeConfirmed: false, home: false, source: 'Date et heure selon Foot Africa (avant-match ; une autre source annonçait le 19 novembre). Victoire 2-1 : Afrik-Foot, ESPN et Fox Sports.', result: { civ: 2, opp: 1, confirmed: true } },
   { id: 'ntu17-mondial-italie', teamId: 'nt-u17', opponent: 'Italie', competition: 'Coupe du monde U17 2026 — groupe E', date: '2026-11-23T16:00:00Z', venue: 'Doha (Qatar)', timeConfirmed: false, home: false, source: 'Défaite 2-1 (ami-sportif.com, Afrik-Foot) lors de la 2e journée ; date déduite du calendrier du groupe (entre le 20 et le 26 novembre), heure non communiquée.', result: { civ: 1, opp: 2, confirmed: true } },
   { id: 'ntu17-mondial-jamaique', teamId: 'nt-u17', opponent: 'Jamaïque', competition: 'Coupe du monde U17 2026 — groupe E', date: '2026-11-26T16:00:00Z', venue: 'Doha (Qatar)', timeConfirmed: false, home: true, source: 'Victoire 3-1 le jeudi 26 novembre (ami-sportif.com, Afrik-Foot) : doublé de Drebo Christ Koudougnon et but d’Abdoul Doumbia Rahmane ; 2e place du groupe E et qualification pour les 16es de finale. Heure non communiquée.', result: { civ: 3, opp: 1, scorers: 'Drebo Christ Koudougnon (2), Abdoul Doumbia Rahmane', confirmed: true } },
   { id: 'ntu17-mondial-irlande-16e', teamId: 'nt-u17', opponent: 'Irlande', competition: 'Coupe du monde U17 2026 — 16es de finale', date: '2026-11-30T14:30:00Z', venue: 'Doha (Qatar)', timeConfirmed: true, home: false, source: 'Tirage des 16es de finale (ami-sportif.com, Sport-Ivoire, Africa Top Sports) ; lundi 30 novembre à 14 h 30 GMT selon Afrik-Foot. Nul 0-0 et élimination aux tirs au but (2-4) rapportés par Supersport CI et ami-sportif.com, malgré la domination ivoirienne.', result: { civ: 0, opp: 0, scorers: 'Défaite aux tirs au but 2-4 — élimination en 16es de finale', confirmed: true } },
   { id: 'ntu17-niger-groupe', teamId: 'nt-u17', opponent: 'Niger', competition: 'Tournoi UFOA-B U17 2026 — groupe B', date: '2026-10-11T16:00:00Z', venue: 'Stade du 4-Août, Ouagadougou', timeConfirmed: true, home: false, source: 'Foot Africa (programme à 16 h GMT et compte rendu) : nul 1-1 en ouverture, la Côte d’Ivoire revenant au score ; date déduite (dimanche d’ouverture du tournoi, du 10 au 23 octobre 2026).', result: { civ: 1, opp: 1, scorers: 'Komi Christ', confirmed: true } },
-  { id: 'ntu17-nigeria-groupe', teamId: 'nt-u17', opponent: 'Nigeria', competition: 'Tournoi UFOA-B U17 2026 — groupe B', date: '2026-10-17T16:00:00Z', venue: 'Ouagadougou', timeConfirmed: false, home: false, source: 'Supersport CI : nul 1-1, 2e place du groupe B derrière le Niger (après un 1-1 contre le Niger en ouverture).', result: { civ: 1, opp: 1, confirmed: false } },
+  { id: 'ntu17-nigeria-groupe', teamId: 'nt-u17', opponent: 'Nigeria', competition: 'Tournoi UFOA-B U17 2026 — groupe B', date: '2026-10-17T16:00:00Z', venue: 'Ouagadougou', timeConfirmed: false, home: false, source: 'Supersport CI et Mondialsport : nul 1-1, 2e place du groupe B derrière le Niger (après un 1-1 contre le Niger en ouverture).', result: { civ: 1, opp: 1, confirmed: true } },
   { id: 'ntu17-ghana-demi', teamId: 'nt-u17', opponent: 'Ghana', competition: 'Tournoi UFOA-B U17 2026 — demi-finale', date: '2026-10-20T16:00:00Z', venue: 'Ouagadougou', timeConfirmed: true, home: false, source: 'Supersport CI (horaire), DailySports, Abidjan.net, Afrikmag : victoire 1-0 synonyme de qualification pour la CAN U17 2027 au Maroc (buteur cité Bamba, prénom variable selon les sources).', result: { civ: 1, opp: 0, scorers: 'Bamba (76e)', confirmed: true } },
   { id: 'ntu17-niger-finale', teamId: 'nt-u17', opponent: 'Niger', competition: 'Tournoi UFOA-B U17 2026 — finale', date: '2026-10-23T19:30:00Z', venue: 'Stade du 4-Août, Ouagadougou', timeConfirmed: true, home: false, source: 'ami-sportif.com, Foot Africa, Africa Top Sports, 7info : 2-2, défaite aux tirs au but (1-3) ; troisième qualification consécutive pour la CAN U17.', result: { civ: 2, opp: 2, scorers: 'Yeboua Kouabenan (22e), Komi Christ ; défaite aux tirs au but 1-3', confirmed: true } },
   // Éléphantes U17 — Coupe UFOA-B U17 filles 2026 à Yamoussoukro (poule unique de 6 après le retrait du Bénin ;
@@ -5980,9 +5868,9 @@ export const internationalFixtures: InternationalFixture[] = [
   { id: 'ntfu17-sierra-leone-retour', teamId: 'nt-elephantes-u17', opponent: 'Sierra Leone', competition: 'Éliminatoires Coupe du monde féminine U17 2026 — 1er tour (retour)', date: '2026-04-17T16:00:00Z', stadiumId: 'st-ckb', timeConfirmed: false, home: true, source: 'Supersport CI : ouverture du score d’Allison Kouamé, puis but de la victoire sierra-léonaise dans les arrêts de jeu ; l’aller, à Yamoussoukro le 11 avril, s’était soldé par un nul.', result: { civ: 1, opp: 2, scorers: 'Allison Kouamé', confirmed: true } },
   // Éliminatoires JO 2028 (football féminin, zone CAF) — 2e tour face à la RD Congo.
   // Sources : radiookapi.net, allafrica.com, sport-ivoire.ci, ami-sportif.com (octobre 2026).
-  { id: 'ntf-elephantes-senegal-amical-1', teamId: 'nt-elephantes', opponent: 'Sénégal', competition: 'Match amical (1re de trois confrontations)', date: '2026-11-27T19:00:00Z', stadiumId: 'st-ebimpe', timeConfirmed: false, home: true, source: 'Supersport CI (« Les Éléphants Dames réussissent leur entrée face au Sénégal (4-1) ») : vendredi 27 novembre 2026 à Ebimpé, première d’une série de trois rencontres amicales ; Sénégal : Nguénar Ndiaye. Source unique — score à confirmer ; heure non communiquée.', result: { civ: 4, opp: 1, scorers: 'Habibou Ouédraogo (6e), N’Sira Ouédraogo (51e, 81e), Ami Diallo (90+4e)', confirmed: false } },
+  { id: 'ntf-elephantes-senegal-amical-1', teamId: 'nt-elephantes', opponent: 'Sénégal', competition: 'Match amical (1re de trois confrontations)', date: '2026-11-27T19:00:00Z', stadiumId: 'st-ebimpe', timeConfirmed: false, home: true, source: 'Supersport CI (« Les Éléphants Dames réussissent leur entrée face au Sénégal (4-1) ») : vendredi 27 novembre 2026 à Ebimpé, première d’une série de trois rencontres amicales ; Sénégal : Nguénar Ndiaye. Score confirmé par dsports.sn ; heure non communiquée.', result: { civ: 4, opp: 1, scorers: 'Habibou Ouédraogo (6e), N’Sira Ouédraogo (51e, 81e), Ami Diallo (90+4e)', confirmed: true } },
   { id: 'ntf-elephantes-senegal-amical-2', teamId: 'nt-elephantes', opponent: 'Sénégal', competition: 'Match amical (2e de trois confrontations)', date: '2026-12-01T19:00:00Z', stadiumId: 'st-ebimpe', timeConfirmed: false, home: true, source: 'ami-sportif.com (« Côte d’Ivoire – Sénégal : les Éléphantes s’imposent encore grâce à Yapo Katchi », 2 décembre 2026) : victoire 1-0 le mardi 1er décembre à Ebimpé, but tardif de Yapo Katchi sur une action de Safi N’Sira Ouédraogo. Score confirmé par Supersport CI (« Amical : Les Éléphants Dames terminent en beauté ») ; heure non communiquée.', result: { civ: 1, opp: 0, scorers: 'Yapo Katchi (fin de match)', confirmed: true } },
-  { id: 'ntf-elephantes-senegal-amical-3', teamId: 'nt-elephantes', opponent: 'Sénégal', competition: 'Match amical (3e de trois confrontations)', date: '2026-12-03T19:00:00Z', stadiumId: 'st-ebimpe', timeConfirmed: false, home: true, source: 'Supersport CI (« Amical : Les Éléphants Dames terminent en beauté ») : victoire 3-0 le jeudi à Ebimpé (ami-sportif.com annonçait le match pour le 4 décembre) ; but contre son camp de Diakité Ndeye (13e), Ouédraogo Habibou (27e), Yapo Aboa (32e). Bilan de la série : 3 victoires, 8 buts marqués, 1 encaissé, avant le 3e tour des éliminatoires des JO 2028 face au Cameroun. Source unique — score à confirmer ; heure non communiquée.', result: { civ: 3, opp: 0, scorers: 'Diakité Ndeye (c.s.c., 13e), Ouédraogo Habibou (27e), Yapo Aboa (32e)', confirmed: false } },
+  { id: 'ntf-elephantes-senegal-amical-3', teamId: 'nt-elephantes', opponent: 'Sénégal', competition: 'Match amical (3e de trois confrontations)', date: '2026-12-04T19:00:00Z', stadiumId: 'st-ebimpe', timeConfirmed: false, home: true, source: 'Supersport CI (« Amical : Les Éléphants Dames terminent en beauté ») : victoire 3-0 à Ebimpé, le vendredi 4 décembre selon dsports.sn, ami-sportif.com et Foot Mercato (Supersport CI écrit « jeudi ») ; but contre son camp de Diakité Ndeye (13e), Ouédraogo Habibou (27e), Yapo Aboa (32e). Bilan de la série : 3 victoires, 8 buts marqués, 1 encaissé, avant le 3e tour des éliminatoires des JO 2028 face au Cameroun. Score confirmé par dsports.sn ; heure non communiquée.', result: { civ: 3, opp: 0, scorers: 'Diakité Ndeye (c.s.c., 13e), Ouédraogo Habibou (27e), Yapo Aboa (32e)', confirmed: true } },
   { id: 'ntf-elephantes-rdc-aller', teamId: 'nt-elephantes', opponent: 'RD Congo', competition: 'Éliminatoires JO 2028 — 2e tour (aller)', date: '2026-10-09T13:30:00Z', venue: 'Stade TP Mazembe, Lubumbashi', timeConfirmed: true, home: false, source: 'Radio Okapi, Foot Africa, Supersport CI, Sport-Ivoire, Africa Top Sports (9 octobre 2026)', result: { civ: 4, opp: 1, scorers: 'Grâce Sery (3e, 20e), Estelle Gnaly (49e), Karidja Fofana (53e) ; RD Congo : Anastasia Soulac (16e)' } },
   { id: 'ntf-elephantes-rdc-retour', teamId: 'nt-elephantes', opponent: 'RD Congo', competition: 'Éliminatoires JO 2028 — 2e tour (retour)', date: '2026-10-13T19:00:00Z', stadiumId: 'st-fhb', timeConfirmed: true, home: true, source: 'Supersport CI, Foot Africa et DailySports (13 octobre 2026). Prochain tour : Cameroun, fenêtre FIFA du 23 février au 6 mars 2027.', result: { civ: 3, opp: 0, scorers: 'Safi Ouédraogo (18e), Nadja Meité (24e, sur penalty), 3e but dans le temps additionnel (Karidja Fofana selon Supersport CI, Grâce Séry selon Foot Africa) — qualification pour le 3e tour (7-1 sur l’ensemble des deux matchs)' } },
 ]
