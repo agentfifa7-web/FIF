@@ -261,8 +261,8 @@ img, video { max-width: 100%; }
 .sh-cta { min-height: 42px !important; padding: 9px 18px !important; }
 .sh-burger { display: none; }
 @keyframes shFade { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
-@media (max-width: 1180px) { .sh-nav-trigger { font-size: 14px; padding: 10px 8px; } .sh-brand-text small { display: none; } }
-@media (max-width: 1024px) {
+/* En dessous, le menu complet et le bouton Billetterie ne tiennent plus sur une ligne. */
+@media (max-width: 1180px) {
   .sh-nav, .sh-cta-desk, .sh-utility nav.sh-utility-links { display: none; }
   .sh-burger { display: inline-flex; }
   .sh-main { min-height: 64px; }
@@ -507,6 +507,7 @@ small, .small { font-size: 13px; }
 .table-scroll { overflow-x: auto; }
 .button-outline, .button { text-transform: none !important; letter-spacing: .01em !important; }
 @media (max-width: 1440px) { .sh-brand-text small { display: none; } .sh-main { gap: var(--sp-4); } }
+@media (max-width: 340px) { .sh-main { gap: 10px; } }
 @media (max-width: 1280px) { .sh-nav-trigger { padding: 10px 7px; font-size: 14px; } .sh-cta { padding: 9px 14px !important; } }
 /* Ajustements de composition de l'accueil */
 .h-teams { grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr)); }
