@@ -43,12 +43,12 @@ function Shirt({ name }: { name: string }) {
   )
 }
 
-// Places visibles de l'anneau : 0 au premier plan, ±1 derrière, ±2 cachées par les bandes du drapeau.
+// Places visibles de l'anneau : 0 au premier plan, ±1 derrière, ±2 invisibles, prêtes à entrer.
 const SLOTS = [-2, -1, 0, 1, 2]
 
 /**
  * Grand visuel d'accueil : les convoqués des Éléphants forment un anneau qui
- * tourne devant le drapeau ivoirien ; chacun passe au premier plan à son tour.
+ * tourne devant un grand disque orange ; chacun passe au premier plan à son tour.
  * On peut aussi toucher un coéquipier, faire glisser ou utiliser les boutons.
  * Pas de défilement automatique si la personne préfère moins d'animations ou
  * économise ses données.
@@ -98,14 +98,15 @@ export function SquadHero() {
         onPointerUp={(e) => {
           const dx = e.clientX - dragX.current
           if (Math.abs(dx) > 40) return go(dx < 0 ? 1 : -1)
-          // Simple toucher : les coéquipiers en retrait sont aux deux bords de la bande blanche.
-          const box = e.currentTarget.getBoundingClientRect()
+          if ((e.target as Element).closest('.sq-panel')) return
+          // Simple toucher : les coéquipiers dépassent de chaque côté du joueur en vedette.
+          const box = e.currentTarget.querySelector("[data-slot='0']")!.getBoundingClientRect()
           const x = (e.clientX - box.left) / box.width
-          if (x < .16) go(-1)
-          else if (x > .54 && x < .66) go(1)
+          if (x < .25) go(-1)
+          else if (x > .75) go(1)
         }}
       >
-        <div className="sq-door" />
+        <div className="sq-disc" />
         <span key={player.slug} className="sq-name" style={{ '--n': Math.max(name.length, 5) } as CSSProperties} aria-hidden="true">{name.toLocaleUpperCase('fr')}</span>
         {SLOTS.map((slot) => {
           const p = squad[(index + slot + squad.length) % squad.length]

@@ -281,46 +281,41 @@ a.chip:hover { background: var(--fif-green-100); }
 @media (min-width: 1025px) { .sf-cols b { align-items: flex-end; display: flex; min-height: 2.9em; } }
 
 /* ------------------------------------------- Accueil : défilé des Éléphants
-   Le grand visuel est le drapeau : orange (texte), blanc (joueur), vert (fiche). */
+   Fond blanc ; un grand disque orange cerclé de vert porte le joueur en vedette. */
 .sq-hero { --stage-h: clamp(520px, 78vh, 760px); background: #fff; display: grid; grid-template-columns: minmax(0, 41fr) minmax(0, 59fr); isolation: isolate; min-height: var(--stage-h); overflow: hidden; position: relative; }
-.sq-copy { background: var(--fif-orange); color: var(--fif-green-950); container-type: inline-size; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: var(--sp-7) var(--sp-6) var(--sp-9) var(--page-x); position: relative; z-index: 2; }
+.sq-copy { color: var(--fif-green-950); container-type: inline-size; display: flex; flex-direction: column; justify-content: center; padding: var(--sp-7) var(--sp-5) var(--sp-9) var(--page-x); position: relative; z-index: 2; }
 /* Slogan et nom géant : même lettrage, Archivo large et très gras. */
-.sq-copy > * { position: relative; }
 .sq-copy h1.sq-title { color: inherit; font-size: min(9.9cqw, var(--stage-h) * .13); font-stretch: 125%; font-weight: 900; letter-spacing: -.02em; line-height: 1; margin: 0; text-transform: uppercase; }
 .sq-line { display: block; margin-top: -.3em; overflow: hidden; padding: .22em 0 .14em; white-space: pre; }
+.sq-line:nth-child(odd) { color: var(--fif-orange-text); }
 .sq-line > span { display: inline-block; transform-origin: 50% 100%; white-space: pre; }
-/* Plis de tissu qui traversent la bande orange. */
-.sq-copy::before { background: linear-gradient(90deg, transparent 0, rgba(255,255,255,.2) 25%, transparent 45%, rgba(120,45,0,.16) 70%, transparent 100%) 0 0 / 50% 100%; content: ''; inset: 0 -100% 0 0; position: absolute; }
 .sq-copy p { font-size: 18px; line-height: 1.55; margin: var(--sp-5) 0 var(--sp-6); max-width: 27em; }
 .sq-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .sq-actions .button-ghost:hover { background: var(--fif-green-950); border-color: var(--fif-green-950); color: #fff; }
 
-.sq-stage { background: #fff; container-type: inline-size; min-height: var(--stage-h); overflow: hidden; position: relative; touch-action: pan-y; }
-/* Bande verte : les coéquipiers en attente passent derrière, le joueur en vedette devant. */
-.sq-door { background: var(--fif-green-600); inset: 0 0 0 66%; position: absolute; z-index: 2; }
-.sq-name { color: var(--fif-orange); font-family: var(--font-display); font-size: min(100cqw / var(--n), var(--stage-h) * .34); font-stretch: 125%; font-weight: 900; left: 2cqw; letter-spacing: -.01em; line-height: .8; position: absolute; top: 9%; white-space: nowrap; z-index: 3; }
-.sq-player { aspect-ratio: 1; bottom: 36px; height: min(88%, 86cqw); left: 35%; perspective: 1300px; position: absolute; transform: translateX(-50%); transform-origin: 50% 100%; user-select: none; z-index: 4; }
-.sq-player[data-slot='1'], .sq-player[data-slot='-1'] { opacity: .6; z-index: 1; }
-.sq-player[data-slot='2'], .sq-player[data-slot='-2'] { opacity: .3; z-index: 0; }
-.sq-player[data-slot='1'] { transform: translateX(-9%) scale(.62); }
-.sq-player[data-slot='-1'] { transform: translateX(-91%) scale(.62); }
-.sq-player[data-slot='2'] { transform: translateX(22%) scale(.4); }
-.sq-player[data-slot='-2'] { transform: translateX(-122%) scale(.4); }
+.sq-stage { --cx: 36%; container-type: inline-size; min-height: var(--stage-h); position: relative; touch-action: pan-y; }
+.sq-disc { --gap: clamp(10px, 1.3cqw, 16px); aspect-ratio: 1; background: var(--fif-orange); border-radius: 50%; bottom: 4%; box-shadow: 0 0 0 var(--gap) #fff, 0 0 0 calc(var(--gap) * 1.8) var(--fif-green-600); height: min(80%, 60cqw); left: var(--cx); position: absolute; transform: translateX(-50%); }
+.sq-name { color: var(--fif-green-950); font-family: var(--font-display); font-size: min(100cqw / var(--n), var(--stage-h) * .34); font-stretch: 125%; font-weight: 900; left: 2cqw; letter-spacing: -.01em; line-height: .8; position: absolute; top: 9%; white-space: nowrap; z-index: 3; }
+.sq-player { aspect-ratio: 1; bottom: 36px; height: min(88%, 66cqw); left: var(--cx); perspective: 1300px; position: absolute; transform: translateX(-50%); transform-origin: 50% 100%; user-select: none; z-index: 4; }
+.sq-player[data-slot='1'], .sq-player[data-slot='-1'] { opacity: .85; z-index: 1; }
+.sq-player[data-slot='2'], .sq-player[data-slot='-2'] { opacity: 0; z-index: 0; }
+.sq-player[data-slot='1'] { transform: translateX(-18%) scale(.62); }
+.sq-player[data-slot='-1'] { transform: translateX(-82%) scale(.62); }
+.sq-player[data-slot='2'] { transform: translateX(-10%) scale(.4); }
+.sq-player[data-slot='-2'] { transform: translateX(-90%) scale(.4); }
 .sq-player > div, .sq-player img, .sq-player svg { display: block; height: 100%; width: 100%; }
 .sq-player > div { transform-origin: 50% 100%; }
 
-.sq-panel { bottom: calc(var(--sp-7) + 24px); color: #fff; display: flex; flex-direction: column; gap: var(--sp-5); left: calc(66% + 24px); padding-right: 20px; position: absolute; right: 0; z-index: 5; }
+.sq-panel { bottom: calc(var(--sp-7) + 24px); color: var(--fif-green-950); display: flex; flex-direction: column; gap: var(--sp-5); left: 76%; padding-right: 20px; position: absolute; right: 0; z-index: 5; }
 .sq-who { display: flex; flex-direction: column; font-size: 16px; gap: 2px; }
 .sq-who strong { font-family: var(--font-heading), sans-serif; font-stretch: var(--wide); font-size: clamp(20px, 1.9vw, 27px); font-weight: 800; letter-spacing: -.02em; line-height: 1.12; margin-bottom: 6px; }
 .sq-who a { align-self: flex-start; font-weight: 700; margin-top: 6px; padding-block: 6px; text-decoration: underline; text-underline-offset: 4px; }
 .sq-controls { display: flex; gap: 8px; }
-.sq-controls button { align-items: center; background: transparent; border: 1.5px solid rgba(255,255,255,.7); border-radius: 999px; color: #fff; cursor: pointer; display: flex; height: 44px; justify-content: center; width: 44px; }
-.sq-controls button:hover { background: #fff; color: var(--fif-green-900); }
+.sq-controls button { align-items: center; background: transparent; border: 1.5px solid currentColor; border-radius: 999px; color: inherit; cursor: pointer; display: flex; height: 44px; justify-content: center; width: 44px; }
+.sq-controls button:hover { background: var(--fif-green-950); color: #fff; }
 .sq-controls svg { height: 20px; width: 20px; }
 .photo-credit { color: inherit; font-size: 12px; line-height: 1.4; }
 .photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.sq-panel :focus-visible { outline-color: #fff; }
-.sq-copy :focus-visible { outline-color: var(--fif-green-950); }
 
 @media (prefers-reduced-motion: no-preference) {
   /* L'ordre des plans change au moment du croisement, pas au départ. */
@@ -331,9 +326,8 @@ a.chip:hover { background: var(--fif-green-100); }
   .sq-copy > p { animation: fif-rise .8s .75s var(--ease) both; }
   .sq-actions > * { animation: fif-rise .7s .95s var(--ease) both; }
   .sq-actions > :last-child { animation-delay: 1.08s; }
-  .sq-copy::before { animation: sq-folds 13.8s linear infinite; }
   /* Le bouton pause arrête tout ce qui bouge en continu, sans bloquer les entrées. */
-  .sq-hero[data-paused='true'] .sq-player > div, .sq-hero[data-paused='true'] .sq-copy::before { animation-play-state: paused; }
+  .sq-hero[data-paused='true'] .sq-player > div { animation-play-state: paused; }
   .sq-hero[data-paused='true'] .sq-line > span { animation-play-state: running, paused; }
 
   /* Reste de l'accueil : chaque bloc entre à son tour au défilement. */
@@ -349,8 +343,6 @@ a.chip:hover { background: var(--fif-green-100); }
 }
 @keyframes sq-letter-in { from { transform: translateY(125%) rotate(12deg); } }
 @keyframes sq-wave { 0%, 22%, 100% { transform: none; } 7% { transform: translateY(-.09em) rotate(-3deg); } 15% { transform: translateY(.03em) rotate(1.5deg); } }
-/* Un motif vaut la moitié de la bande : la boucle se referme sans saut. */
-@keyframes sq-folds { from { transform: translateX(-50%); } to { transform: none; } }
 @keyframes hm-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-20% 0 -20% 0); } }
 @keyframes hm-curtain { from { clip-path: inset(100% 0 0 0); transform: translateY(40px); } to { clip-path: inset(0); transform: none; } }
 @keyframes hm-right { from { opacity: 0; transform: translateX(56px); } }
@@ -360,18 +352,29 @@ a.chip:hover { background: var(--fif-green-100); }
 /* À mi-parcours (4,6 s, durée d'un passage) le joueur est de face : aucun saut au changement. */
 @keyframes sq-sway { 0%, 50%, 100% { transform: none; } 25% { transform: rotateY(-15deg) translateX(-2%) scale(1.04); } 75% { transform: rotateY(15deg) translateX(2%) scale(1.04); } }
 
-@media (max-width: 860px) {
-  .sq-hero { --stage-h: clamp(380px, 56vh, 520px); grid-template-columns: minmax(0, 1fr); }
-  .sq-stage { order: -1; }
-  .sq-copy { padding: var(--sp-6) var(--gutter) var(--sp-9); }
+@media (max-width: 1100px) {
+  .sq-hero { --stage-h: clamp(380px, 54vh, 500px); --bar: 128px; grid-template-columns: minmax(0, 1fr); }
+  .sq-stage { --cx: 50%; min-height: calc(var(--stage-h) + var(--bar)); order: -1; }
+  .sq-copy { padding: var(--sp-5) var(--gutter) var(--sp-9); }
   .sq-copy h1.sq-title { font-size: min(9.9cqw, 72px); }
   .sq-copy p { font-size: 16px; margin: var(--sp-4) 0 var(--sp-5); }
   .sq-actions .button { flex: 1 1 auto; justify-content: center; }
-  .sq-player { bottom: -2px; height: min(80%, 90cqw); left: 32%; }
-  .sq-panel { bottom: 20px; gap: 12px; left: calc(66% + 12px); padding-right: 8px; }
-  .sq-who { font-size: 13px; }
+  .sq-name { left: 0; right: 0; text-align: center; top: 24px; font-size: min(94cqw / var(--n), var(--stage-h) * .3); }
+  .sq-disc { bottom: calc(var(--bar) + 14px); height: min(var(--stage-h) * .76, 80cqw); }
+  .sq-player { bottom: var(--bar); height: min(var(--stage-h) * .84, 100cqw); }
+  /* La fiche passe sous le joueur : nom à gauche, boutons à droite, crédit dessous. */
+  .sq-panel { align-content: start; align-items: center; background: #fff; bottom: 0; display: grid; gap: 4px 12px; grid-template-columns: minmax(0, 1fr) auto; height: var(--bar); left: 0; padding: 12px var(--gutter) 0; }
+  .sq-who { column-gap: 10px; flex-flow: row wrap; font-size: 14px; }
+  .sq-who strong { flex-basis: 100%; font-size: 19px; margin: 0; }
+  .sq-who a { margin: 0; padding-block: 4px; }
+  .sq-controls { gap: 6px; }
+  .sq-panel .photo-credit { grid-column: 1 / -1; }
+}
+@media (max-width: 400px) {
+  .sq-hero { --bar: 156px; }
   .sq-who strong { font-size: 17px; }
-  .sq-controls { gap: 2px; margin-left: -6px; }
-  .sq-controls button { border: 0; width: 36px; }
-  .sq-controls button:hover { background: transparent; color: #fff; }
+  .sq-controls button { height: 40px; width: 40px; }
+}
+@media (max-width: 340px) {
+  .sq-hero { --bar: 176px; }
 }
