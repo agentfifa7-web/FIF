@@ -63,7 +63,7 @@ export function SquadHero() {
             </span>
           ))}
         </h1>
-        <p>Éléphants, championnats, clubs et supporters : suivez tout le football ivoirien, en direct et au quotidien.</p>
+        <p>Résultats, classements et calendrier des Éléphants et des championnats ivoiriens.</p>
         <div className="sq-actions">
           <Link className="button button-secondary" href="/equipes-nationales/elephants">Découvrir les Éléphants</Link>
           <Link className="button button-ghost" href="/matches">Prochains matchs</Link>
