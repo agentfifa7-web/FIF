@@ -173,7 +173,7 @@ export function MatchSheetForm({
             <label htmlFor="home-score">{homeClub.name}</label>
             <input id="home-score" type="number" min={0} value={homeScore} onChange={(e) => setHomeScore(Number(e.target.value))} />
           </div>
-          <span className="matchsheet-vs">—</span>
+          <span className="matchsheet-vs">–</span>
           <div className="text-field">
             <label htmlFor="away-score">{awayClub.name}</label>
             <input id="away-score" type="number" min={0} value={awayScore} onChange={(e) => setAwayScore(Number(e.target.value))} />

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   await loadCms()
   const { slug } = await params
   const ev = getTicketEvent(slug)
-  return { title: ev ? `Billets ${ev.home.name} – ${ev.away.name} — FIF Tickets` : 'FIF Tickets' }
+  return { title: ev ? `Billets ${ev.home.name} – ${ev.away.name} | FIF Tickets` : 'FIF Tickets' }
 }
 
 export default async function TicketEventPage({ params }: { params: Promise<{ slug: string }> }) {

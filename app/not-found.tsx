@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ErrorScreen } from '@/components/site/ErrorScreen'
 
-export const metadata = { title: 'Page introuvable — FIF', robots: { index: false } }
+export const metadata = { title: 'Page introuvable | FIF', robots: { index: false } }
 
 export default function NotFound() {
   return (

@@ -9,7 +9,7 @@ export function SaleAlertButton({ slug }: { slug: string }) {
   const on = alerts.includes(slug)
   return (
     <button type="button" className={on ? 'button-outline' : 'button button-primary'} onClick={() => toggleSaleAlert(slug)}>
-      {on ? <><Check size={15} /> Alerte activée — vous serez prévenu(e)</> : <><BellRing size={15} /> M’alerter à l’ouverture de la vente</>}
+      {on ? <><Check size={15} /> Alerte activée</> : <><BellRing size={15} /> M’alerter à l’ouverture de la vente</>}
     </button>
   )
 }

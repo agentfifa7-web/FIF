@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   await loadCms()
   const { slug } = await params
   const a = getAcademy(slug)
-  return { title: a ? `${a.name} — FIF` : 'Académie' }
+  return { title: a ? `${a.name} | FIF` : 'Académie' }
 }
 
 export default async function AcademyPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -35,7 +35,7 @@ export default async function AcademyPage({ params }: { params: Promise<{ slug: 
         <div className="chip-row" style={{ marginTop: 12 }}>
           {academy.categories.map((c) => <span className="chip" key={c}>{c}</span>)}
         </div>
-        <p className="lede" style={{ marginTop: 24 }}>Cette académie propose un encadrement structuré autour de la détection, la formation technique et le suivi scolaire de ses jeunes licenciés, en lien avec le programme FIF Football Development.</p>
+        <p className="lede" style={{ marginTop: 24 }}>L’encadrement, la détection et le suivi scolaire seront décrits ici quand l’académie aura transmis ces informations.</p>
       </section>
       <section className="page-section tight"><DemoBadge /></section>
     </main>

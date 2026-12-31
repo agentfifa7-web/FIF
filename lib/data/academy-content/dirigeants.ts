@@ -93,7 +93,7 @@ export const licenceClubConformite: LessonContent[][] = [
       ['Bilan et compte de résultat annuels.', 'Comptes vérifiés selon les exigences de la licence.', 'Budget prévisionnel de la saison.', 'Explications des écarts importants.'],
       'Rassemblez les états financiers de la dernière saison.',
       'Des comptes fiables sont un critère, pas une option.'),
-    L('L’absence d’arriérés est un critère essentiel de la licence.',
+    L('L’absence d’arriérés est un critère de la licence.',
       ['Pas de dettes échues envers d’autres clubs (transferts).', 'Salaires des joueurs et du personnel payés.', 'Obligations sociales et fiscales respectées.', 'Justificatifs à fournir aux dates fixées.'],
       'Faites l’inventaire des dettes du club et un plan d’apurement.',
       'Payer à temps protège la licence.'),

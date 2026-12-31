@@ -3,13 +3,13 @@ import { CalendarDays, IdCard, Ticket, Users } from 'lucide-react'
 import { PageHero } from '@/components/site/PageHero'
 import { DemoNotice } from '@/components/site/DemoNotice'
 
-export const metadata = { title: 'Club des Supporters — FIF Fan Universe', description: 'Le projet de Club des Supporters des Éléphants : principes et services envisagés.' }
+export const metadata = { title: 'Club des Supporters | FIF Fan Universe', description: 'Le projet de Club des Supporters des Éléphants : principes et services envisagés.' }
 
 const IDEAS = [
   { icon: IdCard, title: 'Carte de membre', text: 'Une carte de membre numérique rattachée au FIF ID.' },
   { icon: Ticket, title: 'Billetterie', text: 'Un accès facilité aux matchs des sélections nationales.' },
   { icon: CalendarDays, title: 'Rencontres', text: 'Des rendez-vous supporters autour des matchs et des entraînements ouverts.' },
-  { icon: Users, title: 'Associations', text: 'Un lien direct avec les associations de supporters reconnues.' },
+  { icon: Users, title: 'Associations', text: 'Des échanges avec les associations de supporters reconnues.' },
 ]
 
 export default function ClubDesSupportersPage() {
@@ -18,7 +18,7 @@ export default function ClubDesSupportersPage() {
       <PageHero
         eyebrow="Communauté"
         title="Club des Supporters"
-        subtitle="Un programme d’adhésion pour soutenir les sélections nationales au plus près, rattaché à votre FIF ID."
+        subtitle="Un programme d’adhésion pour soutenir les sélections nationales, rattaché à votre FIF ID."
         breadcrumb={[{ label: 'Supporters', href: '/supporters' }, { label: 'Club des Supporters' }]}
         noPhotos
       />

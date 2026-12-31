@@ -8,7 +8,7 @@ export function generateStaticParams() {
   return academyPrograms.filter((p) => !p.applyOnly).map((p) => ({ slug: p.slug }))
 }
 
-export const metadata = { title: 'Mon espace de formation — FIF Academy' }
+export const metadata = { title: 'Mon espace de formation | FIF Academy' }
 
 export default async function LearningPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params

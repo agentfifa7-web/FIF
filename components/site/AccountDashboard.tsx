@@ -39,7 +39,7 @@ export function AccountDashboard({ nextMatch, news }: { nextMatch: React.ReactNo
           « Mon compte » est l’espace personnel de toute personne qui possède un <b>FIF ID</b> : supporters, joueurs et joueuses, dirigeants de club, entraîneurs, arbitres, agents et journalistes.
           On y retrouve son identifiant FIF ID et son QR code, son club favori, ses commandes de la boutique, ses billets et les prochains matchs à suivre.
         </p>
-        <p className="lede" style={{ fontSize: 15 }}>Le FIF ID se crée gratuitement avec un simple numéro de téléphone — sans email ni mot de passe.</p>
+        <p className="lede" style={{ fontSize: 15 }}>Le FIF ID se crée gratuitement avec un simple numéro de téléphone, sans email ni mot de passe.</p>
         <div className="button-group" style={{ marginTop: 18 }}>
           <Link href="/inscription" className="button button-primary">Créer mon FIF ID</Link>
           <Link href="/connexion" className="button-outline">Se connecter</Link>
@@ -68,7 +68,7 @@ export function AccountDashboard({ nextMatch, news }: { nextMatch: React.ReactNo
         {!progress.complete ? (
           <div className="account-complete">
             <div className="progress-track"><div className="progress-fill" style={{ width: `${(progress.done / progress.total) * 100}%` }} /></div>
-            <p>Identité complétée à {Math.round((progress.done / progress.total) * 100)} % — complétez-la pour obtenir votre carte.</p>
+            <p>Identité complétée à {Math.round((progress.done / progress.total) * 100)} %. Complétez-la pour obtenir votre carte.</p>
             <Link href="/compte/identite" className="button button-primary">Compléter mon identité</Link>
           </div>
         ) : (

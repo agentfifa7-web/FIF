@@ -3,7 +3,7 @@ import { Handshake } from 'lucide-react'
 import { partnerOffers } from '@/lib/data/mock'
 import { PageHero } from '@/components/site/PageHero'
 
-export const metadata = { title: 'Avantages partenaires — FIF Fan Universe', description: 'Les avantages proposés aux supporters par les partenaires officiels de la FIF.' }
+export const metadata = { title: 'Avantages partenaires | FIF Fan Universe', description: 'Les avantages proposés aux supporters par les partenaires officiels de la FIF.' }
 
 export default function PartenairesPage() {
   return (

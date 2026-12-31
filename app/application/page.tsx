@@ -3,7 +3,7 @@ import { PageHero } from '@/components/site/PageHero'
 import { InstallAppButton, InstallSteps } from '@/components/site/InstallApp'
 
 export const metadata = {
-  title: 'Application FIF — Télécharger',
+  title: 'Télécharger l’application FIF',
   description: 'Installez gratuitement l’application FIF sur votre téléphone : résultats, calendrier, classements et Éléphants.',
 }
 
@@ -20,7 +20,7 @@ export default function ApplicationPage() {
       <PageHero
         eyebrow="Application mobile"
         title="Téléchargez l’application FIF"
-        subtitle="Tout le football ivoirien dans votre poche : résultats, calendrier, classements, Éléphants, clubs et joueurs."
+        subtitle="Résultats, calendrier, classements, Éléphants, clubs et joueurs sur votre téléphone."
         breadcrumb={[{ label: 'Application' }]}
       />
 
@@ -28,7 +28,7 @@ export default function ApplicationPage() {
         <div className="app-install-hero">
           <img src="/icons/icon-192.png" alt="Icône de l’application FIF" width={96} height={96} />
           <div>
-            <h2>FIF — Fédération Ivoirienne de Football</h2>
+            <h2>Fédération Ivoirienne de Football</h2>
             <p className="lede">Gratuite · Android, iPhone, iPad et ordinateur</p>
             <InstallAppButton />
           </div>

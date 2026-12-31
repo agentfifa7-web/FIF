@@ -4,7 +4,7 @@ import type { MetadataRoute } from 'next'
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'FIF — Fédération Ivoirienne de Football',
+    name: 'Fédération Ivoirienne de Football (FIF)',
     short_name: 'FIF',
     description: 'Actualités, compétitions, résultats, Éléphants, clubs et joueurs du football ivoirien.',
     lang: 'fr',

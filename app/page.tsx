@@ -46,7 +46,7 @@ export default function HomePage() {
         <div className="h-hero-inner">
           <p className="eyebrow" style={{ color: '#fff' }}><span /> Fédération Ivoirienne de Football</p>
           <h1 id="hero-title">La fierté d’une nation,<br /><em>la passion d’un peuple.</em></h1>
-          <p>Éléphants, championnats, clubs et supporters : suivez tout le football ivoirien, en direct et au quotidien.</p>
+          <p>Résultats, classements et calendrier des Éléphants et des championnats ivoiriens.</p>
           <div className="h-hero-actions">
             <Link className="button button-primary" href="/equipes-nationales/elephants">Découvrir les Éléphants <ArrowRight /></Link>
             <Link className="button button-ghost" href="/matches">Prochains matchs</Link>
@@ -165,7 +165,7 @@ export default function HomePage() {
         </div>
         <div className="h-comp">
           <div className="h-table">
-            <div className="h-table-head"><strong>Ligue 1 — classement</strong><Link className="text-link" href="/competitions/ligue-1">Complet</Link></div>
+            <div className="h-table-head"><strong>Classement de la Ligue 1</strong><Link className="text-link" href="/competitions/ligue-1">Complet</Link></div>
             <div className="table-scroll">
               <table>
                 <caption className="sr-only">Classement de la Ligue 1 (8 premiers)</caption>
@@ -191,7 +191,7 @@ export default function HomePage() {
             {activeComps.map((c) => (
               <Link key={c.id} href={`/competitions/${c.slug}`} className="h-comp-link">
                 <span className="h-comp-icon"><Trophy aria-hidden size={20} /></span>
-                <div><strong>{c.name}</strong><span>{c.clubIds.length} équipes · {c.format.split(' — ')[0]}</span></div>
+                <div><strong>{c.name}</strong><span>{c.clubIds.length} équipes · {c.format.split(/\. | \u2014 /)[0]}</span></div>
                 <ArrowRight aria-hidden />
               </Link>
             ))}
@@ -223,7 +223,7 @@ export default function HomePage() {
               <>
                 <div><strong>Résumés des matchs</strong><span>Les temps forts des Éléphants et des championnats.</span></div>
                 <div><strong>Conférences de presse</strong><span>Sélectionneurs, joueurs et dirigeants.</span></div>
-                <div><strong>Coulisses et reportages</strong><span>Au cœur des sélections et des clubs.</span></div>
+                <div><strong>Coulisses et reportages</strong><span>Images des sélections et des clubs.</span></div>
                 <p className="h-fan-note" style={{ color: '#c8d6ce' }}>Les vidéos officielles seront publiées ici dès leur mise en ligne par la FIF.</p>
               </>
             )}
@@ -252,7 +252,7 @@ export default function HomePage() {
           <div>
             <span className="h-kicker" style={{ color: 'var(--gray-900)' }}>FIF Fan Universe</span>
             <h2 id="fan-title">Supporters, entrez dans le jeu</h2>
-            <p>Créez votre Fan ID, gagnez des points et des badges, jouez aux quiz et partagez votre passion dans la Fan Zone.</p>
+            <p>Créez votre Fan ID, gagnez des points et des badges, jouez aux quiz et publiez dans la Fan Zone.</p>
             <Link className="button button-secondary" href="/supporters/fan-id">Créer mon Fan ID <ArrowRight /></Link>
             <p className="h-fan-note">Points symboliques uniquement : aucune mise, aucun gain d’argent.</p>
           </div>

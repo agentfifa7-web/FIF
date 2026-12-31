@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { WifiOff } from 'lucide-react'
 
-export const metadata = { title: 'Hors connexion — FIF', robots: { index: false } }
+export const metadata = { title: 'Hors connexion | FIF', robots: { index: false } }
 
 // Page affichée par l'application lorsqu'aucune connexion n'est disponible
 // et que la page demandée n'a pas encore été consultée.

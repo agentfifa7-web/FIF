@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   await loadCms()
   const { id } = await params
   const product = products.find((p) => p.id === id)
-  return { title: product ? `${product.name} — FIF Store` : 'FIF Store' }
+  return { title: product ? `${product.name} | FIF Store` : 'FIF Store' }
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {

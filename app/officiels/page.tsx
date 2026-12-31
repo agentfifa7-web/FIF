@@ -5,7 +5,7 @@ import { PageHero } from '@/components/site/PageHero'
 import { OfficialsDirectory } from '@/components/site/OfficialsDirectory'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Portail Officiels — FIF' }
+export const metadata = { title: 'Portail Officiels | FIF' }
 
 export default async function OfficialsPage({ searchParams }: { searchParams: Promise<{ role?: string }> }) {
   await loadCms()
@@ -25,7 +25,7 @@ export default async function OfficialsPage({ searchParams }: { searchParams: Pr
       />
       <section className="page-section tight">
         <Link href="/portail/officiels" className="president-preview">
-          <div><strong>Mon espace officiel</strong><span>Désignations, disponibilité et rapports de match — dashboard personnalisé</span></div>
+          <div><strong>Mon espace officiel</strong><span>Désignations, disponibilité et rapports de match dans votre espace personnel</span></div>
           <ArrowRight />
         </Link>
       </section>

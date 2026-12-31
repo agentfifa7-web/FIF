@@ -4,7 +4,7 @@
  */
 export function PersonPortrait({ seed, size = 96 }: { seed: string; size?: number }) {
   return (
-    <svg viewBox="0 0 200 200" role="img" aria-label={`Portrait — ${seed}`} style={{ display: 'block', flexShrink: 0, height: size, width: size }}>
+    <svg viewBox="0 0 200 200" role="img" aria-label={`Portrait : ${seed}`} style={{ display: 'block', flexShrink: 0, height: size, width: size }}>
       <circle cx="100" cy="100" r="95" fill="#fff" stroke="var(--fif-green-600)" strokeWidth="8" />
       <circle cx="100" cy="100" r="82" fill="var(--fif-orange)" />
       <circle cx="100" cy="80" r="28" fill="var(--fif-green-950)" />

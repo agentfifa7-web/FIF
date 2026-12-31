@@ -32,7 +32,7 @@ export function MatchCenter({ match }: { match: Match }) {
   const venue = stadium?.name ?? match.venue
   const homeScore = sheet ? sheet.homeScore : match.homeScore
   const awayScore = sheet ? sheet.awayScore : match.awayScore
-  const status = sheet ? 'Terminé' : match.status === 'Terminé' && match.scoreConfirmed === false ? 'Terminé (score à confirmer)' : awaitingScore(match) ? 'Joué — score en attente' : match.status
+  const status = sheet ? 'Terminé' : match.status === 'Terminé' && match.scoreConfirmed === false ? 'Terminé (score à confirmer)' : awaitingScore(match) ? 'Joué, score en attente' : match.status
   const attendance = sheet?.attendance ?? match.attendance
   // Composition : feuille saisie dans l'administration, sinon feuille officielle LFP.
   const fromOfficial = (side: 'home' | 'away'): MatchSheetPlayer[] => (match.officialLineups?.[side].players ?? []).map((p, i) => ({

@@ -4,7 +4,7 @@ import { AdminCollectionManager } from '@/components/admin/AdminCollectionManage
 import { StorageNotice } from '@/components/admin/StorageNotice'
 import { getAdminCollection } from '@/lib/cms/admin-data'
 
-export const metadata = { title: 'Finances — Administration FIF' }
+export const metadata = { title: 'Finances | Administration FIF' }
 
 const fcfa = (n: number) => `${Math.round(n).toLocaleString('fr-FR')} F CFA`
 

@@ -801,9 +801,9 @@ export const commissions: Commission[] = [
   { id: 'com-competitions', slug: 'competitions', name: 'Commission des Compétitions', mission: 'Organise et supervise les championnats et coupes nationales, toutes catégories.' },
   { id: 'com-arbitrage', slug: 'arbitrage', name: 'Commission Centrale d’Arbitrage', mission: 'Forme, évalue et désigne les arbitres du football ivoirien.' },
   { id: 'com-discipline', slug: 'discipline', name: 'Commission de Discipline', mission: 'Instruit les dossiers disciplinaires et rend les décisions de sanction.' },
-  { id: 'com-feminin', slug: 'football-feminin', name: 'Commission du Football Féminin', mission: 'Développe et structure la pratique féminine à tous les niveaux.' },
+  { id: 'com-feminin', slug: 'football-feminin', name: 'Commission du Football Féminin', mission: 'Développe la pratique féminine à tous les niveaux.' },
   { id: 'com-medicale', slug: 'medicale', name: 'Commission Médicale', mission: 'Encadre la santé, la prévention et le suivi médical des acteurs du football.' },
-  { id: 'com-marketing', slug: 'marketing-communication', name: 'Commission Marketing & Communication', mission: 'Valorise l’image de la FIF et développe ses partenariats.' },
+  { id: 'com-marketing', slug: 'marketing-communication', name: 'Commission Marketing & Communication', mission: 'Gère l’image de la FIF et ses partenariats.' },
   { id: 'com-ethique', slug: 'ethique', name: 'Commission d’Éthique', mission: 'Veille au respect des principes d’intégrité et de bonne gouvernance.' },
   { id: 'com-statuts', slug: 'statuts-reglements', name: 'Commission des Statuts et Règlements', mission: 'Rédige et actualise les textes fédéraux.' },
   { id: 'com-formation', slug: 'formation', name: 'Commission de la Formation', mission: 'Pilote la FIF Academy et les parcours de certification des encadrants.' },
@@ -826,8 +826,8 @@ export const federationMilestones: { year: number; event: string }[] = [
   { year: 2015, event: 'Deuxième sacre continental des Éléphants, Coupe d’Afrique des Nations en Guinée équatoriale.' },
   { year: 2022, event: 'Élection de Yacine Idriss Diallo à la présidence de la FIF (23 avril).' },
   { year: 2024, event: 'Troisième sacre continental des Éléphants, CAN 2023 disputée et remportée à domicile (février 2024).' },
-  { year: 2026, event: 'Réélection de Yacine Idriss Diallo pour un second mandat (12 septembre, Yamoussoukro — 123 voix sur 149).' },
-  { year: 2026, event: 'Lancement de FIF Digital Universe, la plateforme numérique centrale du football ivoirien.' },
+  { year: 2026, event: 'Réélection de Yacine Idriss Diallo pour un second mandat (12 septembre, Yamoussoukro, 123 voix sur 149).' },
+  { year: 2026, event: 'Lancement de FIF Digital Universe, la plateforme numérique de la FIF.' },
 ]
 
 // ---------------------------------------------------------------------------
@@ -884,12 +884,12 @@ export const presidentProfile = {
   birth: 'Né le 1er octobre 1960 à Daloa (Côte d’Ivoire)',
   summary: 'Chef d’entreprise, ancien dirigeant de l’ASEC Mimosas et cofondateur de l’Académie de Football Amadou Diallo (AFAD), Yacine Idriss Diallo préside la FIF depuis le 23 avril 2022. Il a été réélu le 12 septembre 2026, seul candidat, avec 123 voix sur 149, pour un second mandat de quatre ans (2026-2030).',
   cv: [
-    { year: 'Sept. 2026', label: 'Réélu président de la FIF (123 voix sur 149), seul candidat — second mandat 2026-2030' },
+    { year: 'Sept. 2026', label: 'Réélu président de la FIF (123 voix sur 149), seul candidat, pour un second mandat 2026-2030' },
     { year: 'Avril 2022', label: 'Élu président de la FIF au second tour (63 voix contre 61 pour Sory Diabaté ; Didier Drogba éliminé au 1er tour avec 21 voix)' },
-    { year: '1984 — 2002', label: 'Vice-président de l’ASEC Mimosas' },
+    { year: '1984-2002', label: 'Vice-président de l’ASEC Mimosas' },
     { year: '—', label: 'Cofondateur de l’Académie de Football Amadou Diallo de Djékanou (AFAD)' },
-    { year: '1983 — 1990', label: 'Conseiller technique, sous-directeur administratif et financier dans la fonction publique' },
-    { year: '1980 — 1983', label: 'Président de l’Abidjan Université Club (AUC)' },
+    { year: '1983-1990', label: 'Conseiller technique, sous-directeur administratif et financier dans la fonction publique' },
+    { year: '1980-1983', label: 'Président de l’Abidjan Université Club (AUC)' },
     { year: 'Formation', label: 'Maîtrise en mathématiques appliquées, option recherche opérationnelle' },
   ],
   record: [
@@ -961,7 +961,7 @@ export const presidentProfile = {
 // Engagements du programme 2026-2030 « Transformer pour durer » — mandat
 // débuté le 12 septembre 2026 : aucun avancement mesuré publié à ce jour.
 export const presidentPromises: PresidentPromise[] = [
-  { id: 'prom-1', title: 'Autonomie financière des clubs d’ici 2030', description: 'Permettre aux clubs ivoiriens d’atteindre une véritable autonomie financière à l’horizon 2030, afin qu’ils ne dépendent plus uniquement de la Fédération.', commissionId: '', progress: 0, status: 'Planifiée' },
+  { id: 'prom-1', title: 'Autonomie financière des clubs d’ici 2030', description: 'Permettre aux clubs ivoiriens d’atteindre l’autonomie financière d’ici 2030, afin qu’ils ne dépendent plus uniquement de la Fédération.', commissionId: '', progress: 0, status: 'Planifiée' },
   { id: 'prom-2', title: 'Hausse des subventions aux clubs', description: 'Ligue 1 : 140 millions FCFA (au lieu de 100) ; Ligue 2 : 70 millions (au lieu de 50) ; Division 3 : 40 millions (au lieu de 30) ; groupements d’intérêt : 20 millions. Hausse des droits TV reversés aux clubs.', commissionId: '', progress: 0, status: 'Planifiée' },
   { id: 'prom-3', title: 'Des compétitions plus attractives et professionnalisées', description: 'Championnats et coupes mieux organisés, plus attractifs et davantage professionnalisés ; meilleure expérience des supporters.', commissionId: '', progress: 0, status: 'Planifiée' },
   { id: 'prom-4', title: 'Déployer la DTN dans les régions', description: 'Renforcer le rôle de la Direction technique nationale sur tout le territoire, développer les compétitions de jeunes et améliorer le suivi médical et social des jeunes joueurs.', commissionId: '', progress: 0, status: 'Planifiée' },
@@ -980,7 +980,7 @@ const docTitlesByOrg: Record<'FIF' | 'CAF' | 'FIFA', { title: string; category: 
     { title: 'Règlement Disciplinaire', category: 'Règlements' },
     { title: 'Charte d’Éthique et de Bonne Gouvernance', category: 'Statuts' },
     { title: 'Procès-verbal de l’Assemblée Générale 2026', category: 'Procès-verbaux' },
-    { title: 'Circulaire — Saison sportive 2025-2026', category: 'Circulaires' },
+    { title: 'Circulaire : Saison sportive 2025-2026', category: 'Circulaires' },
     { title: 'Rapport d’activité annuel', category: 'Rapports' },
     { title: 'Guide du dirigeant de club', category: 'Guides' },
   ],
@@ -1005,21 +1005,21 @@ export const officialDocuments: OfficialDocument[] = (Object.keys(docTitlesByOrg
     organization: org,
     category: doc.category,
     date: addDays(new Date('2026-06-01T00:00:00Z'), -rng.int(0, 700)).toISOString(),
-    summary: `Texte de référence (${org}) encadrant ${doc.category.toLowerCase()} applicable au football ivoirien et à ses acteurs.`,
+    summary: `Document ${org}, catégorie « ${doc.category} ».`,
   })),
 )
 
 const transparencyItems: { title: string; category: TransparencyRecord['category']; summary: string; amount?: string }[] = [
   { title: 'Budget prévisionnel 2026', category: 'Budget', summary: 'Budget annuel voté en Assemblée Générale, détaillant les recettes fédérales et les postes de dépense.', amount: '4,2 Md FCFA' },
-  { title: 'Exécution budgétaire — 1er semestre 2026', category: 'Budget', summary: 'Suivi semestriel de l’exécution du budget fédéral par grand poste.', amount: '1,9 Md FCFA' },
+  { title: 'Exécution budgétaire : 1er semestre 2026', category: 'Budget', summary: 'Suivi semestriel de l’exécution du budget fédéral par grand poste.', amount: '1,9 Md FCFA' },
   { title: 'Rapport d’activité 2025', category: 'Rapport', summary: 'Bilan des actions menées par la Fédération sur l’exercice écoulé.' },
   { title: 'Rapport de gouvernance 2025', category: 'Rapport', summary: 'État des lieux de la gouvernance fédérale et des réformes engagées.' },
-  { title: 'Décision — Homologation Ligue 1 2025-2026', category: 'Décision', summary: 'Décision du Comité Exécutif portant homologation du format de la Ligue 1.' },
-  { title: 'Décision — Commission de Discipline, dossier n°14', category: 'Décision', summary: 'Décision disciplinaire rendue publique conformément au règlement.' },
-  { title: 'Appel d’offres — Équipement des centres techniques régionaux', category: 'Appel d’offres', summary: 'Consultation ouverte pour la fourniture d’équipements sportifs aux centres régionaux.' },
-  { title: 'Appel d’offres — Diffusion audiovisuelle Ligue 1', category: 'Appel d’offres', summary: 'Consultation pour les droits de diffusion des championnats nationaux.' },
-  { title: 'Statistiques institutionnelles — Licences 2025-2026', category: 'Statistique institutionnelle', summary: 'Nombre de licences délivrées par catégorie et par district.' },
-  { title: 'Statistiques institutionnelles — Clubs affiliés', category: 'Statistique institutionnelle', summary: 'Répartition des clubs affiliés par ligue et par région.' },
+  { title: 'Décision : Homologation Ligue 1 2025-2026', category: 'Décision', summary: 'Décision du Comité Exécutif portant homologation du format de la Ligue 1.' },
+  { title: 'Décision : Commission de Discipline, dossier n°14', category: 'Décision', summary: 'Décision disciplinaire rendue publique conformément au règlement.' },
+  { title: 'Appel d’offres : Équipement des centres techniques régionaux', category: 'Appel d’offres', summary: 'Consultation ouverte pour la fourniture d’équipements sportifs aux centres régionaux.' },
+  { title: 'Appel d’offres : Diffusion audiovisuelle Ligue 1', category: 'Appel d’offres', summary: 'Consultation pour les droits de diffusion des championnats nationaux.' },
+  { title: 'Statistiques institutionnelles : Licences 2025-2026', category: 'Statistique institutionnelle', summary: 'Nombre de licences délivrées par catégorie et par district.' },
+  { title: 'Statistiques institutionnelles : Clubs affiliés', category: 'Statistique institutionnelle', summary: 'Répartition des clubs affiliés par ligue et par région.' },
 ]
 export const transparencyRecords: TransparencyRecord[] = transparencyItems.map((t, i) => ({
   id: `tr-${i}`,
@@ -1047,16 +1047,16 @@ const proClubs = clubs.filter((c) => c.category === 'Professionnel')
 export const competitions: Competition[] = [
   { id: 'comp-l1', slug: 'ligue-1', name: 'Ligue 1', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: proClubs.slice(0, 16).map((c) => c.id), format: 'Championnat, matchs aller-retour', logoInitials: 'L1' },
   { id: 'comp-l2', slug: 'ligue-2', name: 'Ligue 2', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: proClubs.slice(16, 44).map((c) => c.id), format: '2 poules de 14 clubs, matchs aller-retour au sein de la poule', logoInitials: 'L2' },
-  { id: 'comp-supercoupe', slug: 'supercoupe-felix-houphouet-boigny', name: 'Supercoupe Félix Houphouët-Boigny', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: [], format: 'Match unique d’ouverture de saison entre le champion de Ligue 1 (ASEC Mimosas) et le vainqueur de la Coupe nationale (CO Korhogo) — édition 2026 jouée le 6 août 2026', logoInitials: 'SC' },
-  { id: 'comp-coupe', slug: 'coupe-nationale', name: 'Coupe Nationale FIF', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: [], format: 'Élimination directe — début annoncé le 29 janvier 2027', logoInitials: 'CN' },
-  { id: 'comp-super', slug: 'super-coupe', name: 'Super Coupe de Côte d’Ivoire', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: ['ASEC Mimosas', 'CO Korhogo'].map((n) => proClubs.find((c) => c.name === n)!.id), format: 'Match unique — 6 août 2026, Stade Félix Houphouët-Boigny : victoire de l’ASEC Mimosas face au CO Korhogo', logoInitials: 'SC' },
-  { id: 'comp-d3', slug: 'championnat-national-amateur', name: 'Championnat National Amateur (D3)', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: D3_CLUB_IDS, format: '4 poules de 10 clubs — début le 16 octobre 2026 à Korhogo', logoInitials: 'D3' },
-  { id: 'comp-regional', slug: 'championnat-regional-d1', name: 'Championnat Régional D1', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: [], format: 'Championnat, matchs aller-retour — début des compétitions régionales et de district le 8 janvier 2027 (calendrier FIF 2026-2027 relayé par l’AIP)', logoInitials: 'R1' },
-  { id: 'comp-coupe-districts', slug: 'coupe-des-districts', name: 'Coupe des Districts FIF', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: [], format: 'Élimination directe — début des compétitions régionales et de district le 8 janvier 2027 (calendrier FIF 2026-2027 relayé par l’AIP)', logoInitials: 'CD' },
-  { id: 'comp-fem', slug: 'championnat-feminin', name: 'Championnat National Féminin', category: 'Féminin', practice: null, gender: 'F', season: '2026-2027', clubIds: [], format: 'Division 1 — poule unique de 12 clubs, matchs aller-retour (phase aller terminée le 27 décembre 2026) ; promus : Yamoussoukro FC et Jeunesse Olympic Club', logoInitials: 'CF' },
+  { id: 'comp-supercoupe', slug: 'supercoupe-felix-houphouet-boigny', name: 'Supercoupe Félix Houphouët-Boigny', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: [], format: 'Match unique d’ouverture de saison entre le champion de Ligue 1 (ASEC Mimosas) et le vainqueur de la Coupe nationale (CO Korhogo). Édition 2026 jouée le 6 août 2026', logoInitials: 'SC' },
+  { id: 'comp-coupe', slug: 'coupe-nationale', name: 'Coupe Nationale FIF', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: [], format: 'Élimination directe. Début annoncé le 29 janvier 2027', logoInitials: 'CN' },
+  { id: 'comp-super', slug: 'super-coupe', name: 'Super Coupe de Côte d’Ivoire', category: 'Seniors', practice: 'Professionnel', gender: 'M', season: '2026-2027', clubIds: ['ASEC Mimosas', 'CO Korhogo'].map((n) => proClubs.find((c) => c.name === n)!.id), format: 'Match unique. Le 6 août 2026 au Stade Félix Houphouët-Boigny : victoire de l’ASEC Mimosas face au CO Korhogo', logoInitials: 'SC' },
+  { id: 'comp-d3', slug: 'championnat-national-amateur', name: 'Championnat National Amateur (D3)', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: D3_CLUB_IDS, format: '4 poules de 10 clubs. Début le 16 octobre 2026 à Korhogo', logoInitials: 'D3' },
+  { id: 'comp-regional', slug: 'championnat-regional-d1', name: 'Championnat Régional D1', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: [], format: 'Championnat, matchs aller-retour. Début des compétitions régionales et de district le 8 janvier 2027 (calendrier FIF 2026-2027 relayé par l’AIP)', logoInitials: 'R1' },
+  { id: 'comp-coupe-districts', slug: 'coupe-des-districts', name: 'Coupe des Districts FIF', category: 'Seniors', practice: 'Amateur', gender: 'M', season: '2026-2027', clubIds: [], format: 'Élimination directe. Début des compétitions régionales et de district le 8 janvier 2027 (calendrier FIF 2026-2027 relayé par l’AIP)', logoInitials: 'CD' },
+  { id: 'comp-fem', slug: 'championnat-feminin', name: 'Championnat National Féminin', category: 'Féminin', practice: null, gender: 'F', season: '2026-2027', clubIds: [], format: 'Division 1. Poule unique de 12 clubs, matchs aller-retour (phase aller terminée le 27 décembre 2026) ; promus : Yamoussoukro FC et Jeunesse Olympic Club', logoInitials: 'CF' },
   { id: 'comp-coupe-fem', slug: 'coupe-feminine', name: 'Coupe Nationale Féminine', category: 'Féminin', practice: null, gender: 'F', season: '2026-2027', clubIds: [], format: 'Élimination directe', logoInitials: 'CF' },
   { id: 'comp-u20', slug: 'championnat-u20', name: 'Championnat National U20', category: 'Jeunes', practice: null, gender: 'M', season: '2026-2027', clubIds: [], format: 'Championnat', logoInitials: 'U20' },
-  { id: 'comp-u17', slug: 'championnat-u17', name: 'Championnat National U17', category: 'Jeunes', practice: null, gender: 'M', season: '2026-2027', clubIds: [], format: 'Championnat — début des compétitions Réserves et U17 le 3 octobre 2026 (calendrier FIF 2026-2027 relayé par l’AIP)', logoInitials: 'U17' },
+  { id: 'comp-u17', slug: 'championnat-u17', name: 'Championnat National U17', category: 'Jeunes', practice: null, gender: 'M', season: '2026-2027', clubIds: [], format: 'Championnat. Début des compétitions Réserves et U17 le 3 octobre 2026 (calendrier FIF 2026-2027 relayé par l’AIP)', logoInitials: 'U17' },
   { id: 'comp-futsal', slug: 'futsal-elite', name: 'Futsal Élite', category: 'Futsal', practice: null, gender: 'M', season: '2026-2027', clubIds: [], format: 'Championnat', logoInitials: 'FE' },
   { id: 'comp-beach', slug: 'beach-soccer-national', name: 'Beach Soccer National', category: 'Beach Soccer', practice: null, gender: 'M', season: '2026-2027', clubIds: [], format: 'Tournoi', logoInitials: 'BS' },
 ]
@@ -1405,7 +1405,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ minute: 33, type: 'goal', team: 'home', player: 'Doumbia Mory Ismael' }],
-    source: 'Résultat réel confirmé par la presse ivoirienne (Afrique-sur7, Agence Ivoirienne de Presse) — le promu Yakro FC (Yamoussoukro FC) bat le champion en titre ASEC Mimosas pour la 1ère journée de Ligue 1 LONACI 2026-2027. Doumbia Mory (Mory Ismael Doumbia), ailier gauche international U20 ivoirien recruté à Sirocco FC, inscrit son premier but sous ses nouvelles couleurs.',
+    source: 'Résultat réel confirmé par la presse ivoirienne (Afrique-sur7, Agence Ivoirienne de Presse) : le promu Yakro FC (Yamoussoukro FC) bat le champion en titre ASEC Mimosas pour la 1ère journée de Ligue 1 LONACI 2026-2027. Doumbia Mory (Mory Ismael Doumbia), ailier gauche international U20 ivoirien recruté à Sirocco FC, inscrit son premier but sous ses nouvelles couleurs.',
   },
   {
     slug: 'l1-j1-stade-dabidjan-fc-mouna',
@@ -1417,7 +1417,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Résultat réel confirmé par la presse ivoirienne (Afrique-sur7) — match nul et vierge pour la 1ère journée de Ligue 1 LONACI 2026-2027.',
+    source: 'Résultat réel confirmé par la presse ivoirienne (Afrique-sur7) : match nul et vierge pour la 1ère journée de Ligue 1 LONACI 2026-2027.',
   },
   {
     slug: 'l1-j1-ofc-adiake-sol-fc',
@@ -1429,7 +1429,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Résultat réel confirmé via Flashscore.fr (classement Ligue 1 2026-2027, Côte d’Ivoire) — victoire 1-0 de SOL FC pour la 1ère journée.',
+    source: 'Résultat réel confirmé via Flashscore.fr (classement Ligue 1 2026-2027, Côte d’Ivoire) : victoire 1-0 de SOL FC pour la 1ère journée.',
   },
   {
     slug: 'l1-j1-bouake-fc-afad-plateau',
@@ -1441,7 +1441,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Résultat réel confirmé via Flashscore.fr (classement Ligue 1 2026-2027, Côte d’Ivoire) — victoire 2-1 de Bouaké FC pour la 1ère journée.',
+    source: 'Résultat réel confirmé via Flashscore.fr (classement Ligue 1 2026-2027, Côte d’Ivoire) : victoire 2-1 de Bouaké FC pour la 1ère journée.',
   },
   {
     slug: 'l1-j1-fc-san-pedro-zoman-fc',
@@ -1453,7 +1453,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Résultat réel confirmé via Flashscore.fr (classement Ligue 1 2026-2027, Côte d’Ivoire) — victoire 1-0 de Zoman FC pour la 1ère journée.',
+    source: 'Résultat réel confirmé via Flashscore.fr (classement Ligue 1 2026-2027, Côte d’Ivoire) : victoire 1-0 de Zoman FC pour la 1ère journée.',
   },
   {
     slug: 'l1-j1-us-tchologo-isca-inova',
@@ -1465,7 +1465,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Résultat réel confirmé via Flashscore.fr (classement Ligue 1 2026-2027, Côte d’Ivoire) — match nul et vierge pour la 1ère journée.',
+    source: 'Résultat réel confirmé via Flashscore.fr (classement Ligue 1 2026-2027, Côte d’Ivoire) : match nul et vierge pour la 1ère journée.',
   },
   {
     slug: 'l1-j1-soa-stella-club',
@@ -1477,7 +1477,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Résultat réel confirmé via Eurosport.fr (calendrier & résultats Ligue 1 2026-2027, Côte d’Ivoire) — victoire 2-1 de SOA pour la 1ère journée. Un premier relevé pris en cours de match (Flashscore.fr, 64e minute, 0-1) avait suggéré à tort une victoire de Stella Club ; SOA a renversé la situation en seconde période.',
+    source: 'Résultat réel confirmé via Eurosport.fr (calendrier & résultats Ligue 1 2026-2027, Côte d’Ivoire) : victoire 2-1 de SOA pour la 1ère journée. Un premier relevé pris en cours de match (Flashscore.fr, 64e minute, 0-1) avait suggéré à tort une victoire de Stella Club ; SOA a renversé la situation en seconde période.',
   },
   {
     slug: 'l1-j1-co-korhogo-es-agboville',
@@ -1489,7 +1489,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Résultat réel confirmé via Eurosport.fr (calendrier & résultats Ligue 1 2026-2027, Côte d’Ivoire) — victoire 1-0 d’ES Agboville pour la 1ère journée.',
+    source: 'Résultat réel confirmé via Eurosport.fr (calendrier & résultats Ligue 1 2026-2027, Côte d’Ivoire) : victoire 1-0 d’ES Agboville pour la 1ère journée.',
   },
   {
     slug: 'l1-j2-asec-mimosas-stella-club',
@@ -1502,7 +1502,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Résultat réel confirmé par Supersport CI (« L’Asec et le Stella se neutralisent ») et DailySports — match nul et vierge pour la 2e journée de Ligue 1 LONACI 2026-2027.',
+    source: 'Résultat réel confirmé par Supersport CI (« L’Asec et le Stella se neutralisent ») et DailySports : match nul et vierge pour la 2e journée de Ligue 1 LONACI 2026-2027.',
   },
   {
     slug: 'l1-j2-afad-plateau-soa',
@@ -1518,7 +1518,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
       { minute: 10, type: 'goal', team: 'away', player: 'Traoré Idriss' },
       { minute: 41, type: 'goal', team: 'home', player: 'Kacou Stéphane' },
     ],
-    source: 'Résultat réel confirmé par Supersport CI et Sofascore — match nul 1-1 pour la 2e journée ; buteurs selon Supersport CI.',
+    source: 'Résultat réel confirmé par Supersport CI et Sofascore : match nul 1-1 pour la 2e journée ; buteurs selon Supersport CI.',
   },
   {
     slug: 'l1-j2-us-tchologo-fc-san-pedro',
@@ -1534,7 +1534,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
       { minute: 8, type: 'goal', team: 'away', player: 'Koffi Wilfried' },
       { minute: 10, type: 'goal', team: 'away', player: 'Karamoko Alpha' },
     ],
-    source: 'Résultat réel confirmé par Supersport CI et DailySports — victoire 2-0 du FC San Pedro à Korhogo pour la 2e journée.',
+    source: 'Résultat réel confirmé par Supersport CI et DailySports : victoire 2-0 du FC San Pedro à Korhogo pour la 2e journée.',
   },
   {
     slug: 'l1-j2-fc-mouna-yakro-fc',
@@ -1550,7 +1550,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
       { minute: 11, type: 'goal', team: 'away', player: 'Jaurès Diomandé' },
       { minute: 61, type: 'goal', team: 'away', player: 'Elvis N’guessan' },
     ],
-    source: 'Résultat réel confirmé par Supersport CI (« Yamoussoukro FC surclasse Mouna ») et DailySports — 2e victoire en 2 matchs pour le promu Yakro FC (2e journée, lundi 6 octobre 2026 selon la feuille de match officielle).',
+    source: 'Résultat réel confirmé par Supersport CI (« Yamoussoukro FC surclasse Mouna ») et DailySports, 2e victoire en 2 matchs pour le promu Yakro FC (2e journée, lundi 6 octobre 2026 selon la feuille de match officielle).',
   },
   {
     slug: 'l1-j2-zoman-fc-co-korhogo',
@@ -1563,7 +1563,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home', player: 'Tre Degrange' }, { type: 'goal', team: 'away', player: 'Sanogo Ibrahim Moustapha' }],
-    source: 'Résultat réel confirmé par Eurosport (score 1-1) et Sofascore ; match nul relayé par la presse ivoirienne — 2e journée, buteurs non communiqués. Buteurs selon Mondialsport (« Ligue 1 LONACI (2è J) : Zoman et le COK coupent la poire en deux »), 5 octobre 2026 : Tre Degrange pour Zoman, Sanogo Ibrahim Moustapha pour Korhogo.',
+    source: 'Résultat réel confirmé par Eurosport (score 1-1) et Sofascore ; match nul relayé par la presse ivoirienne, 2e journée, buteurs non communiqués. Buteurs selon Mondialsport (« Ligue 1 LONACI (2è J) : Zoman et le COK coupent la poire en deux »), 5 octobre 2026 : Tre Degrange pour Zoman, Sanogo Ibrahim Moustapha pour Korhogo.',
   },
   {
     slug: 'l1-j2-isca-inova-bouake-fc',
@@ -1588,7 +1588,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 5,
     awayScore: 6,
     events: [{ minute: 7, type: 'goal', team: 'away', player: 'Romaric Ouattara' }, { minute: 13, type: 'goal', team: 'away', player: 'Alassane Coulibaly' }, { minute: 28, type: 'goal', team: 'home', player: 'Siaka Bamba' }, { minute: 34, type: 'goal', team: 'away', player: 'Djessan Bi Privat' }, { minute: 40, type: 'goal', team: 'away', player: 'Samaké N’Zé' }, { minute: 45, type: 'goal', team: 'home', player: 'N’Guessan Michel' }, { minute: 45, type: 'goal', team: 'home', player: 'N’Guessan Michel' }, { minute: 51, type: 'goal', team: 'home', player: 'N’Guessan Michel' }, { minute: 53, type: 'goal', team: 'away', player: 'Djessan Bi Privat' }, { minute: 81, type: 'goal', team: 'home', player: 'N’Guessan Michel' }, { minute: 93, type: 'goal', team: 'away', player: 'Samaké N’Zé' }],
-    source: 'Résultat réel confirmé par Foot Africa (« Le Stade d’Abidjan renverse SOL FC dans un match fou à 11 buts »), ami-sportif.com (16 octobre 2026) et DailySports — match en retard de la 2e journée (reporté le 7 octobre), joué le jeudi 15 octobre 2026 à Bingerville. Buteurs selon Mondialsport (« Ligue 1 LONACI : Agboville domine Adiaké et s’installe sur le podium, le Stade s’offre SOL au terme d’un match spectaculaire »), 15 octobre 2026 : Romaric Ouattara (7e), Alassane Coulibaly (13e), Djessan Bi Privat (34e, 53e) et Samaké N’Zé (40e, 90+3) pour le Stade d’Abidjan ; quadruplé de Michel N’Guessan (45+1, 45+3, 51e, 81e) et Siaka Bamba (28e) pour SOL FC.',
+    source: 'Résultat réel confirmé par Foot Africa (« Le Stade d’Abidjan renverse SOL FC dans un match fou à 11 buts »), ami-sportif.com (16 octobre 2026) et DailySports : match en retard de la 2e journée (reporté le 7 octobre), joué le jeudi 15 octobre 2026 à Bingerville. Buteurs selon Mondialsport (« Ligue 1 LONACI : Agboville domine Adiaké et s’installe sur le podium, le Stade s’offre SOL au terme d’un match spectaculaire »), 15 octobre 2026 : Romaric Ouattara (7e), Alassane Coulibaly (13e), Djessan Bi Privat (34e, 53e) et Samaké N’Zé (40e, 90+3) pour le Stade d’Abidjan ; quadruplé de Michel N’Guessan (45+1, 45+3, 51e, 81e) et Siaka Bamba (28e) pour SOL FC.',
   },
   {
     slug: 'l1-j2-es-agboville-ofc-adiake',
@@ -1662,7 +1662,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Résultat confirmé par Sofascore et Foot Africa (match nul 0-0, 0-0 à la mi-temps) — 4e journée, mardi 20 octobre 2026.',
+    source: 'Résultat confirmé par Sofascore et Foot Africa (match nul 0-0, 0-0 à la mi-temps), 4e journée, mardi 20 octobre 2026.',
   },
   {
     slug: 'l1-j5-fc-mouna-zoman-fc',
@@ -1694,7 +1694,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
       { type: 'goal', team: 'away', player: 'Yann Heddy Camus' },
       { minute: 80, type: 'goal', team: 'home', player: 'N’Guessan Michel' },
     ],
-    source: 'Résultat confirmé par Sport-Ivoire (« OFC Adiaké 2-1 FC Bouaké, SOL FC 1-2 ES Agboville ») et Supersport CI (« Agboville renverse SOL FC ») — buts d’Habid Souleymane et de Yann Camus (orthographié « Yann Kamis » par Supersport CI) pour Agboville, N’Guessan Michel réduit l’écart à la 80e. 5e journée, samedi 24 octobre 2026.',
+    source: 'Résultat confirmé par Sport-Ivoire (« OFC Adiaké 2-1 FC Bouaké, SOL FC 1-2 ES Agboville ») et Supersport CI (« Agboville renverse SOL FC ») : buts d’Habid Souleymane et de Yann Camus (orthographié « Yann Kamis » par Supersport CI) pour Agboville, N’Guessan Michel réduit l’écart à la 80e. 5e journée, samedi 24 octobre 2026.',
   },
   {
     slug: 'l1-j5-ofc-adiake-bouake-fc',
@@ -1708,7 +1708,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 1,
     events: [{ minute: 10, type: 'goal', team: 'home', player: 'Ouattara Bourahima' }, { minute: 21, type: 'goal', team: 'home', player: 'Toure Cheick Lamzi' }, { minute: 45, type: 'goal', team: 'away', player: 'Karamoko Aboubacar' }],
-    source: 'Résultat confirmé par Sport-Ivoire (« OFC Adiaké 2-1 FC Bouaké ») et Supersport CI (« Adiaké décroche sa première victoire ») — buts d’Ouattara Bourahima (10e) et de Touré Cheick Lamzy (21e) ; buteur de Bouaké FC non communiqué. 5e journée, samedi 24 octobre 2026. Buteur de Bouaké FC selon Mondialsport (« Ligue 1 LONACI (5è J) : Agboville vient à bout de SOL et prend les commandes, Adiaké sort de la zone rouge »), 24 octobre 2026 : Karamoko Aboubacar (45+2).',
+    source: 'Résultat confirmé par Sport-Ivoire (« OFC Adiaké 2-1 FC Bouaké ») et Supersport CI (« Adiaké décroche sa première victoire ») : buts d’Ouattara Bourahima (10e) et de Touré Cheick Lamzy (21e) ; buteur de Bouaké FC non communiqué. 5e journée, samedi 24 octobre 2026. Buteur de Bouaké FC selon Mondialsport (« Ligue 1 LONACI (5è J) : Agboville vient à bout de SOL et prend les commandes, Adiaké sort de la zone rouge »), 24 octobre 2026 : Karamoko Aboubacar (45+2).',
   },
   {
     slug: 'l1-j5-us-tchologo-stade-d-abidjan',
@@ -1821,7 +1821,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 0,
     events: [{ minute: 17, type: 'goal', team: 'home', player: 'Konaté Rahamne' }, { minute: 27, type: 'goal', team: 'home', player: 'Minoungou Benedict' }, { minute: 81, type: 'goal', team: 'home', player: 'Jarju Kalilu' }],
-    source: 'Résultat confirmé par Sport-Ivoire (« Lonaci-5e journée en retard : L’ASEC Mimosas décolle enfin ! ») et Supersport CI (« La SOA prend provisoirement les commandes ») — buts de Konaté Rahamne (17e), Minoungou Benedict (27e) et Jarju Kalilu (81e) ; première victoire de la saison pour l’AFAD. Match en retard de la 5e journée, dimanche 1er novembre 2026.',
+    source: 'Résultat confirmé par Sport-Ivoire (« Lonaci-5e journée en retard : L’ASEC Mimosas décolle enfin ! ») et Supersport CI (« La SOA prend provisoirement les commandes ») : buts de Konaté Rahamne (17e), Minoungou Benedict (27e) et Jarju Kalilu (81e) ; première victoire de la saison pour l’AFAD. Match en retard de la 5e journée, dimanche 1er novembre 2026.',
   },
   {
     slug: 'l1-j5-asec-mimosas-fc-san-pedro',
@@ -1835,7 +1835,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ minute: 14, type: 'goal', team: 'home', player: 'Gnaoré Serge' }, { minute: 65, type: 'goal', team: 'home', player: 'Gobehi Cédric' }],
-    source: 'Résultat confirmé par Sport-Ivoire (« Lonaci-5e journée en retard : L’ASEC Mimosas décolle enfin ! ») et Supersport CI (« L’ASEC signe sa première victoire ») — buts de Gnaoré Serge (14e) et Gobehi Cédric (65e) ; première victoire de la saison pour l’ASEC. Match en retard de la 5e journée, dimanche 1er novembre 2026.',
+    source: 'Résultat confirmé par Sport-Ivoire (« Lonaci-5e journée en retard : L’ASEC Mimosas décolle enfin ! ») et Supersport CI (« L’ASEC signe sa première victoire ») : buts de Gnaoré Serge (14e) et Gobehi Cédric (65e) ; première victoire de la saison pour l’ASEC. Match en retard de la 5e journée, dimanche 1er novembre 2026.',
   },
 
 
@@ -1851,7 +1851,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }, { minute: 85, type: 'goal', team: 'home', player: 'Kevin Bakaré' }],
-    source: 'Résultat réel confirmé par DailySports et Supersport CI — l’AFAD ouvre le score, Kevin Bakaré égalise à la 85e (3e journée). Stade non confirmé (Ebimpé ou Félix Houphouët-Boigny selon les sources).',
+    source: 'Résultat réel confirmé par DailySports et Supersport CI : l’AFAD ouvre le score, Kevin Bakaré égalise à la 85e (3e journée). Stade non confirmé (Ebimpé ou Félix Houphouët-Boigny selon les sources).',
   },
   {
     slug: 'l1-j3-bouake-fc-fc-san-pedro',
@@ -1864,7 +1864,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 3,
     events: [{ minute: 19, type: 'goal', team: 'away', player: 'Dosso Issouf' }, { minute: 39, type: 'goal', team: 'away', player: 'Karamoko Alpha' }, { minute: 89, type: 'goal', team: 'away', player: 'Aby Kassi Théo' }],
-    source: 'Résultat réel confirmé par Sport-Ivoire et ami-sportif.com (« le FC San Pedro brille ») — victoire 3-0 du FC San Pedro à Bouaké (3e journée). Buteurs selon Mondialsport (« Ligue 1 LONACI (3è J) : le FC San Pedro humilie Bouaké FC »), 10 octobre 2026 : Dosso Issouf (19e), Karamoko Alpha (39e) et Aby Kassi Théo (89e).',
+    source: 'Résultat réel confirmé par Sport-Ivoire et ami-sportif.com (« le FC San Pedro brille ») : victoire 3-0 du FC San Pedro à Bouaké (3e journée). Buteurs selon Mondialsport (« Ligue 1 LONACI (3è J) : le FC San Pedro humilie Bouaké FC »), 10 octobre 2026 : Dosso Issouf (19e), Karamoko Alpha (39e) et Aby Kassi Théo (89e).',
   },
   {
     slug: 'l1-j3-stade-d-abidjan-es-agboville',
@@ -1877,7 +1877,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     awayScore: 1,
     venue: 'CNTF, Bingerville',
     events: [{ minute: 7, type: 'goal', team: 'home', player: 'Koné Khalil' }, { type: 'goal', team: 'away' }],
-    source: 'Résultat réel confirmé par Sport-Ivoire et le compte rendu de la 3e journée (ami-sportif.com / Le Patriote) — nul 1-1 au CNTF de Bingerville, Koné Khalil ouvre le score à la 7e minute pour le Stade d’Abidjan. Match joué le samedi 10 octobre.',
+    source: 'Résultat réel confirmé par Sport-Ivoire et le compte rendu de la 3e journée (ami-sportif.com / Le Patriote) : nul 1-1 au CNTF de Bingerville, Koné Khalil ouvre le score à la 7e minute pour le Stade d’Abidjan. Match joué le samedi 10 octobre.',
   },
   {
     slug: 'l2-j2-leader-sc-marcory-leader-foot',
@@ -2041,7 +2041,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 3,
     events: [{ minute: 6, type: 'goal', team: 'home' }, { minute: 20, type: 'goal', team: 'away', player: 'Koffi N’Dah' }, { minute: 40, type: 'goal', team: 'away', player: 'Yohou Boris' }, { minute: 49, type: 'goal', team: 'away', player: 'Yohou Boris' }],
-    source: 'Résultat réel confirmé par Supersport CI, ami-sportif.com et Foot Africa — Divo ouvre le score à la 6e minute, l’Africa Sports s’impose 3-1 (2e journée, poule A). Buteurs de l’Africa selon Mondialsport (« Ligue 2 : l’Africa renverse Divo, LYS enchaîne face au Séwé, Nour FC écrase ESPI », 12 octobre 2026) : Koffi N’Dah (20e) et doublé de Yohou Boris (40e, 49e).',
+    source: 'Résultat réel confirmé par Supersport CI, ami-sportif.com et Foot Africa : Divo ouvre le score à la 6e minute, l’Africa Sports s’impose 3-1 (2e journée, poule A). Buteurs de l’Africa selon Mondialsport (« Ligue 2 : l’Africa renverse Divo, LYS enchaîne face au Séwé, Nour FC écrase ESPI », 12 octobre 2026) : Koffi N’Dah (20e) et doublé de Yohou Boris (40e, 49e).',
   },
   {
     slug: 'l2-j2-atlantis-fc-siguilolo-fc',
@@ -2079,7 +2079,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 2,
     events: [{ minute: 8, type: 'goal', team: 'away', player: 'Bissouma' }, { minute: 17, type: 'goal', team: 'away', player: 'Goua Bi Marc' }],
-    source: 'Résultat confirmé par Supersport CI (« Denguélé inflige à l’Africa sa première défaite de la saison »), ami-sportif.com et L’Infodrome — Ligue 2, poule A, 4e journée, samedi 24 octobre 2026 au Stade Robert Champroux. Buts de Bissouma (8e) et Goua Bi (17e). Buteurs confirmés par Mondialsport (« Ligue 2 : l’AS Denguélé fait chuter l’Africa », 24 octobre 2026) : Bissouma (8e) et Goua Bi Marc (17e).',
+    source: 'Résultat confirmé par Supersport CI (« Denguélé inflige à l’Africa sa première défaite de la saison »), ami-sportif.com et L’Infodrome. Ligue 2, poule A, 4e journée, samedi 24 octobre 2026 au Stade Robert Champroux. Buts de Bissouma (8e) et Goua Bi (17e). Buteurs confirmés par Mondialsport (« Ligue 2 : l’AS Denguélé fait chuter l’Africa », 24 octobre 2026) : Bissouma (8e) et Goua Bi Marc (17e).',
   },
   {
     slug: 'l2-j4-jac-angre-fc-osa',
@@ -2092,7 +2092,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ minute: 29, type: 'goal', team: 'away', player: 'Koné Ali Djinan' }],
-    source: 'Résultat confirmé par ami-sportif.com (« JAC d’Angré 0-1 FC OSA ») et Supersport CI (« Ligue 2 (4e journée) : OSA reste invaincu ») — but de Koné Ali Djinan (29e). Poule A, vendredi 23 octobre 2026.',
+    source: 'Résultat confirmé par ami-sportif.com (« JAC d’Angré 0-1 FC OSA ») et Supersport CI (« Ligue 2 (4e journée) : OSA reste invaincu ») : but de Koné Ali Djinan (29e). Poule A, vendredi 23 octobre 2026.',
   },
   {
     slug: 'l2-j4-sc-gagnoa-leader-foot',
@@ -2152,7 +2152,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 1,
     events: [{ minute: 37, type: 'goal', team: 'away', player: 'Diabaté Harafat' }, { minute: 55, type: 'goal', team: 'home', player: 'Malick Souleymane' }, { minute: 57, type: 'goal', team: 'home', player: 'Yves Kodire' }, { minute: 62, type: 'goal', team: 'home', player: 'Hema Fousseyne' }],
-    source: 'Résultat confirmé par ami-sportif.com (« 2 Plateau FC 3-1 Racing Club d’Abidjan ») et Supersport CI (« le Racing ne gagne toujours pas ») — Poule B, vendredi 23 octobre 2026. Buteurs selon Apex Livescore (fiche du match) (relevé le 31 décembre 2026).',
+    source: 'Résultat confirmé par ami-sportif.com (« 2 Plateau FC 3-1 Racing Club d’Abidjan ») et Supersport CI (« le Racing ne gagne toujours pas »). Poule B, vendredi 23 octobre 2026. Buteurs selon Apex Livescore (fiche du match) (relevé le 31 décembre 2026).',
   },
   {
     slug: 'l2-j4-agir-fc-rfc-aboisso',
@@ -2176,7 +2176,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 2,
     awayScore: 0,
     events: [{ minute: 11, type: 'goal', team: 'home' }, { minute: 64, type: 'goal', team: 'home' }],
-    source: 'Score publié par ami-sportif.com, « Ligue 2 Côte d’Ivoire 2026-2027 : résultats de la 4e journée », 26 octobre 2026 — « Atlantis FC 2-0 ESP Issia », c’est-à-dire l’ESPI. Poule B, 4e journée, jouée le week-end des 24 et 25 octobre 2026 (date selon Mondialsport) ; buteurs non communiqués. Score confirmé par Mondialsport (« Ligue 2 : OSA, 2 Plateaux FC et LYS dominent les débats dans les deux poules (résultats & classements) », 28 octobre 2026). Minutes des buts sans buteur selon Apex Livescore (fiche du match ; 64e sur penalty ; relevé le 31 décembre 2026).',
+    source: 'Score publié par ami-sportif.com, « Ligue 2 Côte d’Ivoire 2026-2027 : résultats de la 4e journée », 26 octobre 2026 : « Atlantis FC 2-0 ESP Issia », c’est-à-dire l’ESPI. Poule B, 4e journée, jouée le week-end des 24 et 25 octobre 2026 (date selon Mondialsport) ; buteurs non communiqués. Score confirmé par Mondialsport (« Ligue 2 : OSA, 2 Plateaux FC et LYS dominent les débats dans les deux poules (résultats & classements) », 28 octobre 2026). Minutes des buts sans buteur selon Apex Livescore (fiche du match ; 64e sur penalty ; relevé le 31 décembre 2026).',
   },
   {
     slug: 'l2-j5-fc-osa-leader-sc-marcory',
@@ -7098,7 +7098,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 0,
     events: [{ type: 'goal', team: 'home', player: 'Traoré Idriss' }],
-    source: 'Résultat réel confirmé par Sport-Ivoire (« 20 buts inscrits lors de la 3e journée ») et le compte rendu de la 3e journée (ami-sportif.com / Le Patriote) — but d’Idriss Traoré.',
+    source: 'Résultat réel confirmé par Sport-Ivoire (« 20 buts inscrits lors de la 3e journée ») et le compte rendu de la 3e journée (ami-sportif.com / Le Patriote) : but d’Idriss Traoré.',
   },
   {
     slug: 'l1-j3-co-korhogo-us-tchologo',
@@ -7118,7 +7118,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
       { minute: 73, type: 'goal', team: 'home', player: 'Blaty Mohamed Bamba' },
       { minute: 91, type: 'goal', team: 'away', player: 'Brice Kanga' },
     ],
-    source: 'Résultat réel confirmé par Sport-Ivoire, Foot Africa (« le derby du Nord accouche d’un festival de buts ») et DailySports — nul 3-3, égalisation de Brice Kanga à la 90+1.',
+    source: 'Résultat réel confirmé par Sport-Ivoire, Foot Africa (« le derby du Nord accouche d’un festival de buts ») et DailySports : nul 3-3, égalisation de Brice Kanga à la 90+1.',
   },
   {
     slug: 'l1-j3-ofc-adiake-zoman-fc',
@@ -7130,7 +7130,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 2,
     events: [{ minute: 8, type: 'goal', team: 'away', player: 'Ahmed Assoko' }, { minute: 88, type: 'goal', team: 'away', player: 'Tre Degrange' }, { type: 'goal', team: 'home' }],
-    source: 'Résultat réel confirmé par Supersport CI (« L’OFC Adiaké chute à nouveau face à Zoman FC ») et Sport-Ivoire — victoire 2-1 de Zoman FC (3e journée, lundi 12 octobre 2026 à 15h30 au CNTF de Bingerville, selon la feuille de match officielle). Buteurs selon Mondialsport (« Ligue 1 LONACI (3è J) : Zoman s’offre Adiaké, la SOA domine ISCA, match nul spectaculaire entre Korhogo et Tchologo »), 12 octobre 2026 : Ahmed Assoko (8e) et Tre Degrange (88e) pour Zoman ; buteur d’Adiaké (fin de match) non communiqué.',
+    source: 'Résultat réel confirmé par Supersport CI (« L’OFC Adiaké chute à nouveau face à Zoman FC ») et Sport-Ivoire : victoire 2-1 de Zoman FC (3e journée, lundi 12 octobre 2026 à 15h30 au CNTF de Bingerville, selon la feuille de match officielle). Buteurs selon Mondialsport (« Ligue 1 LONACI (3è J) : Zoman s’offre Adiaké, la SOA domine ISCA, match nul spectaculaire entre Korhogo et Tchologo »), 12 octobre 2026 : Ahmed Assoko (8e) et Tre Degrange (88e) pour Zoman ; buteur d’Adiaké (fin de match) non communiqué.',
   },
   {
     slug: 'l1-j3-fc-mouna-sol-fc',
@@ -7143,7 +7143,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ minute: 6, type: 'goal', team: 'away', player: 'N’Guessan Michel' }],
-    source: 'Résultat réel confirmé par Sport-Ivoire et DailySports — SOL FC s’impose 1-0 (but dans les premières minutes), 2e victoire consécutive (3e journée). Buteur selon Mondialsport (« Ligue 1 LONACI (3è J) : SOL bat Mouna, le Stella et Yamoussoukro se neutralisent »), 12 octobre 2026 : N’Guessan Michel (6e).',
+    source: 'Résultat réel confirmé par Sport-Ivoire et DailySports : SOL FC s’impose 1-0 (but dans les premières minutes), 2e victoire consécutive (3e journée). Buteur selon Mondialsport (« Ligue 1 LONACI (3è J) : SOL bat Mouna, le Stella et Yamoussoukro se neutralisent »), 12 octobre 2026 : N’Guessan Michel (6e).',
   },
   {
     slug: 'l1-j3-stella-club-yakro-fc',
@@ -7156,7 +7156,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 1,
     awayScore: 1,
     events: [{ minute: 16, type: 'goal', team: 'home', player: 'Diarrassouba' }, { minute: 45, type: 'goal', team: 'away', player: 'Jonathan Gbakagnan' }],
-    source: 'Résultat réel confirmé par Supersport CI et Sport-Ivoire — Diarrassouba ouvre le score (16e), Jonathan Gbakagnan égalise (45e) pour Yakro FC (3e journée).',
+    source: 'Résultat réel confirmé par Supersport CI et Sport-Ivoire : Diarrassouba ouvre le score (16e), Jonathan Gbakagnan égalise (45e) pour Yakro FC (3e journée).',
   },
   {
     slug: 'l2-j1-africa-sports-leader-sc-marcory',
@@ -7169,7 +7169,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Résultat réel de la 1re journée de Ligue 2 2026-2027, confirmé par Supersport CI, L’Infodrome, ami-sportif.com et Foot Africa — match nul et vierge en ouverture de la poule A.',
+    source: 'Résultat réel de la 1re journée de Ligue 2 2026-2027, confirmé par Supersport CI, L’Infodrome, ami-sportif.com et Foot Africa : match nul et vierge en ouverture de la poule A.',
   },
   {
     slug: 'l2-j1-sc-gagnoa-co-bouafle',
@@ -7182,7 +7182,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 4,
     awayScore: 0,
     events: [{ minute: 10, type: 'goal', team: 'home', player: 'Thiago' }, { minute: 42, type: 'goal', team: 'home', player: 'Gonazo' }, { minute: 54, type: 'goal', team: 'home', player: 'Nabyl' }, { minute: 63, type: 'goal', team: 'home', player: 'Koné' }],
-    source: 'Résultat réel de la 1re journée de Ligue 2 2026-2027, confirmé par ami-sportif.com et Foot Africa — large victoire du SC Gagnoa en poule A. Buteurs selon Mondialsport (« Ligue 2 : le SC Gagnoa écrase le CO Bouaflé, Leader SC accroche l’Africa, LYS s’offre Issia, Aboisso chute face à Zuenoula », 5 octobre 2026) : Thiago (10e), Gonazo (42e), Nabyl (54e) et Koné (63e), noms tels que publiés.',
+    source: 'Résultat réel de la 1re journée de Ligue 2 2026-2027, confirmé par ami-sportif.com et Foot Africa : large victoire du SC Gagnoa en poule A. Buteurs selon Mondialsport (« Ligue 2 : le SC Gagnoa écrase le CO Bouaflé, Leader SC accroche l’Africa, LYS s’offre Issia, Aboisso chute face à Zuenoula », 5 octobre 2026) : Thiago (10e), Gonazo (42e), Nabyl (54e) et Koné (63e), noms tels que publiés.',
   },
   {
     slug: 'l2-j1-nour-fc-racing-club-abidjan',
@@ -7195,7 +7195,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 0,
     events: [],
-    source: 'Résultat réel de la 1re journée de Ligue 2 2026-2027, confirmé par ami-sportif.com et Foot Africa — match nul et vierge en poule B.',
+    source: 'Résultat réel de la 1re journée de Ligue 2 2026-2027, confirmé par ami-sportif.com et Foot Africa : match nul et vierge en poule B.',
   },
   {
     slug: 'l2-j1-rfc-aboisso-jac-zuenoula',
@@ -7208,7 +7208,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ type: 'goal', team: 'away' }],
-    source: 'Résultat réel de la 1re journée de Ligue 2 2026-2027, confirmé par ami-sportif.com et Foot Africa — victoire 1-0 du promu JAC Zuénoula à Aboisso (poule B).',
+    source: 'Résultat réel de la 1re journée de Ligue 2 2026-2027, confirmé par ami-sportif.com et Foot Africa : victoire 1-0 du promu JAC Zuénoula à Aboisso (poule B).',
   },
   {
     slug: 'l2-j1-issia-wazy-lys-fc',
@@ -7221,7 +7221,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 0,
     awayScore: 1,
     events: [{ minute: 75, type: 'goal', team: 'away', player: 'Abdul' }],
-    source: 'Résultat réel de la 1re journée de Ligue 2 2026-2027, confirmé par ami-sportif.com et Foot Africa — victoire 1-0 du LYS Sassandra (poule B). Buteur selon l’affiche du LYS publiée par Mondialsport (5 octobre 2026) : Abdul (75e).',
+    source: 'Résultat réel de la 1re journée de Ligue 2 2026-2027, confirmé par ami-sportif.com et Foot Africa : victoire 1-0 du LYS Sassandra (poule B). Buteur selon l’affiche du LYS publiée par Mondialsport (5 octobre 2026) : Abdul (75e).',
   },
   {
     slug: 'l2-j1-wac-agir-fc',
@@ -7234,7 +7234,7 @@ export const realLigue1Matches: RealLeagueMatch[] = [
     homeScore: 3,
     awayScore: 1,
     events: [{ type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'home' }, { type: 'goal', team: 'away' }],
-    source: 'Résultat réel de la 1re journée de Ligue 2 2026-2027, confirmé par ami-sportif.com et Foot Africa — victoire 3-1 du WAC face à l’Agir FC de Guibéroua (poule B).',
+    source: 'Résultat réel de la 1re journée de Ligue 2 2026-2027, confirmé par ami-sportif.com et Foot Africa : victoire 3-1 du WAC face à l’Agir FC de Guibéroua (poule B).',
   },
 ]
 
@@ -7382,7 +7382,7 @@ const LIGUE1_J2_PAIRINGS: { home: string; away: string; date?: string; time?: st
 // ami-sportif.com (8 octobre 2026), affiches confirmées par DailySports et
 // Supersport CI. Heure laissée « à confirmer » quand elle n'est pas annoncée
 // ou quand les sources divergent (ASEC – AFAD : 18h00 ou 15h30).
-const J3_NOTE = 'Ligue 1 LONACI 2026-2027, 3e journée (10-13 octobre 2026) — programme publié par ami-sportif.com, affiche confirmée par DailySports.'
+const J3_NOTE = 'Ligue 1 LONACI 2026-2027, 3e journée (10-13 octobre 2026), programme publié par ami-sportif.com, affiche confirmée par DailySports.'
 const LIGUE1_J3_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 ]
 
@@ -7390,43 +7390,43 @@ const LIGUE1_J3_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 // DailySports (« Ligue 1 ivoirienne : le programme complet de la 4e journée »,
 // source unique). FC San Pedro et l'ASEC Mimosas, engagés en Ligue des
 // champions CAF, jouent le 29 octobre. Heures non communiquées.
-const J4_NOTE = 'Ligue 1 LONACI 2026-2027, 4e journée (18-29 octobre 2026) — programme publié par DailySports (source unique), heure à confirmer.'
+const J4_NOTE = 'Ligue 1 LONACI 2026-2027, 4e journée (18-29 octobre 2026), programme publié par DailySports (source unique), heure à confirmer.'
 const LIGUE1_J4_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 ]
 
 // 5e journée : du vendredi 23 octobre au dimanche 1er novembre 2026 — programme
 // officiel de la Ligue de Football Professionnel (dates, heures, stades),
 // annoncé aussi par ami-sportif.com et DailySports. Susceptible de modifications.
-const J5_NOTE = 'Ligue 1 LONACI 2026-2027, 5e journée — programme officiel de la LFP (susceptible de modifications).'
+const J5_NOTE = 'Ligue 1 LONACI 2026-2027, 5e journée, programme officiel de la LFP (susceptible de modifications).'
 const LIGUE1_J5_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 ]
 
 // 6e journée : du vendredi 6 au dimanche 8 novembre 2026 — programme publié par
 // ami-sportif.com (30 octobre 2026).
-const J6_NOTE = 'Ligue 1 LONACI 2026-2027, 6e journée — programme publié par ami-sportif.com (30 octobre 2026), susceptible de modifications.'
+const J6_NOTE = 'Ligue 1 LONACI 2026-2027, 6e journée, programme publié par ami-sportif.com (30 octobre 2026), susceptible de modifications.'
 const LIGUE1_J6_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 ]
 
 // 8e journée : seule l'affiche Stade d'Abidjan – ASEC Mimosas est annoncée
 // (ami-sportif.com, 1er décembre 2026), date et heure non communiquées.
-const J8_NOTE = 'Ligue 1 LONACI 2026-2027, 8e journée (4-6 décembre 2026) — programme publié par ami-sportif.com (5 décembre 2026) et Footlive.'
+const J8_NOTE = 'Ligue 1 LONACI 2026-2027, 8e journée (4-6 décembre 2026), programme publié par ami-sportif.com (5 décembre 2026) et Footlive.'
 const LIGUE1_J8_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 ]
 
-const J9_NOTE = 'Ligue 1 LONACI 2026-2027, 9e journée (12-13 décembre 2026) — programme publié par Footlive (10 décembre 2026) et Supersport CI (12 décembre 2026, lieux et rencontre ISCA – CO Korhogo) ; susceptible de modifications.'
+const J9_NOTE = 'Ligue 1 LONACI 2026-2027, 9e journée (12-13 décembre 2026), programme publié par Footlive (10 décembre 2026) et Supersport CI (12 décembre 2026, lieux et rencontre ISCA – CO Korhogo) ; susceptible de modifications.'
 const LIGUE1_J9_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
-  { home: 'Bouaké FC', away: 'ES Agboville', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre a été reportée (Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026), qui la cite parmi « les deux rencontres reportées de cette 9e journée ») — nouvelle date non communiquée.` },
-  { home: 'US Tchologo', away: 'Zoman FC', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre a été reportée (Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026), qui la cite parmi « les deux rencontres reportées de cette 9e journée ») — nouvelle date non communiquée.` },
+  { home: 'Bouaké FC', away: 'ES Agboville', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre a été reportée (Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026), qui la cite parmi « les deux rencontres reportées de cette 9e journée »), nouvelle date non communiquée.` },
+  { home: 'US Tchologo', away: 'Zoman FC', postponed: true, note: `${J9_NOTE} Footlive a affiché 0-0 le 13 décembre, mais la rencontre a été reportée (Supersport CI (« Ligue 1 (Le point après la 9e journée) : Le trône bouge, le Stella s’installe », 16 décembre 2026), qui la cite parmi « les deux rencontres reportées de cette 9e journée »), nouvelle date non communiquée.` },
 ]
 
-const J10_NOTE = 'Ligue 1 LONACI 2026-2027, 10e journée (18-20 décembre 2026) — programme publié par Footlive (18 décembre 2026) ; ES Agboville – SOA à Ebimpé selon Supersport CI (« Ligue 1 (10e journée) : Agboville, la SOA veut marcher sur Ebimpé », 18 décembre 2026) ; Stella – Mouna, ISCA – OFC Adiaké, Stade d’Abidjan – AFAD et Yakro – Tchologo (16h) : lieux et horaires selon ami-sportif.com (« Ligue 1 Lonaci 2026 : le Stella Club veut conforter son fauteuil de leader lors de la 10e journée », 18 décembre 2026) ; susceptible de modifications.'
+const J10_NOTE = 'Ligue 1 LONACI 2026-2027, 10e journée (18-20 décembre 2026), programme publié par Footlive (18 décembre 2026) ; ES Agboville – SOA à Ebimpé selon Supersport CI (« Ligue 1 (10e journée) : Agboville, la SOA veut marcher sur Ebimpé », 18 décembre 2026) ; Stella – Mouna, ISCA – OFC Adiaké, Stade d’Abidjan – AFAD et Yakro – Tchologo (16h) : lieux et horaires selon ami-sportif.com (« Ligue 1 Lonaci 2026 : le Stella Club veut conforter son fauteuil de leader lors de la 10e journée », 18 décembre 2026) ; susceptible de modifications.'
 const LIGUE1_J10_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 ]
 
-const J11_NOTE = 'Ligue 1 LONACI 2026-2027, 11e journée (26-28 décembre 2026) — programme publié par Footlive (page de la Ligue 1 ivoirienne, 25 décembre 2026) ; stades non communiqués ; 8e affiche (ISCA Inova – Stade d’Abidjan, 27 décembre) apparue ensuite sur Footlive ; susceptible de modifications.'
+const J11_NOTE = 'Ligue 1 LONACI 2026-2027, 11e journée (26-28 décembre 2026), programme publié par Footlive (page de la Ligue 1 ivoirienne, 25 décembre 2026) ; stades non communiqués ; 8e affiche (ISCA Inova – Stade d’Abidjan, 27 décembre) apparue ensuite sur Footlive ; susceptible de modifications.'
 const LIGUE1_J11_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = []
 
-const J12_NOTE = 'Ligue 1 LONACI 2026-2027, 12e journée (2-5 janvier 2027) — programme publié par Mondialsport (« Ligue LONACI (12è J) : Zoman défie l’ASEC, Bouaké reçoit Yamoussoukro, l’AFAD rencontre SOL, duel de mal classés entre Korhogo et Adiaké », 31 décembre 2026 ; l’article écrit « janvier 2026 », mais les jours de la semaine sont ceux de 2027) ; source unique, susceptible de modifications.'
+const J12_NOTE = 'Ligue 1 LONACI 2026-2027, 12e journée (2-5 janvier 2027), programme publié par Mondialsport (« Ligue LONACI (12è J) : Zoman défie l’ASEC, Bouaké reçoit Yamoussoukro, l’AFAD rencontre SOL, duel de mal classés entre Korhogo et Adiaké », 31 décembre 2026 ; l’article écrit « janvier 2026 », mais les jours de la semaine sont ceux de 2027) ; source unique, susceptible de modifications.'
 // FC San Pedro et le Stade d’Abidjan ne figurent pas dans ce programme.
 const LIGUE1_J12_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
   { home: 'ISCA Inova', away: 'FC Mouna', date: '2027-01-02', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J12_NOTE },
@@ -7477,7 +7477,7 @@ export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
 // ivoirienne (ami-sportif.com, 2 octobre 2026) ; les autres matchs de la
 // journée seront ajoutés dès la publication du programme complet.
 // ---------------------------------------------------------------------------
-const L2_J1_NOTE = 'Ligue 2 2026-2027, 1re journée (4-8 octobre 2026) — programme publié par la presse ivoirienne (ami-sportif.com).'
+const L2_J1_NOTE = 'Ligue 2 2026-2027, 1re journée (4-8 octobre 2026), programme publié par la presse ivoirienne (ami-sportif.com).'
 const LIGUE2_J1: { home: string; away: string; date?: string; time?: string; venue?: string; detail?: string; postponed?: boolean }[] = [
   // Poule A
   // Poule B
@@ -7485,7 +7485,7 @@ const LIGUE2_J1: { home: string; away: string; date?: string; time?: string; ven
 
 // 2e journée (9-13 octobre 2026) — programme publié par ami-sportif.com
 // (9 octobre 2026) ; les autres affiches seront ajoutées dès leur publication.
-const L2_J2_NOTE = 'Ligue 2 2026-2027, 2e journée (9-13 octobre 2026) — programme publié par ami-sportif.com (source unique).'
+const L2_J2_NOTE = 'Ligue 2 2026-2027, 2e journée (9-13 octobre 2026), programme publié par ami-sportif.com (source unique).'
 const LIGUE2_J2: typeof LIGUE2_J1 = [
   // Poule A
   // Poule B
@@ -7494,49 +7494,49 @@ const LIGUE2_J2: typeof LIGUE2_J1 = [
 // 3e journée — seule l'affiche Africa Sports – SC Gagnoa est annoncée à ce jour
 // (L'Infodrome, 13 octobre 2026 ; Supersport CI, 16 octobre 2026) ; les autres
 // rencontres seront ajoutées dès la publication du programme complet.
-const L2_J3_NOTE = 'Ligue 2 2026-2027, 3e journée — affiche annoncée par L’Infodrome et Supersport CI (programme complet non publié), heure à confirmer.'
+const L2_J3_NOTE = 'Ligue 2 2026-2027, 3e journée, affiche annoncée par L’Infodrome et Supersport CI (programme complet non publié), heure à confirmer.'
 const LIGUE2_J3: typeof LIGUE2_J1 = [
 ]
-const L2_J5_NOTE = 'Ligue 2 2026-2027, 5e journée — programme publié par ami-sportif.com (30 octobre 2026) ; score non encore publié.'
+const L2_J5_NOTE = 'Ligue 2 2026-2027, 5e journée, programme publié par ami-sportif.com (30 octobre 2026) ; score non encore publié.'
 const LIGUE2_J5: typeof LIGUE2_J1 = [
 ]
-const L2_J6_NOTE = 'Ligue 2 2026-2027, 6e journée (6-18 novembre 2026) — programme officiel de la LFP (susceptible de modifications) ; score non encore publié.'
+const L2_J6_NOTE = 'Ligue 2 2026-2027, 6e journée (6-18 novembre 2026), programme officiel de la LFP (susceptible de modifications) ; score non encore publié.'
 const LIGUE2_J6: typeof LIGUE2_J1 = [
   // Poule A
   // Poule B
 ]
-const L2_J4_NOTE = 'Ligue 2 2026-2027, 4e journée — programme publié par ami-sportif.com (26 octobre 2026) ; score non encore publié.'
+const L2_J4_NOTE = 'Ligue 2 2026-2027, 4e journée, programme publié par ami-sportif.com (26 octobre 2026) ; score non encore publié.'
 const LIGUE2_J4: typeof LIGUE2_J1 = [
 ]
 
-const L2_J8_NOTE = 'Ligue 2 2026-2027, 8e journée (21-23 novembre 2026) — programme officiel de la LFP (susceptible de modifications) ; score non encore publié.'
+const L2_J8_NOTE = 'Ligue 2 2026-2027, 8e journée (21-23 novembre 2026), programme officiel de la LFP (susceptible de modifications) ; score non encore publié.'
 const LIGUE2_J8: typeof LIGUE2_J1 = [
   // Poule A
   // Poule B
 ]
-const L2_J9_NOTE = 'Ligue 2 2026-2027, 9e journée (27-30 novembre 2026) — programme publié par ami-sportif.com (27 novembre 2026) ; score non encore publié.'
+const L2_J9_NOTE = 'Ligue 2 2026-2027, 9e journée (27-30 novembre 2026), programme publié par ami-sportif.com (27 novembre 2026) ; score non encore publié.'
 const LIGUE2_J9: typeof LIGUE2_J1 = [
   // Poule A
   // Poule B
-  { home: 'Atlantis FC', away: 'JAC Zuénoula', postponed: true, venue: 'Stade Charles Konan Banny, Yamoussoukro', detail: 'Poule B. La délégation d’Atlantis FC a été victime d’un grave accident de la route près de Toumodi en se rendant à ce match (deux joueurs, Soumahoro Abdoul Kader et Diabaté Ali, décédés — Supersport CI, ami-sportif.com) : match reporté (Mondialsport, 1er décembre 2026).' },
+  { home: 'Atlantis FC', away: 'JAC Zuénoula', postponed: true, venue: 'Stade Charles Konan Banny, Yamoussoukro', detail: 'Poule B. La délégation d’Atlantis FC a été victime d’un grave accident de la route près de Toumodi en se rendant à ce match (deux joueurs, Soumahoro Abdoul Kader et Diabaté Ali, décédés, selon Supersport CI, ami-sportif.com) : match reporté (Mondialsport, 1er décembre 2026).' },
 ]
 
-const L2_J10_NOTE = 'Ligue 2 2026-2027, 10e journée — affiche annoncée par Supersport CI (« Ligue 2 (10e journée) : Africa Sports – OSA, ce sera chaud bouillant au Champroux », 5 décembre 2026) ; date et heure non communiquées, programme complet non publié.'
+const L2_J10_NOTE = 'Ligue 2 2026-2027, 10e journée, affiche annoncée par Supersport CI (« Ligue 2 (10e journée) : Africa Sports – OSA, ce sera chaud bouillant au Champroux », 5 décembre 2026) ; date et heure non communiquées, programme complet non publié.'
 const LIGUE2_J10: typeof LIGUE2_J1 = [
   { home: 'RFC Aboisso', away: 'Atlantis FC', postponed: true, detail: 'Poule B. Match reporté (Mondialsport, 2 décembre 2026).' },
 ]
 
-const L2_J11_NOTE = 'Ligue 2 2026-2027, 11e journée (11-14 décembre 2026) — programme publié par ami-sportif.com (11 décembre 2026) ; Atlantis FC – 2 Plateaux FC reporté à une date ultérieure.'
+const L2_J11_NOTE = 'Ligue 2 2026-2027, 11e journée (11-14 décembre 2026), programme publié par ami-sportif.com (11 décembre 2026) ; Atlantis FC – 2 Plateaux FC reporté à une date ultérieure.'
 const LIGUE2_J11: typeof LIGUE2_J1 = [
   { home: 'Atlantis FC', away: '2 Plateaux FC', postponed: true, detail: 'Poule B. Match reporté à une date ultérieure (ami-sportif.com, 11 décembre 2026).' },
 ]
 
-const L2_J12_NOTE = 'Ligue 2 2026-2027, 12e et avant-dernière journée de la phase aller (week-end du 19-20 décembre 2026) — affiches annoncées par Supersport CI (« Ligue 2 (12e journée) : Don Koff – Africa : ce sera chaud au pied de la Basilique », 19 décembre 2026) ; heure non communiquée, programme complet non publié.'
+const L2_J12_NOTE = 'Ligue 2 2026-2027, 12e et avant-dernière journée de la phase aller (week-end du 19-20 décembre 2026), affiches annoncées par Supersport CI (« Ligue 2 (12e journée) : Don Koff – Africa : ce sera chaud au pied de la Basilique », 19 décembre 2026) ; heure non communiquée, programme complet non publié.'
 const LIGUE2_J12: typeof LIGUE2_J1 = [
   { home: 'Atlantis FC', away: 'Agir FC', postponed: true, detail: 'Poule B. Match reporté (Mondialsport, 16 décembre 2026).' },
 ]
 
-const L2_J13_NOTE = 'Ligue 2 2026-2027, 13e et dernière journée de la phase aller (26-29 décembre 2026) — programme publié par Mondialsport (23 décembre 2026) ; score non encore publié.'
+const L2_J13_NOTE = 'Ligue 2 2026-2027, 13e et dernière journée de la phase aller (26-29 décembre 2026), programme publié par Mondialsport (23 décembre 2026) ; score non encore publié.'
 const LIGUE2_J13: typeof LIGUE2_J1 = [
   { home: 'Issia Wazy', away: 'Atlantis FC', postponed: true, venue: 'Stade Charles Konan Banny, Yamoussoukro', detail: 'Poule B. Match reporté.' },
 ]
@@ -7569,7 +7569,7 @@ export const realLigue2UpcomingFixtures: RealLeagueFixture[] = [
 
 // Championnat National Amateur (D3) — seul match des neuf premières journées encore à jouer.
 const D3_REPORTS: (typeof LIGUE2_J1[number] & { matchday: number; base: string })[] = [
-  { home: 'Satellite FC', away: 'ASPEA', date: '2026-12-31', time: '15:00', venue: '', detail: 'Poule B.', matchday: 1, base: 'Division 3 2026-2027, match en retard de la 1re journée — programme publié par Pulse Livescore et LVScore ; stade non communiqué.' },
+  { home: 'Satellite FC', away: 'ASPEA', date: '2026-12-31', time: '15:00', venue: '', detail: 'Poule B.', matchday: 1, base: 'Division 3 2026-2027, match en retard de la 1re journée, programme publié par Pulse Livescore et LVScore ; stade non communiqué.' },
 ]
 export const realD3UpcomingFixtures: RealLeagueFixture[] = [
   ...D3_REPORTS,
@@ -7642,7 +7642,7 @@ for (const [slug, sheet] of Object.entries(OFFICIAL_MATCH_SHEETS)) {
     const coach = sheet[side].coach
     const club = getClubByName(clubName)
     if (!coach || !club) continue
-    const c = upsertPerson(coaches, coach, (name, id, s) => ({ id: `coach-${id}`, slug: s, name, clubId: club.id, nationalTeamId: null, bio: `Entraîneur de ${club.name}, inscrit sur les feuilles de match officielles de la LFP (saison 2026-2027).` }), { ...base, role: `Entraîneur — ${club.name}` })
+    const c = upsertPerson(coaches, coach, (name, id, s) => ({ id: `coach-${id}`, slug: s, name, clubId: club.id, nationalTeamId: null, bio: `Entraîneur de ${club.name}, inscrit sur les feuilles de match officielles de la LFP (saison 2026-2027).` }), { ...base, role: `Entraîneur, ${club.name}` })
     c.clubId = club.id
   }
   const o = sheet.officials
@@ -7982,44 +7982,44 @@ export const internationalFixtures: InternationalFixture[] = [
   // Éléphants U23 — éliminatoires CAN U23 2027 (qualificative pour les JO 2028), 2e tour face au Kenya,
   // vainqueur de la Tanzanie au 1er tour. Sources : convocation du Kenya relayée par la presse kényane,
   // BetExplorer, L'Infodrome (fenêtre du 9 au 17 novembre 2026), Africa Soccer (stage des U23 ivoiriens).
-  { id: 'ntu23-kenya-aller', teamId: 'nt-u23', opponent: 'Kenya', competition: 'Éliminatoires CAN U23 2027 — 2e tour (aller)', date: '2026-11-11T13:00:00Z', venue: 'Nyayo National Stadium, Nairobi', timeConfirmed: true, home: false, source: 'Date et heure selon la convocation du Kenya (15 h heure de Nairobi). Défaite 2-1 rapportée par Foot Africa, Koaci, Bénin Web TV, Flashscore et la presse kényane (Standard, Citizen) : Henry Omollo ouvre le score pour le Kenya, égalisation ivoirienne d’Oumar Konaté, but de la victoire d’Andreas Odhiambo à la 83e ; capitaine Christ Tapé expulsé.', result: { civ: 1, opp: 2, scorers: 'Oumar Konaté', confirmed: true } },
-  { id: 'ntu23-kenya-retour', teamId: 'nt-u23', opponent: 'Kenya', competition: 'Éliminatoires CAN U23 2027 — 2e tour (retour)', date: '2026-11-17T19:00:00Z', stadiumId: 'st-fhb', timeConfirmed: true, home: true, source: 'Retour le mardi 17 novembre 2026 à 19 h GMT au stade Félix Houphouët-Boigny (Foot Africa, Bénin Web TV). Victoire 2-0 et qualification pour le dernier tour publiées par ami-sportif.com et nouvelle-afrique.net (18 novembre 2026) ; buteurs cités : Souleymane Fofana (16e) et Oumar Konaté (70e).', result: { civ: 2, opp: 0, scorers: 'Souleymane Fofana (16e), Oumar Konaté (70e)', confirmed: true } },
+  { id: 'ntu23-kenya-aller', teamId: 'nt-u23', opponent: 'Kenya', competition: 'Éliminatoires CAN U23 2027, 2e tour (aller)', date: '2026-11-11T13:00:00Z', venue: 'Nyayo National Stadium, Nairobi', timeConfirmed: true, home: false, source: 'Date et heure selon la convocation du Kenya (15 h heure de Nairobi). Défaite 2-1 rapportée par Foot Africa, Koaci, Bénin Web TV, Flashscore et la presse kényane (Standard, Citizen) : Henry Omollo ouvre le score pour le Kenya, égalisation ivoirienne d’Oumar Konaté, but de la victoire d’Andreas Odhiambo à la 83e ; capitaine Christ Tapé expulsé.', result: { civ: 1, opp: 2, scorers: 'Oumar Konaté', confirmed: true } },
+  { id: 'ntu23-kenya-retour', teamId: 'nt-u23', opponent: 'Kenya', competition: 'Éliminatoires CAN U23 2027, 2e tour (retour)', date: '2026-11-17T19:00:00Z', stadiumId: 'st-fhb', timeConfirmed: true, home: true, source: 'Retour le mardi 17 novembre 2026 à 19 h GMT au stade Félix Houphouët-Boigny (Foot Africa, Bénin Web TV). Victoire 2-0 et qualification pour le dernier tour publiées par ami-sportif.com et nouvelle-afrique.net (18 novembre 2026) ; buteurs cités : Souleymane Fofana (16e) et Oumar Konaté (70e).', result: { civ: 2, opp: 0, scorers: 'Souleymane Fofana (16e), Oumar Konaté (70e)', confirmed: true } },
   // Éléphants U20 — tournoi UFOA-B U20 2026 à Yamoussoukro, qualificatif pour la CAN U20 2027 (non qualifiés).
   // Sources : ami-sportif.com, DailySports, Foot Africa, L'Infodrome, Sport-Ivoire, RSSSF.
-  { id: 'ntu20-benin-groupe', teamId: 'nt-u20', opponent: 'Bénin', competition: 'Tournoi UFOA-B U20 2026 — groupe A', date: '2026-07-26T16:00:00Z', stadiumId: 'st-ckb', timeConfirmed: false, home: true, source: 'Foot Africa, DailySports, RSSSF : victoire 5-0 en ouverture, le dimanche du lancement du tournoi (26 juillet 2026) ; heure non communiquée.', result: { civ: 5, opp: 0, scorers: 'Elove Koutouan (2), Saehet Roma, Prince Zagadou, Namory Keïta', confirmed: true } },
-  { id: 'ntu20-niger-groupe', teamId: 'nt-u20', opponent: 'Niger', competition: 'Tournoi UFOA-B U20 2026 — groupe A', date: '2026-08-01T16:00:00Z', venue: 'Stade du Lycée scientifique, Yamoussoukro', timeConfirmed: false, home: true, source: 'ami-sportif.com (programme), DailySports et RSSSF (score) ; la Côte d’Ivoire termine 1re du groupe A avec 6 points après un 5-0 contre le Bénin.', result: { civ: 2, opp: 0, scorers: 'Laurent Adjé (56e), Namory Keïta (90+5e)', confirmed: true } },
-  { id: 'ntu20-nigeria-demi', teamId: 'nt-u20', opponent: 'Nigeria', competition: 'Tournoi UFOA-B U20 2026 — demi-finale', date: '2026-08-05T16:00:00Z', venue: 'Yamoussoukro', timeConfirmed: false, home: true, source: 'L’Infodrome, Sport-Ivoire : 2-2 après prolongation, élimination aux tirs au but (3-4) ; les Éléphanteaux manquent la CAN U20 2027.', result: { civ: 2, opp: 2, scorers: 'Namory Keïta (17e) ; défaite aux tirs au but 3-4', confirmed: true } },
-  { id: 'ntu20-niger-3e-place', teamId: 'nt-u20', opponent: 'Niger', competition: 'Tournoi UFOA-B U20 2026 — match pour la 3e place', date: '2026-08-09T16:00:00Z', venue: 'Yamoussoukro', timeConfirmed: false, home: true, source: 'ACO News, Sport-Ivoire : 0-0, défaite aux tirs au but (3-4).', result: { civ: 0, opp: 0, scorers: 'Défaite aux tirs au but 3-4', confirmed: true } },
+  { id: 'ntu20-benin-groupe', teamId: 'nt-u20', opponent: 'Bénin', competition: 'Tournoi UFOA-B U20 2026, groupe A', date: '2026-07-26T16:00:00Z', stadiumId: 'st-ckb', timeConfirmed: false, home: true, source: 'Foot Africa, DailySports, RSSSF : victoire 5-0 en ouverture, le dimanche du lancement du tournoi (26 juillet 2026) ; heure non communiquée.', result: { civ: 5, opp: 0, scorers: 'Elove Koutouan (2), Saehet Roma, Prince Zagadou, Namory Keïta', confirmed: true } },
+  { id: 'ntu20-niger-groupe', teamId: 'nt-u20', opponent: 'Niger', competition: 'Tournoi UFOA-B U20 2026, groupe A', date: '2026-08-01T16:00:00Z', venue: 'Stade du Lycée scientifique, Yamoussoukro', timeConfirmed: false, home: true, source: 'ami-sportif.com (programme), DailySports et RSSSF (score) ; la Côte d’Ivoire termine 1re du groupe A avec 6 points après un 5-0 contre le Bénin.', result: { civ: 2, opp: 0, scorers: 'Laurent Adjé (56e), Namory Keïta (90+5e)', confirmed: true } },
+  { id: 'ntu20-nigeria-demi', teamId: 'nt-u20', opponent: 'Nigeria', competition: 'Tournoi UFOA-B U20 2026, demi-finale', date: '2026-08-05T16:00:00Z', venue: 'Yamoussoukro', timeConfirmed: false, home: true, source: 'L’Infodrome, Sport-Ivoire : 2-2 après prolongation, élimination aux tirs au but (3-4) ; les Éléphanteaux manquent la CAN U20 2027.', result: { civ: 2, opp: 2, scorers: 'Namory Keïta (17e) ; défaite aux tirs au but 3-4', confirmed: true } },
+  { id: 'ntu20-niger-3e-place', teamId: 'nt-u20', opponent: 'Niger', competition: 'Tournoi UFOA-B U20 2026, match pour la 3e place', date: '2026-08-09T16:00:00Z', venue: 'Yamoussoukro', timeConfirmed: false, home: true, source: 'ACO News, Sport-Ivoire : 0-0, défaite aux tirs au but (3-4).', result: { civ: 0, opp: 0, scorers: 'Défaite aux tirs au but 3-4', confirmed: true } },
   // Éléphants U17 — tournoi UFOA-B U17 2026 à Ouagadougou, qualificatif pour la CAN U17 2027 (qualifiés).
   // Sources : Supersport CI, ami-sportif.com, Foot Africa, DailySports, Africa Top Sports.
   // Éléphants U17 — Coupe du monde U17 2026 au Qatar (19 novembre - 13 décembre 2026), groupe E
   // avec l'Ouzbékistan, l'Italie et la Jamaïque (tirage relayé par Kun.uz et Foot Africa).
-  { id: 'ntu17-mondial-ouzbekistan', teamId: 'nt-u17', opponent: 'Ouzbékistan', competition: 'Coupe du monde U17 2026 — groupe E', date: '2026-11-20T16:00:00Z', venue: 'Aspire Zone, Doha (Qatar)', timeConfirmed: false, home: false, source: 'Date et heure selon Foot Africa (avant-match ; une autre source annonçait le 19 novembre). Victoire 2-1 : Afrik-Foot, ESPN et Fox Sports.', result: { civ: 2, opp: 1, confirmed: true } },
-  { id: 'ntu17-mondial-italie', teamId: 'nt-u17', opponent: 'Italie', competition: 'Coupe du monde U17 2026 — groupe E', date: '2026-11-23T16:00:00Z', venue: 'Doha (Qatar)', timeConfirmed: false, home: false, source: 'Défaite 2-1 (ami-sportif.com, Afrik-Foot) lors de la 2e journée ; date déduite du calendrier du groupe (entre le 20 et le 26 novembre), heure non communiquée.', result: { civ: 1, opp: 2, confirmed: true } },
-  { id: 'ntu17-mondial-jamaique', teamId: 'nt-u17', opponent: 'Jamaïque', competition: 'Coupe du monde U17 2026 — groupe E', date: '2026-11-26T16:00:00Z', venue: 'Doha (Qatar)', timeConfirmed: false, home: true, source: 'Victoire 3-1 le jeudi 26 novembre (ami-sportif.com, Afrik-Foot) : doublé de Drebo Christ Koudougnon et but d’Abdoul Doumbia Rahmane ; 2e place du groupe E et qualification pour les 16es de finale. Heure non communiquée.', result: { civ: 3, opp: 1, scorers: 'Drebo Christ Koudougnon (2), Abdoul Doumbia Rahmane', confirmed: true } },
-  { id: 'ntu17-mondial-irlande-16e', teamId: 'nt-u17', opponent: 'Irlande', competition: 'Coupe du monde U17 2026 — 16es de finale', date: '2026-11-30T14:30:00Z', venue: 'Doha (Qatar)', timeConfirmed: true, home: false, source: 'Tirage des 16es de finale (ami-sportif.com, Sport-Ivoire, Africa Top Sports) ; lundi 30 novembre à 14 h 30 GMT selon Afrik-Foot. Nul 0-0 et élimination aux tirs au but (2-4) rapportés par Supersport CI et ami-sportif.com, malgré la domination ivoirienne.', result: { civ: 0, opp: 0, scorers: 'Défaite aux tirs au but 2-4 — élimination en 16es de finale', confirmed: true } },
-  { id: 'ntu17-niger-groupe', teamId: 'nt-u17', opponent: 'Niger', competition: 'Tournoi UFOA-B U17 2026 — groupe B', date: '2026-10-11T16:00:00Z', venue: 'Stade du 4-Août, Ouagadougou', timeConfirmed: true, home: false, source: 'Foot Africa (programme à 16 h GMT et compte rendu) : nul 1-1 en ouverture, la Côte d’Ivoire revenant au score ; date déduite (dimanche d’ouverture du tournoi, du 10 au 23 octobre 2026).', result: { civ: 1, opp: 1, scorers: 'Komi Christ', confirmed: true } },
-  { id: 'ntu17-nigeria-groupe', teamId: 'nt-u17', opponent: 'Nigeria', competition: 'Tournoi UFOA-B U17 2026 — groupe B', date: '2026-10-17T16:00:00Z', venue: 'Ouagadougou', timeConfirmed: false, home: false, source: 'Supersport CI et Mondialsport : nul 1-1, 2e place du groupe B derrière le Niger (après un 1-1 contre le Niger en ouverture).', result: { civ: 1, opp: 1, confirmed: true } },
-  { id: 'ntu17-ghana-demi', teamId: 'nt-u17', opponent: 'Ghana', competition: 'Tournoi UFOA-B U17 2026 — demi-finale', date: '2026-10-20T16:00:00Z', venue: 'Ouagadougou', timeConfirmed: true, home: false, source: 'Supersport CI (horaire), DailySports, Abidjan.net, Afrikmag : victoire 1-0 synonyme de qualification pour la CAN U17 2027 au Maroc (buteur cité Bamba, prénom variable selon les sources).', result: { civ: 1, opp: 0, scorers: 'Bamba (76e)', confirmed: true } },
-  { id: 'ntu17-niger-finale', teamId: 'nt-u17', opponent: 'Niger', competition: 'Tournoi UFOA-B U17 2026 — finale', date: '2026-10-23T19:30:00Z', venue: 'Stade du 4-Août, Ouagadougou', timeConfirmed: true, home: false, source: 'ami-sportif.com, Foot Africa, Africa Top Sports, 7info : 2-2, défaite aux tirs au but (1-3) ; troisième qualification consécutive pour la CAN U17.', result: { civ: 2, opp: 2, scorers: 'Yeboua Kouabenan (22e), Komi Christ ; défaite aux tirs au but 1-3', confirmed: true } },
+  { id: 'ntu17-mondial-ouzbekistan', teamId: 'nt-u17', opponent: 'Ouzbékistan', competition: 'Coupe du monde U17 2026, groupe E', date: '2026-11-20T16:00:00Z', venue: 'Aspire Zone, Doha (Qatar)', timeConfirmed: false, home: false, source: 'Date et heure selon Foot Africa (avant-match ; une autre source annonçait le 19 novembre). Victoire 2-1 : Afrik-Foot, ESPN et Fox Sports.', result: { civ: 2, opp: 1, confirmed: true } },
+  { id: 'ntu17-mondial-italie', teamId: 'nt-u17', opponent: 'Italie', competition: 'Coupe du monde U17 2026, groupe E', date: '2026-11-23T16:00:00Z', venue: 'Doha (Qatar)', timeConfirmed: false, home: false, source: 'Défaite 2-1 (ami-sportif.com, Afrik-Foot) lors de la 2e journée ; date déduite du calendrier du groupe (entre le 20 et le 26 novembre), heure non communiquée.', result: { civ: 1, opp: 2, confirmed: true } },
+  { id: 'ntu17-mondial-jamaique', teamId: 'nt-u17', opponent: 'Jamaïque', competition: 'Coupe du monde U17 2026, groupe E', date: '2026-11-26T16:00:00Z', venue: 'Doha (Qatar)', timeConfirmed: false, home: true, source: 'Victoire 3-1 le jeudi 26 novembre (ami-sportif.com, Afrik-Foot) : doublé de Drebo Christ Koudougnon et but d’Abdoul Doumbia Rahmane ; 2e place du groupe E et qualification pour les 16es de finale. Heure non communiquée.', result: { civ: 3, opp: 1, scorers: 'Drebo Christ Koudougnon (2), Abdoul Doumbia Rahmane', confirmed: true } },
+  { id: 'ntu17-mondial-irlande-16e', teamId: 'nt-u17', opponent: 'Irlande', competition: 'Coupe du monde U17 2026, 16es de finale', date: '2026-11-30T14:30:00Z', venue: 'Doha (Qatar)', timeConfirmed: true, home: false, source: 'Tirage des 16es de finale (ami-sportif.com, Sport-Ivoire, Africa Top Sports) ; lundi 30 novembre à 14 h 30 GMT selon Afrik-Foot. Nul 0-0 et élimination aux tirs au but (2-4) rapportés par Supersport CI et ami-sportif.com, malgré la domination ivoirienne.', result: { civ: 0, opp: 0, scorers: 'Défaite aux tirs au but 2-4, élimination en 16es de finale', confirmed: true } },
+  { id: 'ntu17-niger-groupe', teamId: 'nt-u17', opponent: 'Niger', competition: 'Tournoi UFOA-B U17 2026, groupe B', date: '2026-10-11T16:00:00Z', venue: 'Stade du 4-Août, Ouagadougou', timeConfirmed: true, home: false, source: 'Foot Africa (programme à 16 h GMT et compte rendu) : nul 1-1 en ouverture, la Côte d’Ivoire revenant au score ; date déduite (dimanche d’ouverture du tournoi, du 10 au 23 octobre 2026).', result: { civ: 1, opp: 1, scorers: 'Komi Christ', confirmed: true } },
+  { id: 'ntu17-nigeria-groupe', teamId: 'nt-u17', opponent: 'Nigeria', competition: 'Tournoi UFOA-B U17 2026, groupe B', date: '2026-10-17T16:00:00Z', venue: 'Ouagadougou', timeConfirmed: false, home: false, source: 'Supersport CI et Mondialsport : nul 1-1, 2e place du groupe B derrière le Niger (après un 1-1 contre le Niger en ouverture).', result: { civ: 1, opp: 1, confirmed: true } },
+  { id: 'ntu17-ghana-demi', teamId: 'nt-u17', opponent: 'Ghana', competition: 'Tournoi UFOA-B U17 2026, demi-finale', date: '2026-10-20T16:00:00Z', venue: 'Ouagadougou', timeConfirmed: true, home: false, source: 'Supersport CI (horaire), DailySports, Abidjan.net, Afrikmag : victoire 1-0 synonyme de qualification pour la CAN U17 2027 au Maroc (buteur cité Bamba, prénom variable selon les sources).', result: { civ: 1, opp: 0, scorers: 'Bamba (76e)', confirmed: true } },
+  { id: 'ntu17-niger-finale', teamId: 'nt-u17', opponent: 'Niger', competition: 'Tournoi UFOA-B U17 2026, finale', date: '2026-10-23T19:30:00Z', venue: 'Stade du 4-Août, Ouagadougou', timeConfirmed: true, home: false, source: 'ami-sportif.com, Foot Africa, Africa Top Sports, 7info : 2-2, défaite aux tirs au but (1-3) ; troisième qualification consécutive pour la CAN U17.', result: { civ: 2, opp: 2, scorers: 'Yeboua Kouabenan (22e), Komi Christ ; défaite aux tirs au but 1-3', confirmed: true } },
   // Éléphantes U17 — Coupe UFOA-B U17 filles 2026 à Yamoussoukro (poule unique de 6 après le retrait du Bénin ;
   // Nigeria vainqueur, Côte d'Ivoire 4e). Sources : SOSPORTS, Burkina24, Afrik.com, Mousso News.
-  { id: 'ntfu17-togo-ufoab', teamId: 'nt-elephantes-u17', opponent: 'Togo', competition: 'Coupe UFOA-B U17 filles 2026 — poule unique (match d’ouverture)', date: '2026-09-15T15:00:00Z', stadiumId: 'st-ckb', timeConfirmed: true, home: true, source: 'SOSPORTS, fédération togolaise : victoire 3-2, but décisif dans le temps additionnel.', result: { civ: 3, opp: 2, confirmed: true } },
-  { id: 'ntfu17-burkina-ufoab', teamId: 'nt-elephantes-u17', opponent: 'Burkina Faso', competition: 'Coupe UFOA-B U17 filles 2026 — poule unique', date: '2026-09-18T16:00:00Z', stadiumId: 'st-ckb', timeConfirmed: false, home: true, source: 'Burkina24, Africa Top Sports : défaite 1-0 (but de Fatim Alice Ouattara, 16e). Classement final : Nigeria, Ghana, Burkina Faso, Côte d’Ivoire 4e, Togo, Niger.', result: { civ: 0, opp: 1, confirmed: true } },
+  { id: 'ntfu17-togo-ufoab', teamId: 'nt-elephantes-u17', opponent: 'Togo', competition: 'Coupe UFOA-B U17 filles 2026, poule unique (match d’ouverture)', date: '2026-09-15T15:00:00Z', stadiumId: 'st-ckb', timeConfirmed: true, home: true, source: 'SOSPORTS, fédération togolaise : victoire 3-2, but décisif dans le temps additionnel.', result: { civ: 3, opp: 2, confirmed: true } },
+  { id: 'ntfu17-burkina-ufoab', teamId: 'nt-elephantes-u17', opponent: 'Burkina Faso', competition: 'Coupe UFOA-B U17 filles 2026, poule unique', date: '2026-09-18T16:00:00Z', stadiumId: 'st-ckb', timeConfirmed: false, home: true, source: 'Burkina24, Africa Top Sports : défaite 1-0 (but de Fatim Alice Ouattara, 16e). Classement final : Nigeria, Ghana, Burkina Faso, Côte d’Ivoire 4e, Togo, Niger.', result: { civ: 0, opp: 1, confirmed: true } },
   // Éléphantes U20 — éliminatoires Coupe du monde féminine U20 2026, dernier tour face au Bénin (éliminées).
   // Sources : ami-sportif.com, Supersport CI, DailySports, foot.tg.
-  { id: 'ntfu20-benin-aller', teamId: 'nt-elephantes-u20', opponent: 'Bénin', competition: 'Éliminatoires Coupe du monde féminine U20 2026 — dernier tour (aller)', date: '2026-05-02T17:00:00Z', stadiumId: 'st-ebimpe', timeConfirmed: true, home: true, source: 'ami-sportif.com, Supersport CI, Panafrica Football.', result: { civ: 1, opp: 1, scorers: 'N’Guessan Nadège (29e)', confirmed: true } },
-  { id: 'ntfu20-benin-retour', teamId: 'nt-elephantes-u20', opponent: 'Bénin', competition: 'Éliminatoires Coupe du monde féminine U20 2026 — dernier tour (retour)', date: '2026-05-10T15:00:00Z', venue: 'Stade de Kégué, Lomé', timeConfirmed: true, home: false, source: 'ami-sportif.com, DailySports, foot.tg : défaite 4-1, le Bénin se qualifie pour le Mondial en Pologne.', result: { civ: 1, opp: 4, scorers: 'Grâce N’Dri (52e)', confirmed: true } },
+  { id: 'ntfu20-benin-aller', teamId: 'nt-elephantes-u20', opponent: 'Bénin', competition: 'Éliminatoires Coupe du monde féminine U20 2026, dernier tour (aller)', date: '2026-05-02T17:00:00Z', stadiumId: 'st-ebimpe', timeConfirmed: true, home: true, source: 'ami-sportif.com, Supersport CI, Panafrica Football.', result: { civ: 1, opp: 1, scorers: 'N’Guessan Nadège (29e)', confirmed: true } },
+  { id: 'ntfu20-benin-retour', teamId: 'nt-elephantes-u20', opponent: 'Bénin', competition: 'Éliminatoires Coupe du monde féminine U20 2026, dernier tour (retour)', date: '2026-05-10T15:00:00Z', venue: 'Stade de Kégué, Lomé', timeConfirmed: true, home: false, source: 'ami-sportif.com, DailySports, foot.tg : défaite 4-1, le Bénin se qualifie pour le Mondial en Pologne.', result: { civ: 1, opp: 4, scorers: 'Grâce N’Dri (52e)', confirmed: true } },
   // Éléphantes U17 — éliminatoires Coupe du monde féminine U17 2026, 1er tour face à la Sierra Leone (éliminées).
   // Sources : ami-sportif.com (programme), Supersport CI (retour). Score de l'aller (match nul) non retrouvé.
-  { id: 'ntfu17-sierra-leone-retour', teamId: 'nt-elephantes-u17', opponent: 'Sierra Leone', competition: 'Éliminatoires Coupe du monde féminine U17 2026 — 1er tour (retour)', date: '2026-04-17T16:00:00Z', stadiumId: 'st-ckb', timeConfirmed: false, home: true, source: 'Supersport CI : ouverture du score d’Allison Kouamé, puis but de la victoire sierra-léonaise dans les arrêts de jeu ; l’aller, à Yamoussoukro le 11 avril, s’était soldé par un nul.', result: { civ: 1, opp: 2, scorers: 'Allison Kouamé', confirmed: true } },
+  { id: 'ntfu17-sierra-leone-retour', teamId: 'nt-elephantes-u17', opponent: 'Sierra Leone', competition: 'Éliminatoires Coupe du monde féminine U17 2026, 1er tour (retour)', date: '2026-04-17T16:00:00Z', stadiumId: 'st-ckb', timeConfirmed: false, home: true, source: 'Supersport CI : ouverture du score d’Allison Kouamé, puis but de la victoire sierra-léonaise dans les arrêts de jeu ; l’aller, à Yamoussoukro le 11 avril, s’était soldé par un nul.', result: { civ: 1, opp: 2, scorers: 'Allison Kouamé', confirmed: true } },
   // Éliminatoires JO 2028 (football féminin, zone CAF) — 2e tour face à la RD Congo.
   // Sources : radiookapi.net, allafrica.com, sport-ivoire.ci, ami-sportif.com (octobre 2026).
   { id: 'ntf-elephantes-senegal-amical-1', teamId: 'nt-elephantes', opponent: 'Sénégal', competition: 'Match amical (1re de trois confrontations)', date: '2026-11-27T19:00:00Z', stadiumId: 'st-ebimpe', timeConfirmed: false, home: true, source: 'Supersport CI (« Les Éléphants Dames réussissent leur entrée face au Sénégal (4-1) ») : vendredi 27 novembre 2026 à Ebimpé, première d’une série de trois rencontres amicales ; Sénégal : Nguénar Ndiaye. Score confirmé par dsports.sn ; heure non communiquée.', result: { civ: 4, opp: 1, scorers: 'Habibou Ouédraogo (6e), N’Sira Ouédraogo (51e, 81e), Ami Diallo (90+4e)', confirmed: true } },
   { id: 'ntf-elephantes-senegal-amical-2', teamId: 'nt-elephantes', opponent: 'Sénégal', competition: 'Match amical (2e de trois confrontations)', date: '2026-12-01T19:00:00Z', stadiumId: 'st-ebimpe', timeConfirmed: false, home: true, source: 'ami-sportif.com (« Côte d’Ivoire – Sénégal : les Éléphantes s’imposent encore grâce à Yapo Katchi », 2 décembre 2026) : victoire 1-0 le mardi 1er décembre à Ebimpé, but tardif de Yapo Katchi sur une action de Safi N’Sira Ouédraogo. Score confirmé par Supersport CI (« Amical : Les Éléphants Dames terminent en beauté ») ; heure non communiquée.', result: { civ: 1, opp: 0, scorers: 'Yapo Katchi (fin de match)', confirmed: true } },
   { id: 'ntf-elephantes-senegal-amical-3', teamId: 'nt-elephantes', opponent: 'Sénégal', competition: 'Match amical (3e de trois confrontations)', date: '2026-12-04T19:00:00Z', stadiumId: 'st-ebimpe', timeConfirmed: false, home: true, source: 'Supersport CI (« Amical : Les Éléphants Dames terminent en beauté ») : victoire 3-0 à Ebimpé, le vendredi 4 décembre selon dsports.sn, ami-sportif.com et Foot Mercato (Supersport CI écrit « jeudi ») ; but contre son camp de Diakité Ndeye (13e), Ouédraogo Habibou (27e), Yapo Aboa (32e). Bilan de la série : 3 victoires, 8 buts marqués, 1 encaissé, avant le 3e tour des éliminatoires des JO 2028 face au Cameroun. Score confirmé par dsports.sn ; heure non communiquée.', result: { civ: 3, opp: 0, scorers: 'Diakité Ndeye (c.s.c., 13e), Ouédraogo Habibou (27e), Yapo Aboa (32e)', confirmed: true } },
-  { id: 'ntf-elephantes-rdc-aller', teamId: 'nt-elephantes', opponent: 'RD Congo', competition: 'Éliminatoires JO 2028 — 2e tour (aller)', date: '2026-10-09T13:30:00Z', venue: 'Stade TP Mazembe, Lubumbashi', timeConfirmed: true, home: false, source: 'Radio Okapi, Foot Africa, Supersport CI, Sport-Ivoire, Africa Top Sports (9 octobre 2026)', result: { civ: 4, opp: 1, scorers: 'Grâce Sery (3e, 20e), Estelle Gnaly (49e), Karidja Fofana (53e) ; RD Congo : Anastasia Soulac (16e)' } },
-  { id: 'ntf-elephantes-rdc-retour', teamId: 'nt-elephantes', opponent: 'RD Congo', competition: 'Éliminatoires JO 2028 — 2e tour (retour)', date: '2026-10-13T19:00:00Z', stadiumId: 'st-fhb', timeConfirmed: true, home: true, source: 'Supersport CI, Foot Africa et DailySports (13 octobre 2026). Prochain tour : Cameroun, fenêtre FIFA du 23 février au 6 mars 2027.', result: { civ: 3, opp: 0, scorers: 'Safi Ouédraogo (18e), Nadja Meité (24e, sur penalty), 3e but dans le temps additionnel (Karidja Fofana selon Supersport CI, Grâce Séry selon Foot Africa) — qualification pour le 3e tour (7-1 sur l’ensemble des deux matchs)' } },
+  { id: 'ntf-elephantes-rdc-aller', teamId: 'nt-elephantes', opponent: 'RD Congo', competition: 'Éliminatoires JO 2028, 2e tour (aller)', date: '2026-10-09T13:30:00Z', venue: 'Stade TP Mazembe, Lubumbashi', timeConfirmed: true, home: false, source: 'Radio Okapi, Foot Africa, Supersport CI, Sport-Ivoire, Africa Top Sports (9 octobre 2026)', result: { civ: 4, opp: 1, scorers: 'Grâce Sery (3e, 20e), Estelle Gnaly (49e), Karidja Fofana (53e) ; RD Congo : Anastasia Soulac (16e)' } },
+  { id: 'ntf-elephantes-rdc-retour', teamId: 'nt-elephantes', opponent: 'RD Congo', competition: 'Éliminatoires JO 2028, 2e tour (retour)', date: '2026-10-13T19:00:00Z', stadiumId: 'st-fhb', timeConfirmed: true, home: true, source: 'Supersport CI, Foot Africa et DailySports (13 octobre 2026). Prochain tour : Cameroun, fenêtre FIFA du 23 février au 6 mars 2027.', result: { civ: 3, opp: 0, scorers: 'Safi Ouédraogo (18e), Nadja Meité (24e, sur penalty), 3e but dans le temps additionnel (Karidja Fofana selon Supersport CI, Grâce Séry selon Foot Africa), qualification pour le 3e tour (7-1 sur l’ensemble des deux matchs)' } },
 ]
 
 // ---------------------------------------------------------------------------
@@ -8448,7 +8448,7 @@ export interface RealFixture {
 
 export const elephantsFixtures: RealFixture[] = [
   {
-    slug: 'elephants-ghana-2026-09-24', opponent: 'Ghana', date: '2026-09-24', time: '19:00', venue: 'Stade de la Paix, Bouaké', competition: 'Éliminatoires CAN 2027 — Groupe C', home: true,
+    slug: 'elephants-ghana-2026-09-24', opponent: 'Ghana', date: '2026-09-24', time: '19:00', venue: 'Stade de la Paix, Bouaké', competition: 'Éliminatoires CAN 2027, groupe C', home: true,
     ticketCategories: [{ name: 'VIP', price: 25000, available: 400 }, { name: 'Tribune officielle', price: 15000, available: 2200 }, { name: 'Tribune populaire', price: 5000, available: 12000 }],
     result: {
       civScore: 2,
@@ -8483,11 +8483,11 @@ export const elephantsFixtures: RealFixture[] = [
         { player: 'Brandon Thomas-Asante', team: 'opponent', type: 'yellow' },
       ],
       referee: { name: 'Mustapha Ghorbal (Algérie)', assistants: ['Abbes Zerhouni', 'Gourani Mokrane'], fourthOfficial: 'Loutfi Bekouassa' },
-      source: 'Résultat réel confirmé par la presse ivoirienne et internationale (Al Jazeera, ESPN, Connectionivoirienne, L’Intelligent d’Abidjan) — victoire 2-0 pour les débuts d’Hervé Renard sur le banc des Éléphants.',
+      source: 'Résultat réel confirmé par la presse ivoirienne et internationale (Al Jazeera, ESPN, Connectionivoirienne, L’Intelligent d’Abidjan) : victoire 2-0 pour les débuts d’Hervé Renard sur le banc des Éléphants.',
     },
   },
   {
-    slug: 'elephants-somalie-2026-09-29', opponent: 'Somalie', date: '2026-09-29', time: '19:00', venue: 'Stade Félix Houphouët-Boigny, Abidjan', competition: 'Éliminatoires CAN 2027 — Groupe C', home: true,
+    slug: 'elephants-somalie-2026-09-29', opponent: 'Somalie', date: '2026-09-29', time: '19:00', venue: 'Stade Félix Houphouët-Boigny, Abidjan', competition: 'Éliminatoires CAN 2027, groupe C', home: true,
     ticketCategories: [{ name: 'VIP', price: 25000, available: 500 }, { name: 'Tribune officielle', price: 15000, available: 3000 }, { name: 'Tribune populaire', price: 5000, available: 15000 }],
     result: {
       civScore: 2,
@@ -8512,7 +8512,7 @@ export const elephantsFixtures: RealFixture[] = [
         { team: 'civ', playerIn: 'Patrick Zabi', minute: 65 },
         { team: 'civ', playerOut: 'Franck Kessié', playerIn: 'Yann Gboho', minute: 82 },
       ],
-      source: 'Résultat réel confirmé par la presse ivoirienne, africaine et internationale (Supersport CI, Abidjan.net, Foot Mercato, Africa Top Sports, AfricaSoccer, ESPN) — victoire 2-0 arrachée en fin de match, 0-0 à la pause ; la Côte d’Ivoire prend la tête du groupe C. Minutes des buts légèrement différentes selon les sources (Gboho entre la 87e et la 89e, Touré à 90+4 ou 90+5). Compositions : Afrique-sur7 et Africa Top Sports ; triple changement vers la 65e (Wahi, Pépé et Oulaï remplacés par Rayan Fofana, Patrick Zabi et Bazoumana Touré — seul le remplacement de Pépé par Touré est attribué précisément), Gboho entré à la place de Kessié (82e).',
+      source: 'Résultat réel confirmé par la presse ivoirienne, africaine et internationale (Supersport CI, Abidjan.net, Foot Mercato, Africa Top Sports, AfricaSoccer, ESPN) : victoire 2-0 arrachée en fin de match, 0-0 à la pause ; la Côte d’Ivoire prend la tête du groupe C. Minutes des buts légèrement différentes selon les sources (Gboho entre la 87e et la 89e, Touré à 90+4 ou 90+5). Compositions : Afrique-sur7 et Africa Top Sports ; triple changement vers la 65e (Wahi, Pépé et Oulaï remplacés par Rayan Fofana, Patrick Zabi et Bazoumana Touré, seul le remplacement de Pépé par Touré est attribué précisément), Gboho entré à la place de Kessié (82e).',
     },
   },
   { slug: 'elephants-cameroun-2026-10-03', opponent: 'Cameroun', date: '2026-10-03', time: '19:00', venue: 'Stade Alassane Ouattara, Ebimpé', competition: 'Match amical', home: true, ticketCategories: [{ name: 'VIP', price: 50000, available: 600 }, { name: 'Tribune centrale', price: 10000, available: 6000 }, { name: 'Tribune latérale', price: 5000, available: 18000 }, { name: 'Virages (populaire)', price: 2000, available: 30000 }],
@@ -8522,9 +8522,9 @@ export const elephantsFixtures: RealFixture[] = [
       events: [
         { minute: 46, type: 'goal', team: 'opponent', scorer: 'Bil Nsongo' },
       ],
-      source: 'Résultat réel confirmé par la presse ivoirienne, camerounaise et internationale (Foot Mercato, Connectionivoirienne, Africa Top Sports, Camfoot, Afrik-Foot, VAVEL, ESPN) — défaite 1-0 des Éléphants, alignés avec une équipe largement remaniée, à Ebimpé. 0-0 à la pause, but de Bil Nsongo dès la reprise (46e). Compositions et passeur décisif non retenus : les sources divergent ou ne donnent que des noms partiels.',
+      source: 'Résultat réel confirmé par la presse ivoirienne, camerounaise et internationale (Foot Mercato, Connectionivoirienne, Africa Top Sports, Camfoot, Afrik-Foot, VAVEL, ESPN) : défaite 1-0 des Éléphants, alignés avec une équipe largement remaniée, à Ebimpé. 0-0 à la pause, but de Bil Nsongo dès la reprise (46e). Compositions et passeur décisif non retenus : les sources divergent ou ne donnent que des noms partiels.',
     } },
-  { slug: 'elephants-gambie-2026-11-12', opponent: 'Gambie', date: '2026-11-12', time: '19:00', venue: 'Stade de la Paix, Bouaké', competition: 'Éliminatoires CAN 2027 — Groupe C', home: true, ticketCategories: [],
+  { slug: 'elephants-gambie-2026-11-12', opponent: 'Gambie', date: '2026-11-12', time: '19:00', venue: 'Stade de la Paix, Bouaké', competition: 'Éliminatoires CAN 2027, groupe C', home: true, ticketCategories: [],
     result: {
       civScore: 2,
       opponentScore: 1,
@@ -8533,9 +8533,9 @@ export const elephantsFixtures: RealFixture[] = [
         { minute: 24, type: 'goal', team: 'civ', scorer: 'Elye Wahi' },
         { minute: 38, type: 'goal', team: 'opponent', scorer: 'Musa Barrow' },
       ],
-      source: 'Résultat réel confirmé par l’AIP, Fratmat, Koaci, Foot Africa, Bénin Web TV et AfricaSoccer — victoire 2-1 au stade de la Paix de Bouaké, la Côte d’Ivoire prend seule la tête du groupe C (9 points après trois journées). Buts de Malick Yalcouyé (17e, passe de Nicolas Pépé) et d’Elye Wahi (24e, passe de Yan Diomandé, premier but en sélection), réduction du score de Musa Barrow (38e, passe d’Alagie Saine) selon l’AIP.',
+      source: 'Résultat réel confirmé par l’AIP, Fratmat, Koaci, Foot Africa, Bénin Web TV et AfricaSoccer : victoire 2-1 au stade de la Paix de Bouaké, la Côte d’Ivoire prend seule la tête du groupe C (9 points après trois journées). Buts de Malick Yalcouyé (17e, passe de Nicolas Pépé) et d’Elye Wahi (24e, passe de Yan Diomandé, premier but en sélection), réduction du score de Musa Barrow (38e, passe d’Alagie Saine) selon l’AIP.',
     } },
-  { slug: 'gambie-elephants-2026-11-17', opponent: 'Gambie', date: '2026-11-17', time: '16:00', venue: 'Independence Stadium, Bakau', competition: 'Éliminatoires CAN 2027 — Groupe C', home: false, ticketCategories: [],
+  { slug: 'gambie-elephants-2026-11-17', opponent: 'Gambie', date: '2026-11-17', time: '16:00', venue: 'Independence Stadium, Bakau', competition: 'Éliminatoires CAN 2027, groupe C', home: false, ticketCategories: [],
     result: {
       civScore: 2,
       opponentScore: 2,
@@ -8544,11 +8544,11 @@ export const elephantsFixtures: RealFixture[] = [
         { minute: 69, type: 'goal', team: 'opponent' },
         { minute: 90, stoppage: 7, type: 'goal', team: 'civ', scorer: 'Christ Inao Oulaï' },
       ],
-      source: 'Résultat réel confirmé par Le360, Koaci, Bénin Web TV, Africa Top Sports, DailySports et AfricaSoccer — nul 2-2 à Bakau : égalisation de Christ Inao Oulaï dans le temps additionnel (90+7 selon Koaci ; 90e, 90+8 selon d’autres sources). La Côte d’Ivoire reste en tête du groupe C avec 10 points, devant la Gambie (7). Ouverture du score de Luc Zogbé (13e) selon Bénin Web TV ; un but gambien à la 69e, l’autre but gambien (minute et buteurs) non communiqué dans les sources consultées.',
+      source: 'Résultat réel confirmé par Le360, Koaci, Bénin Web TV, Africa Top Sports, DailySports et AfricaSoccer : nul 2-2 à Bakau : égalisation de Christ Inao Oulaï dans le temps additionnel (90+7 selon Koaci ; 90e, 90+8 selon d’autres sources). La Côte d’Ivoire reste en tête du groupe C avec 10 points, devant la Gambie (7). Ouverture du score de Luc Zogbé (13e) selon Bénin Web TV ; un but gambien à la 69e, l’autre but gambien (minute et buteurs) non communiqué dans les sources consultées.',
     } },
 ]
 
-export const elephantsSourceNote = 'Sélection et calendrier réels, communiqués par la FIF et relayés par la presse ivoirienne et internationale (mondialsport.ci, connectionivoirienne.net, koaci.com, footmercato.net, abidjan.net, africatopsports.com, ami-sportif.com, foot-africa.com, pulse.ci, supersport.ci, africafootunited.com, panafricafootball.com) — liste du 5 novembre 2026 ; fenêtre de novembre : Côte d’Ivoire – Gambie 2-1 le 12 novembre (Bouaké), Gambie – Côte d’Ivoire 2-2 le 17 novembre (Bakau) ; la Côte d’Ivoire mène le groupe C avec 10 points. La Somalie, sans stade homologué, se déplace à Abidjan pour son match à domicile.'
+export const elephantsSourceNote = 'Sélection et calendrier réels, communiqués par la FIF et relayés par la presse ivoirienne et internationale (mondialsport.ci, connectionivoirienne.net, koaci.com, footmercato.net, abidjan.net, africatopsports.com, ami-sportif.com, foot-africa.com, pulse.ci, supersport.ci, africafootunited.com, panafricafootball.com), liste du 5 novembre 2026 ; fenêtre de novembre : Côte d’Ivoire – Gambie 2-1 le 12 novembre (Bouaké), Gambie – Côte d’Ivoire 2-2 le 17 novembre (Bakau) ; la Côte d’Ivoire mène le groupe C avec 10 points. La Somalie, sans stade homologué, se déplace à Abidjan pour son match à domicile.'
 
 // Les statistiques en sélection d'ELEPHANTS_REAL_STATS ont été relevées
 // avant cette fenêtre : chaque match joué depuis (composition de départ +
@@ -8583,14 +8583,14 @@ export function getElephantsFixture(slug: string) {
 // Fenêtre de novembre 2026 jouée (Gambie, 2-1 puis 2-2) ; prochaine fenêtre non encore annoncée.
 export const elephantsNextWindow: { opponent: string; competition: string; period: string; source: string } | null = {
   opponent: 'Ghana',
-  competition: 'Éliminatoires CAN 2027 — Groupe C, 5e journée, puis Somalie le 28 mars (6e journée)',
+  competition: 'Éliminatoires CAN 2027, groupe C, 5e journée, puis Somalie le 28 mars (6e journée)',
   period: '24 mars 2027',
   source: 'AIP (« Eliminatoires CAN 2027 : les Eléphants en bonne position avant les deux dernières journées », 19 novembre 2026) : la Côte d’Ivoire, leader du groupe C (10 points), affrontera le Ghana le 24 mars 2027 puis la Somalie le 28 mars ; dernières journées du 22 au 30 mars 2027. Stades et horaires non encore communiqués.',
 }
 
 /** Prochaine échéance annoncée par sélection, quand le match n'a pas encore de date. */
 export const nationalTeamNextWindow: Record<string, string> = {
-  'nt-elephantes': 'Cameroun — Éliminatoires JO 2028, 3e tour (fenêtre FIFA du 23 février au 6 mars 2027)',
+  'nt-elephantes': 'Cameroun : Éliminatoires JO 2028, 3e tour (fenêtre FIFA du 23 février au 6 mars 2027)',
 }
 
 export function nextElephantsFixture(): RealFixture | undefined {
@@ -8640,10 +8640,10 @@ function leagueRoundArticles(competitionId: string, label: string, category: str
     const pending = list.filter((m) => m.scoreConfirmed === false).length
     const lines = list.map((m) => {
       const scorers = m.events.filter((e) => e.type === 'goal' && e.player).map((e) => `${e.player}${e.minute ? ` (${e.minute}e)` : ''}`)
-      return `${m.homeClub} ${m.homeScore}-${m.awayScore} ${m.awayClub}${m.scoreConfirmed === false ? ' (score à confirmer)' : ''}${scorers.length ? ` — buts : ${scorers.join(', ')}` : ''}.`
+      return `${m.homeClub} ${m.homeScore}-${m.awayScore} ${m.awayClub}${m.scoreConfirmed === false ? ' (score à confirmer)' : ''}${scorers.length ? `, buts : ${scorers.join(', ')}` : ''}.`
     })
     const goals = list.reduce((t, m) => t + m.homeScore + m.awayScore, 0)
-    const title = `${label} — ${ordinal(day)} journée : ${list.length} résultat${list.length > 1 ? 's' : ''}, ${goals} but${goals > 1 ? 's' : ''}`
+    const title = `${label}, ${ordinal(day)} journée : ${list.length} résultat${list.length > 1 ? 's' : ''}, ${goals} but${goals > 1 ? 's' : ''}`
     return {
       id: `auto-${competitionId}-j${day}`,
       slug: `${slugify(label)}-${day}e-journee-resultats`,
@@ -8676,7 +8676,7 @@ function elephantsArticles(): Article[] {
       slug: `${f.slug}-compte-rendu`,
       title: `Éléphants : ${verdict} ${r.civScore}-${r.opponentScore} face ${/^[AEIOUÉ]/i.test(f.opponent) ? 'à l’' : 'au '}${f.opponent}`.replace('au Somalie', 'à la Somalie').replace('au Gambie', 'à la Gambie'),
       category: 'Éléphants',
-      excerpt: `${f.competition} — ${frDate(f.date)}, ${f.venue} : Côte d’Ivoire ${r.civScore}-${r.opponentScore} ${f.opponent}.`,
+      excerpt: `${f.competition}, ${frDate(f.date)}, ${f.venue} : Côte d’Ivoire ${r.civScore}-${r.opponentScore} ${f.opponent}.`,
       body: [
         `${f.competition}. Le ${frDate(f.date)} au ${f.venue}, la Côte d’Ivoire et ${f.opponent === 'Cameroun' || f.opponent === 'Ghana' ? 'le' : 'la'} ${f.opponent} se sont quittés sur le score de ${r.civScore}-${r.opponentScore}.`,
         civGoals.length ? `Buts ivoiriens : ${civGoals.join(', ')}.` : 'Aucun but ivoirien.',
@@ -8686,7 +8686,7 @@ function elephantsArticles(): Article[] {
       author: 'Rédaction FIF Digital',
       date: `${f.date}T22:00:00Z`,
       image: '',
-      tags: ['Éléphants', f.competition.split(' — ')[0], f.opponent],
+      tags: ['Éléphants', f.competition.split(', ')[0], f.opponent],
     }
   })
 }
@@ -8700,7 +8700,7 @@ function otherSelectionArticles(): Article[] {
       slug: `${f.id.replace(/^ntf-/, '')}-resultat`,
       title: `${team?.name ?? 'Sélection'} : Côte d’Ivoire ${r.civ}-${r.opp} ${f.opponent}${r.confirmed === false ? ' (score à confirmer)' : ''}`,
       category: team?.gender === 'F' ? 'Éléphantes' : 'Jeunes',
-      excerpt: `${f.competition} — ${frDate(f.date)} : Côte d’Ivoire ${r.civ}-${r.opp} ${f.opponent}.`,
+      excerpt: `${f.competition}, ${frDate(f.date)} : Côte d’Ivoire ${r.civ}-${r.opp} ${f.opponent}.`,
       body: [
         `${f.competition}, le ${frDate(f.date)}${f.venue ? ` (${f.venue})` : f.home ? ' (à domicile)' : ''} : Côte d’Ivoire ${r.civ}-${r.opp} ${f.opponent}.`,
         ...(r.scorers ? [`Buteuses et buteurs : ${r.scorers}.`] : []),
@@ -8709,7 +8709,7 @@ function otherSelectionArticles(): Article[] {
       author: 'Rédaction FIF Digital',
       date: f.date,
       image: '',
-      tags: [team?.name ?? 'Sélection', f.competition.split(' — ')[0], f.opponent],
+      tags: [team?.name ?? 'Sélection', f.competition.split(', ')[0], f.opponent],
     }
   })
 }
@@ -8793,15 +8793,15 @@ const generatedProducts: Product[] = Array.from({ length: 24 }, (_, i) => {
 const SHOE_SIZES = ['38', '39', '40', '41', '42', '43', '44', '45']
 const SHIRT_SIZES = ['S', 'M', 'L', 'XL', 'XXL']
 const realProducts: Product[] = ([
-  { slug: 'maillot-domicile-2-etoiles', name: 'Maillot Éléphants Domicile — édition 2 étoiles', category: 'Maillots', price: 45000, colors: ['Orange'], badge: 'Puma', description: 'Maillot orange domicile Puma, écusson FIF et deux étoiles (1992, 2015).', customizable: true },
+  { slug: 'maillot-domicile-2-etoiles', name: 'Maillot Éléphants Domicile, édition 2 étoiles', category: 'Maillots', price: 45000, colors: ['Orange'], badge: 'Puma', description: 'Maillot orange domicile Puma, écusson FIF et deux étoiles (1992, 2015).', customizable: true },
   { slug: 'maillot-vert-blanc-mandala', name: 'Maillot Éléphants Vert & Blanc à rosaces', category: 'Maillots', price: 45000, colors: ['Vert', 'Blanc'], badge: 'Puma', description: 'Maillot Puma dégradé vert et blanc, motifs rosaces, écusson trois étoiles.', customizable: true },
   { slug: 'maillot-blanc-floral', name: 'Maillot Éléphants Blanc à motifs soleils', category: 'Maillots', price: 45000, colors: ['Blanc'], badge: 'Puma', description: 'Maillot Puma blanc, motifs soleils et palmiers orange et vert, écusson trois étoiles.', customizable: true },
   { slug: 'maillot-motifs-vert-orange', name: 'Maillot Éléphants Vert & Orange à motifs', category: 'Maillots', price: 40000, colors: ['Vert', 'Orange'], badge: 'Puma', description: 'Maillot Puma aux motifs graphiques orange et blancs sur fond vert sombre.', customizable: true },
-  { slug: 'maillot-retro-kappa', name: 'Maillot rétro Côte d’Ivoire — Kappa', category: 'Rétro', price: 35000, colors: ['Vert', 'Orange', 'Blanc'], badge: 'Kappa', description: 'Maillot rétro Kappa à bandes verticales orange, blanc et vert, col polo.', customizable: false },
+  { slug: 'maillot-retro-kappa', name: 'Maillot rétro Côte d’Ivoire, Kappa', category: 'Rétro', price: 35000, colors: ['Vert', 'Orange', 'Blanc'], badge: 'Kappa', description: 'Maillot rétro Kappa à bandes verticales orange, blanc et vert, col polo.', customizable: false },
   { slug: 'maillot-retro-col-polo', name: 'Maillot rétro « Elephants » col polo', category: 'Rétro', price: 20000, colors: ['Vert', 'Orange', 'Blanc'], description: 'Maillot vert col polo blanc, éléphant imprimé et inscription « Elephants ».', customizable: false },
-  { slug: 'maillot-supporter-pinceau', name: 'Maillot supporter Côte d’Ivoire — coups de pinceau', category: 'Supporters', price: 15000, colors: ['Blanc', 'Orange', 'Vert'], description: 'Maillot supporter blanc aux traits orange et vert, drapeau ivoirien.', customizable: true },
-  { slug: 'maillot-dikali-tricolore', name: 'Maillot tricolore Côte d’Ivoire — Dikali', category: 'Supporters', price: 15000, colors: ['Orange', 'Blanc', 'Vert'], badge: 'Dikali', description: 'Maillot blanc à bandes verticales vert et orange, marque Dikali.', customizable: true },
-  { slug: 'tenue-petits-poteaux', name: 'Tenue complète Côte d’Ivoire — Petits Poteaux', category: 'Tenues', price: 25000, colors: ['Orange', 'Blanc'], badge: 'QR Sport', description: 'Maillot, short et chaussettes orange à motif éléphant, floqués « Côte d’Ivoire 10 » — FIFPP (petits poteaux).', customizable: true },
+  { slug: 'maillot-supporter-pinceau', name: 'Maillot supporter Côte d’Ivoire, coups de pinceau', category: 'Supporters', price: 15000, colors: ['Blanc', 'Orange', 'Vert'], description: 'Maillot supporter blanc aux traits orange et vert, drapeau ivoirien.', customizable: true },
+  { slug: 'maillot-dikali-tricolore', name: 'Maillot tricolore Côte d’Ivoire, Dikali', category: 'Supporters', price: 15000, colors: ['Orange', 'Blanc', 'Vert'], badge: 'Dikali', description: 'Maillot blanc à bandes verticales vert et orange, marque Dikali.', customizable: true },
+  { slug: 'tenue-petits-poteaux', name: 'Tenue complète Côte d’Ivoire, Petits Poteaux', category: 'Tenues', price: 25000, colors: ['Orange', 'Blanc'], badge: 'QR Sport', description: 'Maillot, short et chaussettes orange à motif éléphant, floqués « Côte d’Ivoire 10 », FIFPP (petits poteaux).', customizable: true },
   { slug: 'ballon-pokou-can-2023', name: 'Ballon officiel CAN 2023 « Pokou »', category: 'Ballons', price: 30000, colors: ['Blanc', 'Vert', 'Orange'], badge: 'Puma', description: 'Ballon officiel Puma de la CAN Côte d’Ivoire 2023, baptisé en hommage à Laurent Pokou.', customizable: false },
   { slug: 'crampons-predator-orange', name: 'Crampons adidas Predator sans lacets', category: 'Crampons', price: 90000, colors: ['Orange', 'Noir'], badge: 'adidas', description: 'Crampons adidas Predator orange et noir, tige sans lacets.', customizable: false },
   { slug: 'crampons-noir-jaune', name: 'Crampons montants noir & jaune fluo', category: 'Crampons', price: 35000, colors: ['Noir', 'Jaune'], description: 'Crampons à col montant, noir, jaune fluo et orange.', customizable: false },

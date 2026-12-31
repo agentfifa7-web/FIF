@@ -19,7 +19,7 @@ export function NationalTeamsGrid() {
             {elephants.ranking && <div className="h-team-rank"><b>{elephants.ranking}ᵉ</b><span>au classement FIFA</span></div>}
             <span className="h-team-next">
               {nextCiv ? `Prochain match : ${nextCiv.opponent}, ${formatDate(nextCiv.date)}`
-                : elephantsNextWindow ? `Prochain rendez-vous : ${elephantsNextWindow.opponent} — ${elephantsNextWindow.period}`
+                : elephantsNextWindow ? `Prochain rendez-vous : ${elephantsNextWindow.opponent}, ${elephantsNextWindow.period}`
                 : lastCiv?.result ? `Dernier match : ${lastCiv.result.civScore}-${lastCiv.result.opponentScore} contre ${lastCiv.opponent}` : ''}
             </span>
           </Link>
@@ -33,7 +33,7 @@ export function NationalTeamsGrid() {
                 <span>{t.gender === 'F' ? 'Équipe A féminine' : t.category === 'A' ? 'Équipe A' : t.category}</span>
                 <span className="h-team-next">
                   {fx ? `Prochain match : ${fx.opponent}, ${formatDate(fx.date)}`
-                    : windowNext ? `Prochain : ${windowNext.split(' — ')[0]}`
+                    : windowNext ? `Prochain : ${windowNext.split(' : ')[0]}`
                     : last?.result ? `Dernier match : ${last.result.civ}-${last.result.opp} contre ${last.opponent}` : 'Calendrier à venir'}
                 </span>
               </Link>

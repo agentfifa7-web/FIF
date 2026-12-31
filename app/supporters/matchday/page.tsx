@@ -7,7 +7,7 @@ import { DemoNotice } from '@/components/site/DemoNotice'
 import { formatDateLong } from '@/lib/format'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Mode Matchday — FIF Fan Universe', description: 'Avant, pendant et après le match des Éléphants : informations pratiques, pronostic, vote des supporters.' }
+export const metadata = { title: 'Mode Matchday | FIF Fan Universe', description: 'Avant, pendant et après le match des Éléphants : informations pratiques, pronostic, vote des supporters.' }
 
 const STEPS = [
   { tag: 'J-1', title: 'Préparation', text: 'Liste des joueurs convoqués, pronostic, quiz et informations pratiques.' },
@@ -26,7 +26,7 @@ export default async function MatchdayPage() {
       <PageHero
         eyebrow="Matchday"
         title="Le jour de match des Éléphants"
-        subtitle="Avant, pendant et après le match : tout ce qu’il faut pour vivre la rencontre, au stade ou à distance."
+        subtitle="Avant, pendant et après le match : billet, horaires, pronostic et vote des supporters."
         breadcrumb={[{ label: 'Supporters', href: '/supporters' }, { label: 'Matchday' }]}
         noPhotos
       />
@@ -56,7 +56,7 @@ export default async function MatchdayPage() {
           {STEPS.map((s) => <li key={s.tag}><span>{s.tag}</span><strong>{s.title}</strong><p>{s.text}</p></li>)}
         </ol>
         <div style={{ marginTop: 24 }}>
-          <DemoNotice title="« Je suis au stade » — fonctionnalité à venir">Le passage en mode Matchday par scan du billet à l’entrée du stade n’est pas encore disponible.</DemoNotice>
+          <DemoNotice title="« Je suis au stade » : fonctionnalité à venir">Le passage en mode Matchday par scan du billet à l’entrée du stade n’est pas encore disponible.</DemoNotice>
         </div>
       </section>
 

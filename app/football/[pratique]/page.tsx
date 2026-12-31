@@ -19,7 +19,7 @@ const PRACTICES: Record<string, PracticeConfig> = {
   amateur: {
     title: 'Football amateur',
     eyebrow: 'Univers Football',
-    subtitle: 'Clubs, compétitions régionales, jeunes et initiatives locales : le socle du football ivoirien.',
+    subtitle: 'Clubs, compétitions régionales, jeunes et initiatives locales.',
     highlights: ['Trouver un club amateur près de chez vous', 'S’engager dans une compétition de district ou de ligue régionale', 'Accéder aux formations d’éducateurs de proximité'],
   },
   feminin: {
@@ -36,7 +36,7 @@ const PRACTICES: Record<string, PracticeConfig> = {
     subtitle: 'De U6 à U23 : détection, académies, compétitions, stages et sélections.',
     clubFilter: (c) => c.category === 'Jeunes',
     competitionIds: ['comp-u20', 'comp-u17'],
-    highlights: ['Championnats U20 et U17', 'Académies et centres de formation agréés', 'Talent Hub — portail de détection'],
+    highlights: ['Championnats U20 et U17', 'Académies et centres de formation agréés', 'Talent Hub, portail de détection'],
   },
   futsal: {
     title: 'Futsal',
@@ -44,14 +44,14 @@ const PRACTICES: Record<string, PracticeConfig> = {
     subtitle: 'Équipes nationales, championnat Futsal Élite, clubs, joueurs et résultats.',
     clubFilter: (c) => c.category === 'Futsal',
     competitionIds: ['comp-futsal'],
-    highlights: ['Futsal Élite : classement et calendrier', 'Éléphants Futsal — actualités et sélection', 'Clubs et salles homologuées'],
+    highlights: ['Futsal Élite : classement et calendrier', 'Éléphants Futsal : actualités et sélection', 'Clubs et salles homologuées'],
   },
   'beach-soccer': {
     title: 'Beach Soccer',
     eyebrow: 'Univers Football',
     subtitle: 'Beach Soccer National, sélection nationale et calendrier des tournois.',
     competitionIds: ['comp-beach'],
-    highlights: ['Beach Soccer National — tournoi et classement', 'Éléphants Beach Soccer', 'Calendrier des plages homologuées'],
+    highlights: ['Beach Soccer National : tournoi et classement', 'Éléphants Beach Soccer', 'Calendrier des plages homologuées'],
   },
   loisir: {
     title: 'Football loisir',
@@ -82,7 +82,7 @@ export async function generateMetadata({ params }: { params: Promise<{ pratique:
   await loadCms()
   const { pratique } = await params
   const config = PRACTICES[pratique]
-  return { title: config ? `${config.title} — FIF` : 'Football' }
+  return { title: config ? `${config.title} | FIF` : 'Football' }
 }
 
 export default async function PracticePage({ params }: { params: Promise<{ pratique: string }> }) {

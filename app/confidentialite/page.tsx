@@ -3,7 +3,7 @@ import { PageHero } from '@/components/site/PageHero'
 import { loadCms } from '@/lib/cms/server'
 import { getSettings } from '@/lib/cms/runtime'
 
-export const metadata = { title: 'Politique de confidentialité — FIF', description: 'Quelles données le site de la FIF enregistre, où et pourquoi.' }
+export const metadata = { title: 'Politique de confidentialité | FIF', description: 'Quelles données le site de la FIF enregistre, où et pourquoi.' }
 
 export default async function ConfidentialitePage() {
   await loadCms()

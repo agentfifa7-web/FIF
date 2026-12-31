@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   await loadCms()
   const { slug } = await params
   const match = getRealLeagueMatch(slug)
-  return { title: match ? `${match.homeClub} — ${match.awayClub} — FIF` : 'Match' }
+  return { title: match ? `${match.homeClub} – ${match.awayClub} | FIF` : 'Match' }
 }
 
 const eventLabel: Record<RealLeagueMatchEvent['type'], string> = {

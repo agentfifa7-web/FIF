@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   await loadCms()
   const { slug } = await params
   const player = getPlayer(slug)
-  return { title: player ? `${player.name} — FIF` : 'Joueur' }
+  return { title: player ? `${player.name} | FIF` : 'Joueur' }
 }
 
 export default async function PlayerPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -52,8 +52,8 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
         <p className="press-source-note"><Info size={13} /> {player.autoProfile
           ? <>Fiche créée automatiquement à partir des matchs officiels où ce joueur de {club?.name} est cité (buteur, composition, carton). Statistiques réelles ; poste, âge et profil à compléter par l’administration.</>
           : player.realMeasures
-          ? <>Nom, poste, numéro, taille, poids et date de naissance réels — effectif officiel {club?.name}, saison 2026-2027.</>
-          : <>Nom, poste et numéro de maillot réels — effectif officiel {club?.name}, saison 2026-2027.</>}
+          ? <>Nom, poste, numéro, taille, poids et date de naissance : effectif officiel {club?.name}, saison 2026-2027.</>
+          : <>Nom, poste et numéro de maillot : effectif officiel {club?.name}, saison 2026-2027.</>}
           {!player.autoProfile && <>{' '}Statistiques calculées à partir des matchs réels (résultats officiels et feuilles de match : buts, passes décisives, cartons, compositions). Attributs et profil ci-dessous : estimations indicatives, non officielles.</>}</p>
       </section>
 
@@ -88,7 +88,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
 
       {!player.autoProfile && <>
       <section className="page-section tight">
-        <h2 className="section-tag">Attributs — notés sur 20 (estimation)</h2>
+        <h2 className="section-tag">Attributs notés sur 20 (estimation)</h2>
         <div className="card-grid cols-3" style={{ marginTop: 16 }}>
           <AttributePanel title="Technique" attrs={player.attributes.technical} keyAttrs={keyAttrs} />
           <AttributePanel title="Mental" attrs={player.attributes.mental} keyAttrs={keyAttrs} />
@@ -184,7 +184,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
 
       {!player.autoProfile && <section className="page-section tight">
         <div className="dashboard-panel" style={{ maxWidth: 520 }}>
-          <h3>Identité fédérale — FIF ID</h3>
+          <h3>FIF ID</h3>
           <div className="dashboard-list">
             <div><small>FIF ID</small><b>{player.fifId}</b></div>
             <div><small>Club</small><b>{club?.name}</b></div>

@@ -5,7 +5,7 @@ import { PageHero } from '@/components/site/PageHero'
 import { MemoryPhoto } from '@/components/site/MemoryPhoto'
 import { DemoBadge } from '@/components/site/DemoBadge'
 
-export const metadata = { title: 'Mémoire du football ivoirien — FIF' }
+export const metadata = { title: 'Mémoire du football ivoirien | FIF' }
 
 const PRACTICES = [
   { label: 'Football féminin', href: '/football/feminin' },
@@ -15,7 +15,7 @@ const PRACTICES = [
 ]
 
 function lifespan(p: MemoryPerson) {
-  if (p.deceased) return p.born || p.died ? `${p.born ?? '…'} — ${p.died ?? '…'}` : (p.feminine ? 'Disparue' : 'Disparu')
+  if (p.deceased) return p.born || p.died ? `${p.born ?? '…'}-${p.died ?? '…'}` : (p.feminine ? 'Disparue' : 'Disparu')
   return p.born ? `Né${p.feminine ? 'e' : ''} en ${p.born}` : ''
 }
 
@@ -25,7 +25,7 @@ export default function FootballMemoryPage() {
       <PageHero
         eyebrow="Football ivoirien"
         title="Mémoire du football ivoirien"
-        subtitle="Hommage à celles et ceux qui ont construit le football ivoirien : chefs d’État, ministres, présidents de la FIF et des clubs, joueurs, entraîneurs, arbitres, supporters et journalistes — en activité, retirés ou disparus."
+        subtitle="Hommage à celles et ceux qui ont construit le football ivoirien : chefs d’État, ministres, présidents de la FIF et des clubs, joueurs, entraîneurs, arbitres, supporters et journalistes, en activité, retirés ou disparus."
         breadcrumb={[{ label: 'Football' }]}
         meta={[
           { value: String(memoryPeople.length), label: 'Personnalités honorées' },

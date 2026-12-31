@@ -4,7 +4,7 @@ import { ShieldCheck } from 'lucide-react'
 import { AdminLoginForm } from '@/components/site/AdminLoginForm'
 import { ADMIN_COOKIE, adminConfigured, safeAdminNext, verifyAdminSession } from '@/lib/admin-auth'
 
-export const metadata = { title: 'Connexion administrateur — FIF', robots: { index: false, follow: false } }
+export const metadata = { title: 'Connexion administrateur | FIF', robots: { index: false, follow: false } }
 
 export default async function AdminLoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams

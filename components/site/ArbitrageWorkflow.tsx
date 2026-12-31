@@ -51,7 +51,7 @@ export function ArbitrageWorkflow() {
               </div>
               <Stepper steps={[...EXAMEN_STAGES]} active={EXAMEN_STAGES.indexOf(d.stage)} />
               {d.stage === 'Résultat' && (
-                <p className="pronostic-submitted" style={{ justifyContent: 'flex-start', marginTop: 16 }}>Parcours complété — résultat notifié le {formatDate(d.updatedAt)}</p>
+                <p className="pronostic-submitted" style={{ justifyContent: 'flex-start', marginTop: 16 }}>Parcours complété, résultat notifié le {formatDate(d.updatedAt)}</p>
               )}
             </div>
           ))}

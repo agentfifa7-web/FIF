@@ -2,7 +2,7 @@ import { Breadcrumb } from '@/components/site/PageHero'
 import { MyTickets } from '@/components/site/MyTickets'
 import { DemoBadge } from '@/components/site/DemoBadge'
 
-export const metadata = { title: 'Mes billets — FIF Tickets' }
+export const metadata = { title: 'Mes billets | FIF Tickets' }
 
 export default function MyTicketsPage() {
   return (

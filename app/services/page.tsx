@@ -5,7 +5,7 @@ import {
 } from 'lucide-react'
 import { PageHero } from '@/components/site/PageHero'
 
-export const metadata = { title: 'Services en ligne — FIF', description: 'Licences, transferts, formation, arbitrage, réclamations, documents officiels et espaces professionnels de la Fédération Ivoirienne de Football.' }
+export const metadata = { title: 'Services en ligne | FIF', description: 'Licences, transferts, formation, arbitrage, réclamations, documents officiels et espaces professionnels de la Fédération Ivoirienne de Football.' }
 
 type Status = 'info' | 'demo' | 'pro'
 const STATUS: Record<Status, { label: string; cls: string }> = {

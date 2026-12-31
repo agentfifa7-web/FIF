@@ -41,9 +41,9 @@ export function MatchExplorer({ matches, mode }: { matches: Match[]; mode: 'cale
     const map = new Map<string, Match[]>()
     for (const m of filtered) {
       const key = awaitingScore(m)
-        ? 'Matchs joués — score en attente'
+        ? 'Matchs joués, score en attente'
         : m.dateConfirmed === false
-        ? `${competitions.find((c) => c.id === m.competitionId)?.name ?? ''} — journée ${m.matchday} · date à confirmer`
+        ? `${competitions.find((c) => c.id === m.competitionId)?.name ?? ''}, journée ${m.matchday} · date à confirmer`
         : formatDate(m.date, { weekday: 'long', day: 'numeric', month: 'long' })
       map.set(key, [...(map.get(key) ?? []), m])
     }

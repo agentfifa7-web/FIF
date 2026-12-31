@@ -9,7 +9,7 @@ import { ServiceSteps } from '@/components/site/ServiceSteps'
 import { loadCms } from '@/lib/cms/server'
 import { awaitingScore } from '@/lib/format'
 
-export const metadata = { title: 'Portail Clubs — FIF', description: 'Espace réservé aux clubs affiliés : effectifs, licences, compétitions, feuilles de match, documents et demandes.' }
+export const metadata = { title: 'Portail Clubs | FIF', description: 'Espace réservé aux clubs affiliés : effectifs, licences, compétitions, feuilles de match, documents et demandes.' }
 
 const FEATURES = [
   { icon: Users, title: 'Effectifs et licenciés', text: 'Gérer les joueurs, demander licences et transferts.' },
@@ -81,7 +81,7 @@ export default async function ClubPortalPage() {
           </div>
           <div>
             <div className="dashboard-panel" id="effectifs">
-              <h3>{club.name} — effectif ({roster.length} joueurs)</h3>
+              <h3>{club.name} : effectif ({roster.length} joueurs)</h3>
               <div className="dashboard-list">
                 {roster.slice(0, 6).map((p) => (
                   <div key={p.id}><div><b>{p.name}</b><small>{p.position}</small></div><Link className="status-pill neutral" href={`/joueurs/${p.slug}`}>Fiche</Link></div>

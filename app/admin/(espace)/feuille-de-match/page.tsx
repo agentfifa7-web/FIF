@@ -7,7 +7,7 @@ import { awaitingScore, formatDate } from '@/lib/format'
 import { MatchSheetIndicator } from '@/components/site/MatchSheetIndicator'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Feuilles de match — FIF Admin' }
+export const metadata = { title: 'Feuilles de match | FIF Admin' }
 
 export default async function MatchSheetIndexPage() {
   await loadCms()
@@ -50,7 +50,7 @@ export default async function MatchSheetIndexPage() {
       </section>
 
       <section className="page-section tight">
-        <p className="section-tag">Équipes nationales — Éléphants</p>
+        <p className="section-tag">Éléphants</p>
         <div className="card-grid cols-2" style={{ marginTop: 16 }}>
           {elephantsFixtures.map((f) => (
             <Link href={`/admin/feuille-de-match/elephants/${f.slug}`} className="entity-card" key={f.slug}>

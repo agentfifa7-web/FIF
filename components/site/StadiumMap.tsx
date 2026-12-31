@@ -20,7 +20,7 @@ export function StadiumMap({ tiers, selected, onSelect }: { tiers: TicketTier[];
     const active = selected === id
     return (
       <g className={`stadium-zone${active ? ' is-active' : ''}`} onClick={() => onSelect(id)} role="button" tabIndex={0}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onSelect(id) }} aria-label={`${t.name} — ${formatMoney(t.price)}`}>
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onSelect(id) }} aria-label={`${t.name} : ${formatMoney(t.price)}`}>
         <path d={d} fill={TIER_COLORS[id]} opacity={selected && !active ? 0.35 : 0.92} />
         <text x={lx} y={ly} textAnchor="middle">{label}</text>
         <text x={lx} y={ly + 13} textAnchor="middle" className="stadium-price">{formatMoney(t.price)}</text>

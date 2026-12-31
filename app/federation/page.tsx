@@ -10,7 +10,7 @@ import { PersonPortrait } from '@/components/site/PersonPortrait'
 import { DemoBadge } from '@/components/site/DemoBadge'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'La Fédération — FIF' }
+export const metadata = { title: 'La Fédération | FIF' }
 
 const ORGS = ['FIF', 'CAF', 'FIFA'] as const
 
@@ -29,7 +29,7 @@ export default async function FederationPage() {
       <PageHero
         eyebrow="Institution"
         title="La Fédération Ivoirienne de Football"
-        subtitle="Gouvernance, présidence, comité exécutif, commissions, textes officiels et transparence : l’organisation qui structure le football ivoirien."
+        subtitle="Gouvernance, présidence, comité exécutif, commissions, textes officiels et transparence."
         breadcrumb={[{ label: 'Fédération' }]}
         meta={[
           { value: String(executiveCommittee.length + 1), label: 'Membres de gouvernance' },
@@ -157,7 +157,7 @@ export default async function FederationPage() {
       </section>
 
       <section className="page-section tight" id="transparence">
-        <p className="section-tag">Transparence — FIF Transparence</p>
+        <p className="section-tag">FIF Transparence</p>
         <p className="lede">Programme du Président, budget, décisions, appels d’offres et statistiques institutionnelles : tout est consultable dans la Transparence FIF.</p>
         <Link href="/federation/transparence" className="button button-primary" style={{ marginTop: 16 }}>Ouvrir la Transparence FIF <ArrowRight /></Link>
       </section>
@@ -165,7 +165,7 @@ export default async function FederationPage() {
       <section className="page-section tight dark-section" id="contacts">
         <p className="section-tag" style={{ color: 'var(--fif-orange-text)' }}>Contacts</p>
         <div className="card-grid cols-3" style={{ marginTop: 16 }}>
-          <div className="info-tile"><MapPin /><strong>Siège fédéral</strong><p>Cocody, Abidjan — Côte d’Ivoire</p></div>
+          <div className="info-tile"><MapPin /><strong>Siège fédéral</strong><p>Cocody, Abidjan, Côte d’Ivoire</p></div>
           <div className="info-tile"><Phone /><strong>Standard</strong><p>+225 27 22 00 00 00</p></div>
           <div className="info-tile"><Mail /><strong>Courriel</strong><p>contact@fif.ci</p></div>
         </div>

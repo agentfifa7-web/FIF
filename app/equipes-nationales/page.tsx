@@ -6,7 +6,7 @@ import { NationalTeamsGrid } from '@/components/site/NationalTeamsGrid'
 import { formatDate } from '@/lib/format'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Équipes nationales — FIF', description: 'Éléphants, Éléphantes, sélections jeunes, futsal et beach soccer : calendriers, résultats, effectifs et palmarès.' }
+export const metadata = { title: 'Équipes nationales | FIF', description: 'Éléphants, Éléphantes, sélections jeunes, futsal et beach soccer : calendriers, résultats, effectifs et palmarès.' }
 
 export default async function NationalTeamsPage() {
   await loadCms()
@@ -22,7 +22,7 @@ export default async function NationalTeamsPage() {
       <PageHero
         eyebrow="Côte d’Ivoire"
         title="Équipes nationales"
-        subtitle="Éléphants, Éléphantes, sélections jeunes, futsal et beach soccer : toutes les couleurs de la Côte d’Ivoire."
+        subtitle="Éléphants, Éléphantes, sélections jeunes, futsal et beach soccer : calendriers, résultats, effectifs et palmarès."
         breadcrumb={[{ label: 'Équipes nationales' }]}
         meta={[
           { value: String(nationalTeams.length), label: 'Sélections' },

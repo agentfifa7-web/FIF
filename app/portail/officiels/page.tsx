@@ -6,7 +6,7 @@ import { AvailabilityToggle, ReportsList } from '@/components/site/OfficialPorta
 import { formatDate } from '@/lib/format'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Portail Officiels — Mon espace — FIF' }
+export const metadata = { title: 'Portail Officiels : Mon espace | FIF' }
 
 export default async function OfficialPortalPage() {
   await loadCms()
@@ -17,7 +17,7 @@ export default async function OfficialPortalPage() {
     return (
       <main>
         <PageHero
-          eyebrow="Portail Officiels — Espace personnel"
+          eyebrow="Portail Officiels"
           title="Mon espace officiel"
           subtitle="Désignations, disponibilité et rapports de match des arbitres et officiels licenciés."
           breadcrumb={[{ label: 'Officiels', href: '/officiels' }, { label: 'Mon espace' }]}
@@ -44,8 +44,8 @@ export default async function OfficialPortalPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Portail Officiels — Espace personnel"
-        title={`Mon espace — ${official.name}`}
+        eyebrow="Portail Officiels"
+        title={`Mon espace : ${official.name}`}
         subtitle={`${official.category} · ${official.status} · Désignations, disponibilité et rapports de match.`}
         breadcrumb={[{ label: 'Officiels', href: '/officiels' }, { label: 'Mon espace' }]}
         meta={[

@@ -131,7 +131,7 @@ function TicketCheckoutInner({ event }: { event: TicketEvent }) {
             {summary}
             {error && <p className="form-error" style={{ marginTop: 12 }}>{error}</p>}
             <button type="button" className="button button-primary" style={{ justifyContent: 'center', marginTop: 14, width: '100%' }} onClick={toHolders} disabled={!count}>
-              Continuer — {count} billet{count > 1 ? 's' : ''} <ArrowRight size={15} />
+              Continuer avec {count} billet{count > 1 ? 's' : ''} <ArrowRight size={15} />
             </button>
           </div>
         </div>
@@ -159,7 +159,7 @@ function TicketCheckoutInner({ event }: { event: TicketEvent }) {
                     const idx = i++
                     return (
                       <div className="text-field" key={idx}>
-                        <label htmlFor={`holder-${idx}`}>Billet {idx + 1} — {l.tier.name}</label>
+                        <label htmlFor={`holder-${idx}`}>Billet {idx + 1} : {l.tier.name}</label>
                         <input id={`holder-${idx}`} required placeholder="Prénom et nom" value={holders[idx] ?? ''} onChange={(e) => setHolders((h) => h.map((v, j) => (j === idx ? e.target.value : v)))} />
                       </div>
                     )
@@ -180,7 +180,7 @@ function TicketCheckoutInner({ event }: { event: TicketEvent }) {
       {step === 2 && account && (
         <div className="checkout-grid">
           <div>
-            <PaymentPanel amount={total} description={`${count} billet${count > 1 ? 's' : ''} — ${event.home.name} – ${event.away.name}`} defaultPhone={account.phone} onPaid={paid} />
+            <PaymentPanel amount={total} description={`${count} billet${count > 1 ? 's' : ''}, ${event.home.name} – ${event.away.name}`} defaultPhone={account.phone} onPaid={paid} />
             <button type="button" className="button-outline" style={{ marginTop: 12 }} onClick={() => setStep(1)}><ArrowLeft size={15} /> Retour</button>
           </div>
           {summary}
@@ -190,7 +190,7 @@ function TicketCheckoutInner({ event }: { event: TicketEvent }) {
       {step === 3 && (
         <div>
           <div className="dashboard-panel checkout-success" style={{ margin: '0 0 20px' }}>
-            <h3><TicketIcon size={18} style={{ verticalAlign: 'middle', marginRight: 6, color: 'var(--green)' }} />Paiement confirmé — vos billets sont prêts</h3>
+            <h3><TicketIcon size={18} style={{ verticalAlign: 'middle', marginRight: 6, color: 'var(--green)' }} />Paiement confirmé, vos billets sont prêts</h3>
             <p className="lede" style={{ fontSize: 14 }}>Présentez le QR code à l’entrée, directement sur votre téléphone, ou imprimez vos billets. Ils restent disponibles dans « Mes billets ».</p>
             <div className="button-group">
               <button type="button" className="button button-primary" onClick={() => window.print()}><Printer size={15} /> Imprimer / enregistrer en PDF</button>

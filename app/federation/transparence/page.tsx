@@ -7,7 +7,7 @@ import { formatDate } from '@/lib/format'
 import type { TransparencyRecord } from '@/lib/data/types'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Transparence FIF — FIF' }
+export const metadata = { title: 'Transparence FIF | FIF' }
 
 const CATEGORY_ICON: Record<TransparencyRecord['category'], typeof FileText> = {
   Rapport: FileText,

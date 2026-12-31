@@ -3,7 +3,7 @@ import { Lock } from 'lucide-react'
 import { PageHero } from '@/components/site/PageHero'
 import { ServiceSteps } from '@/components/site/ServiceSteps'
 
-export const metadata = { title: 'Discipline — FIF', description: 'Procédures disciplinaires, décisions publiques des commissions et voies d’appel.' }
+export const metadata = { title: 'Discipline | FIF', description: 'Procédures disciplinaires, décisions publiques des commissions et voies d’appel.' }
 
 export default function DisciplinePage() {
   return (

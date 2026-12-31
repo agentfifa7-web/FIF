@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   await loadCms()
   const { slug } = await params
   const fixture = getElephantsFixture(slug)
-  return { title: fixture ? `Côte d'Ivoire — ${fixture.opponent} — FIF` : 'Match' }
+  return { title: fixture ? `Côte d’Ivoire – ${fixture.opponent} | FIF` : 'Match' }
 }
 
 const eventLabel: Record<RealFixtureEvent['type'], string> = {
@@ -37,7 +37,7 @@ export default async function ElephantsMatchPage({ params }: { params: Promise<{
   const { slug } = await params
   const fixture = getElephantsFixture(slug)
   if (!fixture) notFound()
-  const matchLabel = `Côte d'Ivoire vs ${fixture.opponent}`
+  const matchLabel = `Côte d’Ivoire – ${fixture.opponent}`
   const result = fixture.result
 
   return (
@@ -154,7 +154,7 @@ export default async function ElephantsMatchPage({ params }: { params: Promise<{
                 return (
                   <>
                     <p className="lede" style={{ fontSize: 14 }}>Billets officiels dès {min.toLocaleString('fr-FR')} FCFA : plan du stade, paiement Mobile Money ou carte, billet électronique avec QR code.</p>
-                    <Link href={`/billetterie/${ev.slug}`} className="button button-primary">Choisir mes places — {matchLabel}</Link>
+                    <Link href={`/billetterie/${ev.slug}`} className="button button-primary">Choisir mes places : {matchLabel}</Link>
                   </>
                 )
               })()}

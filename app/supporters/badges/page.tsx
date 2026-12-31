@@ -15,7 +15,7 @@ export default function BadgesPage() {
       <PageHero
         eyebrow="Fan Pass"
         title="Mes badges"
-        subtitle="Des dizaines de badges à débloquer en participant à la vie du football ivoirien : matchs suivis, quiz, Fan Zone, Football Tour…"
+        subtitle="Des badges à débloquer en participant à la vie du football ivoirien : matchs suivis, quiz, Fan Zone, Football Tour…"
         breadcrumb={[{ label: 'Supporters', href: '/supporters' }, { label: 'Badges' }]}
         meta={[{ value: `${earnedCount}/${catalog.length}`, label: 'Badges obtenus' }]}
       />

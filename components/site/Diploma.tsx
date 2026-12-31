@@ -49,7 +49,7 @@ export function Diploma({ e, birth }: { e: AcademyEnrollment; birth?: string }) 
             <div className="diploma-sign"><span>Le Président de la FIF</span><i /></div>
           </footer>
         </div>
-        <div className="diploma-specimen" aria-hidden>Spécimen — prototype</div>
+        <div className="diploma-specimen" aria-hidden>Spécimen (prototype)</div>
       </article>
     </div>
   )

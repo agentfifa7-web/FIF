@@ -6,13 +6,13 @@ import { VideoExplorer } from '@/components/site/VideoExplorer'
 import { loadCms } from '@/lib/cms/server'
 import { getSettings } from '@/lib/cms/runtime'
 
-export const metadata = { title: 'FIF TV — FIF', description: 'Résumés des matchs, conférences de presse et coulisses des sélections ivoiriennes.' }
+export const metadata = { title: 'FIF TV | FIF', description: 'Résumés des matchs, conférences de presse et coulisses des sélections ivoiriennes.' }
 
 const RUBRIQUES = [
   { icon: PlayCircle, title: 'Résumés', text: 'Les buts et temps forts des Éléphants et des championnats.' },
   { icon: Mic, title: 'Conférences de presse', text: 'Sélectionneurs, joueurs et dirigeants face aux médias.' },
-  { icon: Video, title: 'Coulisses', text: 'Au cœur des rassemblements et des vestiaires.' },
-  { icon: Film, title: 'Archives', text: 'Les grandes heures du football ivoirien.' },
+  { icon: Video, title: 'Coulisses', text: 'Images des rassemblements et des vestiaires.' },
+  { icon: Film, title: 'Archives', text: 'Matchs et titres des années passées.' },
 ]
 
 export default async function FifTvPage() {
@@ -48,7 +48,7 @@ export default async function FifTvPage() {
       <section className="page-section tight">
         <Link className="h-press" href="/application" style={{ marginTop: 0 }}>
           <PlayCircle aria-hidden />
-          <div><strong>FIF TV dans votre poche</strong><span>Installez l’application FIF pour suivre les vidéos et les résultats.</span></div>
+          <div><strong>FIF TV sur votre téléphone</strong><span>Installez l’application FIF pour suivre les vidéos et les résultats.</span></div>
         </Link>
       </section>
     </main>

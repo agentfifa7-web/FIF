@@ -98,7 +98,7 @@ export function LearningSpace({ program }: { program: AcademyProgram }) {
           <section className="learn-block lesson-reader" ref={readerRef}>
             <button type="button" className="lesson-close" aria-label="Fermer la leçon" onClick={() => setOpen(null)}><X size={18} /></button>
             {content ? (
-              <LessonBody content={content} title={cur.title} kicker={`Module ${cur.mi + 1} — ${program.modules[cur.mi].title} · Leçon ${idx + 1}/${flat.length}`} />
+              <LessonBody content={content} title={cur.title} kicker={`Module ${cur.mi + 1} : ${program.modules[cur.mi].title} · Leçon ${idx + 1}/${flat.length}`} />
             ) : (
               <article className="lesson-body">
                 <header><span className="lesson-kicker">Module {cur.mi + 1} · Leçon {idx + 1}/{flat.length}</span><h2>{cur.title}</h2></header>
@@ -120,7 +120,7 @@ export function LearningSpace({ program }: { program: AcademyProgram }) {
         <div className="learn-modules">
           {program.modules.map((m, mi) => (
             <details key={m.title} open={mi === 0}>
-              <summary><span>Module {mi + 1} — {m.title}</span><small>{m.lessons.filter((_, li) => e.completedLessons.includes(lessonId(mi, li))).length}/{m.lessons.length} · {m.hours} h</small></summary>
+              <summary><span>Module {mi + 1} : {m.title}</span><small>{m.lessons.filter((_, li) => e.completedLessons.includes(lessonId(mi, li))).length}/{m.lessons.length} · {m.hours} h</small></summary>
               <ul>
                 {m.lessons.map((l, li) => {
                   const id = lessonId(mi, li)
@@ -159,7 +159,7 @@ export function LearningSpace({ program }: { program: AcademyProgram }) {
       <section className="learn-block">
         <h3>Examen final</h3>
         {!examUnlocked ? <p className="lede" style={{ fontSize: 14 }}><Lock size={14} style={{ verticalAlign: 'middle' }} /> L’examen se débloque une fois les cours{program.practical ? ' et l’évaluation pratique' : ''} validés.</p>
-          : examOk ? <p className="enroll-ok"><CheckCircle2 size={18} /> Examen réussi — {e.examScore}/{questions.length}</p> : (
+          : examOk ? <p className="enroll-ok"><CheckCircle2 size={18} /> Examen réussi : {e.examScore}/{questions.length}</p> : (
             <div className="exam">
               {questions.map((q, i) => (
                 <fieldset key={q.q}>
@@ -171,7 +171,7 @@ export function LearningSpace({ program }: { program: AcademyProgram }) {
                   ))}
                 </fieldset>
               ))}
-              {result !== null && result < EXAM_PASS && <p className="form-error">Résultat : {result}/{questions.length}. Il faut {EXAM_PASS} bonnes réponses — révisez et retentez.</p>}
+              {result !== null && result < EXAM_PASS && <p className="form-error">Résultat : {result}/{questions.length}. Il faut {EXAM_PASS} bonnes réponses. Révisez, puis repassez l’examen.</p>}
               <button type="button" className="button button-primary" disabled={answers.some((a) => a === null)} onClick={submit}>Valider mes réponses</button>
               <small className="field-hint">Tentatives : {e.examAttempts}</small>
             </div>
@@ -183,7 +183,7 @@ export function LearningSpace({ program }: { program: AcademyProgram }) {
           <h3>Solde à régler</h3>
           <p className="lede" style={{ fontSize: 14 }}>Payé : {formatMoney(e.amountPaid)} · reste dû : <b>{formatMoney(e.amountDue)}</b>. Le diplôme est délivré une fois la formation entièrement réglée.</p>
           {payingBalance ? (
-            <PaymentPanel amount={Math.min(e.amountDue, Math.ceil(program.price / 3))} description={`${program.title} — versement suivant`} defaultPhone={account.phone}
+            <PaymentPanel amount={Math.min(e.amountDue, Math.ceil(program.price / 3))} description={`${program.title}, versement suivant`} defaultPhone={account.phone}
               onPaid={() => { payBalance(program, account.phone, Math.min(e.amountDue, Math.ceil(program.price / 3))); setPayingBalance(false) }} />
           ) : <button type="button" className="button button-primary" onClick={() => setPayingBalance(true)}>Payer le versement suivant</button>}
         </section>

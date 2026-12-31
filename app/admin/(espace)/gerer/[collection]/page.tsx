@@ -8,7 +8,7 @@ import { isCollectionKey, SCHEMAS } from '@/lib/cms/schema'
 
 export async function generateMetadata({ params }: { params: Promise<{ collection: string }> }) {
   const { collection } = await params
-  return { title: isCollectionKey(collection) ? `${SCHEMAS[collection].label} — Administration FIF` : 'Administration FIF' }
+  return { title: isCollectionKey(collection) ? `${SCHEMAS[collection].label} | Administration FIF` : 'Administration FIF' }
 }
 
 export default async function AdminCollectionPage({ params }: { params: Promise<{ collection: string }> }) {

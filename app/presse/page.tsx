@@ -5,7 +5,7 @@ import { NewsCard } from '@/components/site/cards'
 import { DemoRequestForm } from '@/components/site/DemoRequestForm'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Espace presse — FIF', description: 'Actualités, médiathèque et demandes d’accréditation pour les médias.' }
+export const metadata = { title: 'Espace presse | FIF', description: 'Actualités, médiathèque et demandes d’accréditation pour les médias.' }
 
 export default async function PressPage() {
   await loadCms()

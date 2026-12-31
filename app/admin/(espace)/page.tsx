@@ -13,7 +13,7 @@ import { matches } from '@/lib/data/mock'
 import { awaitingScore } from '@/lib/format'
 import type { CollectionKey } from '@/lib/cms/types'
 
-export const metadata = { title: 'FIF Command Center — Administration' }
+export const metadata = { title: 'Administration | FIF Command Center' }
 
 const ICONS: Record<CollectionKey, typeof Newspaper> = {
   articles: Newspaper, videos: Film, competitions: Trophy, matches: BarChart3, clubs: Shield, players: Users,

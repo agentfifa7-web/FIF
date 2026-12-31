@@ -9,7 +9,7 @@ import { EmptyState, FilterSelect } from './widgets'
 
 const LEAGUE_PRIORITY = ['comp-l1', 'comp-l2', 'comp-fem', 'comp-u20', 'comp-futsal', 'comp-beach']
 const LEAGUE_LABEL_OVERRIDE: Record<string, string> = {
-  'comp-u20': 'Football des jeunes — U20 / U17',
+  'comp-u20': 'Football des jeunes, U20 / U17',
 }
 
 function primaryLeagueId(club: { competitionIds: string[] }) {
@@ -76,7 +76,7 @@ export function PlayerExplorer({ players }: { players: Player[] }) {
             {flatResults.map((p) => <PlayerCard key={p.id} player={p} />)}
           </div>
           {filtered.length > 60 && (
-            <p className="lede" style={{ marginTop: 20 }}>Affichage des 60 premiers résultats sur {filtered.length} — affinez votre recherche pour aller plus loin.</p>
+            <p className="lede" style={{ marginTop: 20 }}>Affichage des 60 premiers résultats sur {filtered.length}. Affinez votre recherche pour voir les autres.</p>
           )}
         </>
       ) : (

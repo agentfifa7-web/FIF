@@ -51,7 +51,7 @@ export const educatriceFootballFeminin: LessonContent[][] = [
       ['Journées découverte ouvertes aux filles de tous âges.', 'Communication avec des modèles féminins (Éléphantes).', 'Créneaux et lieux sûrs, encadrement féminin si possible.', 'Associer les familles pour lever les freins.'],
       'Organisez une journée « Filles en jeu » avec 3 ateliers et un mini-tournoi.',
       'Une fille qui voit une joueuse s’imagine joueuse.'),
-    L('Les écoles et universités sont un vivier essentiel.',
+    L('Les écoles et universités sont un vivier de joueurs et de joueuses.',
       ['Partenariat avec les enseignants d’EPS.', 'Tournois interscolaires féminins.', 'Passerelle école – club.', 'Prêt de matériel et formation d’enseignants.'],
       'Rédigez une proposition de partenariat d’une page pour une école de votre commune.',
       'L’école est la porte d’entrée du football féminin.'),

@@ -28,9 +28,9 @@ const DESCRIPTION = 'Site de la Fédération Ivoirienne de Football : Éléphant
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Fédération Ivoirienne de Football — FIF', template: '%s' },
+  title: { default: 'Fédération Ivoirienne de Football (FIF)', template: '%s' },
   description: DESCRIPTION,
-  openGraph: { type: 'website', locale: 'fr_CI', siteName: SITE_NAME, title: 'Fédération Ivoirienne de Football — FIF', description: DESCRIPTION, images: [{ url: '/media/hero-poster.jpg', alt: 'Fédération Ivoirienne de Football' }] },
+  openGraph: { type: 'website', locale: 'fr_CI', siteName: SITE_NAME, title: 'Fédération Ivoirienne de Football (FIF)', description: DESCRIPTION, images: [{ url: '/media/hero-poster.jpg', alt: 'Fédération Ivoirienne de Football' }] },
   twitter: { card: 'summary_large_image' },
   formatDetection: { telephone: false },
   applicationName: 'FIF',

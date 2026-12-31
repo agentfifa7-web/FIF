@@ -7,7 +7,7 @@ import { AccountDashboard } from '@/components/site/AccountDashboard'
 import { DemoBadge } from '@/components/site/DemoBadge'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Mon compte — FIF' }
+export const metadata = { title: 'Mon compte | FIF' }
 
 export default async function AccountPage() {
   await loadCms()
@@ -18,7 +18,7 @@ export default async function AccountPage() {
       <PageHero
         eyebrow="Espace personnel FIF ID"
         title="Mon compte"
-        subtitle="L’espace personnel de chaque titulaire d’un FIF ID — supporters, joueurs, dirigeants, entraîneurs, arbitres, agents et journalistes : identifiant, équipes supportées et espace supporter, commandes, billets, formations et matchs à suivre."
+        subtitle="L’espace personnel de chaque titulaire d’un FIF ID (supporters, joueurs, dirigeants, entraîneurs, arbitres, agents et journalistes) : identifiant, équipes supportées et espace supporter, commandes, billets, formations et matchs à suivre."
         breadcrumb={[{ label: 'Mon compte' }]}
       />
       <section className="page-section tight">

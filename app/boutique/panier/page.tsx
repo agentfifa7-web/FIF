@@ -4,7 +4,7 @@ import { CartView } from '@/components/site/CartView'
 import { DemoBadge } from '@/components/site/DemoBadge'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Mon panier — FIF Store' }
+export const metadata = { title: 'Mon panier | FIF Store' }
 
 export default async function CartPage() {
   await loadCms()

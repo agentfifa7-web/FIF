@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const p = getProgram(slug)
-  return { title: p ? `${p.title} — FIF Academy` : 'FIF Academy' }
+  return { title: p ? `${p.title} | FIF Academy` : 'FIF Academy' }
 }
 
 export default async function ProgramPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -50,7 +50,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
               </div>
             </div>
 
-            <div className="prog-acc-note"><Info size={15} /><span><b>{p.accreditation.label}</b> — {p.accreditation.status}.</span></div>
+            <div className="prog-acc-note"><Info size={15} /><span><b>{p.accreditation.label}</b> : {p.accreditation.status}.</span></div>
 
             <div className="prog-section">
               <h2><CheckCircle2 size={18} /> Objectifs</h2>
@@ -67,7 +67,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
               <div className="learn-modules">
                 {p.modules.map((m, i) => (
                   <details key={m.title} open={i === 0}>
-                    <summary><span>Module {i + 1} — {m.title}</span><small>{m.lessons.length} leçons{m.hours > 0 ? ` · ${m.hours} h` : ''}</small></summary>
+                    <summary><span>Module {i + 1} : {m.title}</span><small>{m.lessons.length} leçons{m.hours > 0 ? ` · ${m.hours} h` : ''}</small></summary>
                     <div className="course-lessons">{m.lessons.map((l, li) => {
                       const c = lessonContent(p.slug, i, li)
                       if (!c) return <div key={l} className="course-lesson is-empty"><span>{i + 1}.{li + 1}</span>{l}</div>

@@ -12,8 +12,8 @@ import { clearCart, FLOCAGE_PRICE, removeLine, saveOrder, setQty, useCart, type 
 
 const DELIVERY = [
   { id: 'retrait', label: 'Retrait au siège de la FIF (Abidjan)', price: 0 },
-  { id: 'abidjan', label: 'Livraison à Abidjan (24 — 48 h)', price: 2000 },
-  { id: 'interieur', label: 'Livraison à l’intérieur du pays (3 — 5 jours)', price: 5000 },
+  { id: 'abidjan', label: 'Livraison à Abidjan (24 à 48 h)', price: 2000 },
+  { id: 'interieur', label: 'Livraison à l’intérieur du pays (3 à 5 jours)', price: 5000 },
 ]
 
 const PAYMENTS = ['Orange Money', 'MTN Mobile Money', 'Moov Money', 'Wave', 'Carte bancaire', 'Paiement à la livraison']
@@ -68,7 +68,7 @@ export function CartView({ products }: { products: Product[] }) {
         </div>
         <ul className="cart-recap">
           {order.lines.map((l) => (
-            <li key={l.key}><span>{l.qty} × {l.name}{l.size ? ` — ${l.size}` : ''}{l.flocage ? ` — floqué ${l.flocage.name} ${l.flocage.number}` : ''}</span><b>{formatMoney(l.unitPrice * l.qty)}</b></li>
+            <li key={l.key}><span>{l.qty} × {l.name}{l.size ? `, ${l.size}` : ''}{l.flocage ? `, floqué ${l.flocage.name} ${l.flocage.number}` : ''}</span><b>{formatMoney(l.unitPrice * l.qty)}</b></li>
           ))}
           <li><span>{order.delivery.label}</span><b>{order.delivery.price ? formatMoney(order.delivery.price) : 'Offert'}</b></li>
         </ul>
@@ -123,7 +123,7 @@ export function CartView({ products }: { products: Product[] }) {
         <div className="text-field">
           <label htmlFor="co-delivery">Mode de livraison</label>
           <select id="co-delivery" value={delivery} onChange={(e) => setDelivery(e.target.value)}>
-            {DELIVERY.map((d) => <option key={d.id} value={d.id}>{d.label} — {d.price ? formatMoney(d.price) : 'gratuit'}</option>)}
+            {DELIVERY.map((d) => <option key={d.id} value={d.id}>{d.label} : {d.price ? formatMoney(d.price) : 'gratuit'}</option>)}
           </select>
         </div>
         <div className="text-field">
@@ -151,7 +151,7 @@ export function CartView({ products }: { products: Product[] }) {
           <li><span>Livraison</span><b>{deliveryOpt.price ? formatMoney(deliveryOpt.price) : 'Gratuit'}</b></li>
           <li className="is-total"><span>Total</span><b>{formatMoney(total)}</b></li>
         </ul>
-        <button type="submit" className="button button-primary" style={{ justifyContent: 'center', width: '100%' }}>Valider la commande — {formatMoney(total)}</button>
+        <button type="submit" className="button button-primary" style={{ justifyContent: 'center', width: '100%' }}>Valider la commande : {formatMoney(total)}</button>
         <p className="muted-sm" style={{ margin: '12px 0 0' }}>Démonstration : aucun paiement réel n’est effectué.</p>
       </form>
     </div>

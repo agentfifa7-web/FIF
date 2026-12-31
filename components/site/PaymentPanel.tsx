@@ -100,7 +100,7 @@ export function PaymentPanel({ amount, description, defaultPhone, onPaid, cta = 
           <button key={m.id} type="button" role="radio" aria-checked={method === m.id} disabled={m.kind === 'soon'}
             className={method === m.id ? 'pay-method is-active' : 'pay-method'} onClick={() => { setMethod(m.id); setError('') }}>
             <i style={{ background: m.color }}>{m.kind === 'card' || m.kind === 'soon' ? <CreditCard size={14} /> : m.label[0]}</i>
-            <span>{m.label}{m.kind === 'soon' && <small> — bientôt (partenaire bancaire)</small>}</span>
+            <span>{m.label}{m.kind === 'soon' && <small> (bientôt, partenaire bancaire)</small>}</span>
           </button>
         ))}
       </div>
@@ -117,7 +117,7 @@ export function PaymentPanel({ amount, description, defaultPhone, onPaid, cta = 
       <button type="submit" className="button button-primary" style={{ justifyContent: 'center', width: '100%' }}>
         <Lock size={15} /> {cta} {formatMoney(amount)}
       </button>
-      <p className="pay-secure"><ShieldCheck size={13} /> Paiement sécurisé · aucun frais caché · reçu dans Mon compte</p>
+      <p className="pay-secure"><ShieldCheck size={13} /> Paiement sécurisé · reçu dans Mon compte</p>
     </form>
   )
 }

@@ -95,7 +95,7 @@ function ProductPurchaseInner({ product }: { product: Product }) {
       {error && <p className="form-error">{error}</p>}
 
       <button type="button" className="button button-primary" style={{ marginTop: 8, width: '100%', justifyContent: 'center' }} onClick={add}>
-        <ShoppingBag size={16} /> Ajouter au panier — {formatMoney(unit * qty)}
+        <ShoppingBag size={16} /> Ajouter au panier : {formatMoney(unit * qty)}
       </button>
 
       {added && (

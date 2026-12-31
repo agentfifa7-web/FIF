@@ -25,7 +25,7 @@ export default function NiveauxPage() {
             <div className={`level-row${l.order === currentOrder ? ' current' : ''}`} key={l.id}>
               <span className="level-icon">{l.icon}</span>
               <div>
-                <strong>Niveau {l.order} — {l.name}</strong>
+                <strong>Niveau {l.order} : {l.name}</strong>
                 <span>Dès {l.minXp.toLocaleString('fr-FR')} XP · {l.perks.join(' · ')}</span>
               </div>
               {l.order === currentOrder && <span className="status-pill ok">Votre niveau</span>}

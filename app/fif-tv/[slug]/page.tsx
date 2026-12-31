@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   await loadCms()
   const { slug } = await params
   const video = getVideo(slug)
-  return { title: video ? `${video.title} — FIF TV` : 'Vidéo' }
+  return { title: video ? `${video.title} | FIF TV` : 'Vidéo' }
 }
 
 export default async function VideoPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   await loadCms()
   const { slug } = await params
   const c = getCompetition(slug)
-  return { title: c ? `${c.name} — FIF` : 'Compétition' }
+  return { title: c ? `${c.name} | FIF` : 'Compétition' }
 }
 
 export default async function CompetitionPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -54,7 +54,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
   // (résultats confirmés et feuilles de match publiées), pour toutes les compétitions.
   const realMatches = compMatches.filter((m) => m.status === 'Terminé')
   const realStandingBlocks = poules
-    ? poules.map((p, i) => ({ label: `Classement réel — ${p.label}`, rows: p.standings.filter((r) => r.played > 0), published: publishedStandingFor(competition.id, pouleKeys![i]) })).filter((b) => b.rows.length)
+    ? poules.map((p, i) => ({ label: `Classement réel : ${p.label}`, rows: p.standings.filter((r) => r.played > 0), published: publishedStandingFor(competition.id, pouleKeys![i]) })).filter((b) => b.rows.length)
     : [{ label: 'Classement réel (clubs ayant déjà joué)', rows: standings.filter((r) => r.played > 0), published: publishedStandingFor(competition.id) }].filter((b) => b.rows.length)
   // Buteurs et passeurs : aucun classement officiel n'est publié. La plateforme
   // établit le sien à partir des comptes rendus de chaque match dès que le buteur
@@ -115,7 +115,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
                 <div className={realStandingBlocks.length > 1 ? 'cp-poules' : undefined}>
                   {realStandingBlocks.map((b) => (
                     <div key={b.label}>
-                      {realStandingBlocks.length > 1 && <h3>{b.label.replace('Classement réel — ', '')}</h3>}
+                      {realStandingBlocks.length > 1 && <h3>{b.label.replace('Classement réel : ', '')}</h3>}
                       <RankingTable rows={b.rows} />
                       {b.published && <p className="cp-note">Classement {b.published.asOf}. {b.published.source}</p>}
                     </div>

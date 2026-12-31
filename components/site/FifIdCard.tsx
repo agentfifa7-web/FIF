@@ -101,7 +101,7 @@ export function FifIdCardBack({ account }: { account: FifAccount }) {
         </div>
         <div className="fid-back-info">
           <Field label="Pièce d’identité" value={id.idNumber ? `${id.idType.replace(/ \(.+\)/, '')} n° ${id.idNumber}` : ''} wide />
-          <Field label="Résidence" value={[id.city, id.address].filter(Boolean).join(' — ')} wide />
+          <Field label="Résidence" value={[id.city, id.address].filter(Boolean).join(', ')} wide />
           <Field label="Téléphone" value={formatPhone(account.phone)} />
           <Field label="Contact d’urgence" value={id.emergencyContact} />
           <div className="fid-signature"><span>Signature du titulaire</span></div>

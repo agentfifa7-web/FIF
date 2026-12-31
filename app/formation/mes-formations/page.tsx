@@ -2,7 +2,7 @@ import { Breadcrumb } from '@/components/site/PageHero'
 import { MyAcademy } from '@/components/site/MyAcademy'
 import { DemoBadge } from '@/components/site/DemoBadge'
 
-export const metadata = { title: 'Mes formations — FIF Academy' }
+export const metadata = { title: 'Mes formations | FIF Academy' }
 
 export default function MyAcademyPage() {
   return (

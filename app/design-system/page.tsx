@@ -3,7 +3,7 @@ import { ArrowRight, Download } from 'lucide-react'
 import { PageHero } from '@/components/site/PageHero'
 import { DemoBadge } from '@/components/site/DemoBadge'
 
-export const metadata = { title: 'Design system — FIF', robots: { index: false } }
+export const metadata = { title: 'Design system | FIF', robots: { index: false } }
 
 const colors = [
   { name: 'Vert profond', token: '--fif-green-900', hex: '#0b3d2a', use: 'Zones institutionnelles, pied de page, boutons secondaires' },
@@ -47,7 +47,7 @@ export default function DesignSystemPage() {
           <span style={{ fontFamily: 'var(--font-display)', fontStretch: 'var(--wide)', fontWeight: 700, fontSize: 'var(--fs-h1)', lineHeight: 1 }}>Titre 1</span>
           <span style={{ fontFamily: 'var(--font-display)', fontStretch: 'var(--wide)', fontWeight: 700, fontSize: 'var(--fs-h2)' }}>Titre 2</span>
           <span style={{ fontFamily: 'var(--font-display)', fontStretch: 'var(--wide)', fontWeight: 700, fontSize: 'var(--fs-h3)' }}>Titre 3</span>
-          <span style={{ fontSize: 16 }}>Texte courant — le football ivoirien, du quartier à l’élite.</span>
+          <span style={{ fontSize: 16 }}>Texte courant : le football ivoirien, du quartier à l’élite.</span>
           <span className="section-tag">Libellé de section</span>
         </div>
       </section>

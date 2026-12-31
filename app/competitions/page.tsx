@@ -7,7 +7,7 @@ import { ClubCrest } from '@/components/site/cards'
 import { loadCms } from '@/lib/cms/server'
 import { awaitingScore, formatDate } from '@/lib/format'
 
-export const metadata = { title: 'Compétitions — FIF', description: 'Ligue 1, Ligue 2, coupes, championnats féminins, jeunes, futsal et beach soccer : calendriers, résultats et classements.' }
+export const metadata = { title: 'Compétitions | FIF', description: 'Ligue 1, Ligue 2, coupes, championnats féminins, jeunes, futsal et beach soccer : calendriers, résultats et classements.' }
 
 const GROUPS = [
   { id: 'pro', label: 'Football professionnel', filter: (c: (typeof competitions)[number]) => c.category === 'Seniors' && c.practice === 'Professionnel' },

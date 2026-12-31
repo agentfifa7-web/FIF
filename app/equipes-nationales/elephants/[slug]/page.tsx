@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   await loadCms()
   const { slug } = await params
   const player = getElephantsPlayer(slug)
-  return { title: player ? `${player.name} — Éléphants — FIF` : 'Joueur' }
+  return { title: player ? `${player.name} : Éléphants | FIF` : 'Joueur' }
 }
 
 export default async function ElephantsPlayerPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -123,7 +123,7 @@ export default async function ElephantsPlayerPage({ params }: { params: Promise<
       </section>
 
       <section className="page-section tight">
-        <p className="section-tag">Attributs — notés sur 20 (estimation)</p>
+        <p className="section-tag">Attributs notés sur 20 (estimation)</p>
         <div className="card-grid cols-3" style={{ marginTop: 16 }}>
           <AttributePanel title="Technique" attrs={player.attributes.technical} keyAttrs={keyAttrs} />
           <AttributePanel title="Mental" attrs={player.attributes.mental} keyAttrs={keyAttrs} />

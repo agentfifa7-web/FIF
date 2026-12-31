@@ -13,8 +13,8 @@ const byName = (a: SupportOption, b: SupportOption) => a.name.localeCompare(b.na
 
 export const supportClubGroups: { label: string; clubs: SupportOption[] }[] = [
   { label: 'Ligue 1', clubs: pro.filter((c) => !c.group).map(toOption).sort(byName) },
-  { label: 'Ligue 2 — poule A', clubs: pro.filter((c) => c.group === 'A').map(toOption).sort(byName) },
-  { label: 'Ligue 2 — poule B', clubs: pro.filter((c) => c.group === 'B').map(toOption).sort(byName) },
+  { label: 'Ligue 2, poule A', clubs: pro.filter((c) => c.group === 'A').map(toOption).sort(byName) },
+  { label: 'Ligue 2, poule B', clubs: pro.filter((c) => c.group === 'B').map(toOption).sort(byName) },
 ]
 
 export function supportTeamName(id?: string) {

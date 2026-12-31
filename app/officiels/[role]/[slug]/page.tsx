@@ -37,9 +37,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ role: string; slug: string }> }) {
   await loadCms()
   const { role, slug } = await params
-  if (!isRoleKey(role)) return { title: 'Officiel — FIF' }
+  if (!isRoleKey(role)) return { title: 'Officiel | FIF' }
   const person = ROLE_CONFIG[role].dataset.find((p) => p.slug === slug)
-  return { title: person ? `${person.name} — FIF` : 'Officiel' }
+  return { title: person ? `${person.name} | FIF` : 'Officiel' }
 }
 
 export default async function OfficialProfilePage({ params }: { params: Promise<{ role: string; slug: string }> }) {
@@ -136,7 +136,7 @@ function CoachDetails({ coach }: { coach: (typeof coaches)[number] }) {
               const c = getClubById(h.clubId)
               return c ? (
                 <Link key={i} href={`/clubs/${c.slug}`} className="entity-card">
-                  <div><strong>{c.name}</strong><span>{h.from} — {h.to ?? 'aujourd’hui'}</span></div>
+                  <div><strong>{c.name}</strong><span>{h.from} à {h.to ?? 'aujourd’hui'}</span></div>
                 </Link>
               ) : null
             })}

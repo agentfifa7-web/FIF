@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const match = getMatch(id)
   const h = match && getClubById(match.homeClubId)?.name
   const a = match && getClubById(match.awayClubId)?.name
-  return match ? { title: `${h} – ${a} — Match Center FIF`, description: `Fiche du match ${h} – ${a} : score, faits de match et informations officielles.` } : { title: 'Match — FIF' }
+  return match ? { title: `${h} – ${a} | Match Center FIF`, description: `Fiche du match ${h} – ${a} : score, faits de match et informations officielles.` } : { title: 'Match | FIF' }
 }
 
 export default async function MatchPage({ params }: { params: Promise<{ id: string }> }) {

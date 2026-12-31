@@ -5,7 +5,7 @@ import { StorageNotice } from '@/components/admin/StorageNotice'
 import { loadCmsForEdit } from '@/lib/cms/server'
 import { storageMode } from '@/lib/cms/store'
 
-export const metadata = { title: 'Paramètres — Administration FIF' }
+export const metadata = { title: 'Paramètres | Administration FIF' }
 
 export default async function SettingsPage() {
   const cms = await loadCmsForEdit()

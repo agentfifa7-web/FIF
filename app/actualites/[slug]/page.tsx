@@ -19,9 +19,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   await loadCms()
   const { slug } = await params
   const article = getArticle(slug)
-  if (!article) return { title: 'Article — FIF' }
+  if (!article) return { title: 'Article | FIF' }
   return {
-    title: `${article.title} — FIF`,
+    title: `${article.title} | FIF`,
     description: article.excerpt,
     alternates: { canonical: `/actualites/${article.slug}` },
     openGraph: { type: 'article', title: article.title, description: article.excerpt, publishedTime: article.date, section: article.category, images: [{ url: article.image && !article.image.includes('picsum') ? article.image : '/media/hero-poster.jpg', alt: article.title }] },

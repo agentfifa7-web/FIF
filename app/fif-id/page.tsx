@@ -5,7 +5,7 @@ import { PageHero } from '@/components/site/PageHero'
 import { DemoBadge } from '@/components/site/DemoBadge'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'FIF ID — FIF' }
+export const metadata = { title: 'FIF ID | FIF' }
 
 const types = ['Joueur', 'Entraîneur', 'Arbitre', 'Officiel', 'Agent', 'Club', 'Académie']
 
@@ -26,7 +26,7 @@ export default async function FifIdPage() {
       <section className="page-section tight">
         <div className="card-grid cols-2">
           <div>
-            <p className="lede">Chaque FIF ID associe une identité vérifiée, un QR code, un statut et un profil. Il devient la clé d’accès unique à tous les services fédéraux : licences, formation, billetterie, boutique et portails métiers.</p>
+            <p className="lede">Chaque FIF ID associe une identité vérifiée, un QR code, un statut et un profil. Il donne accès à tous les services fédéraux : licences, formation, billetterie, boutique et portails métiers.</p>
             <div className="chip-row" style={{ marginTop: 20 }}>
               {types.map((t) => <span className="chip" key={t}>{t}</span>)}
             </div>

@@ -6,7 +6,7 @@ import { EmptyState } from '@/components/site/widgets'
 import { DemoBadge } from '@/components/site/DemoBadge'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Recherche — FIF' }
+export const metadata = { title: 'Recherche | FIF' }
 
 const typeLabels: Record<string, string> = {
   joueur: 'Joueurs', club: 'Clubs', match: 'Matchs', 'compétition': 'Compétitions', article: 'Actualités', 'vidéo': 'Vidéos', arbitre: 'Arbitres', stade: 'Stades', formation: 'Formations',
@@ -26,7 +26,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <PageHero
         eyebrow="Moteur de recherche fédéral"
         title="Recherche"
-        subtitle="Joueurs, clubs, matchs, compétitions, articles, vidéos, arbitres, stades, formations : un seul moteur pour tout le football ivoirien."
+        subtitle="Joueurs, clubs, matchs, compétitions, articles, vidéos, arbitres, stades, formations : cherchez dans tout le site."
         breadcrumb={[{ label: 'Recherche' }]}
       />
       <section className="page-section tight">

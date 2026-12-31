@@ -19,14 +19,14 @@ export function MatchSheetBanner({ matchId, homeName, awayName, editHref }: { ma
   if (sheet) {
     return (
       <div className="sim-panel">
-        <p><CheckCircle2 size={15} /> Feuille de match saisie : {homeName} {sheet.homeScore}-{sheet.awayScore} {awayName} (publiée le {new Date(sheet.submittedAt).toLocaleDateString("fr-FR")}) — <Link href={href} className="text-link" style={{ display: 'inline-flex' }}>modifier</Link></p>
+        <p><CheckCircle2 size={15} /> Feuille de match saisie : {homeName} {sheet.homeScore}-{sheet.awayScore} {awayName} (publiée le {new Date(sheet.submittedAt).toLocaleDateString("fr-FR")}). <Link href={href} className="text-link" style={{ display: 'inline-flex' }}>modifier</Link></p>
       </div>
     )
   }
 
   return (
     <div className="sim-panel">
-      <p><ClipboardList size={15} /> Aucune feuille de match saisie pour l’instant — <Link href={href} className="text-link" style={{ display: 'inline-flex' }}>saisir la feuille de match</Link></p>
+      <p><ClipboardList size={15} /> Aucune feuille de match saisie pour l’instant. <Link href={href} className="text-link" style={{ display: 'inline-flex' }}>saisir la feuille de match</Link></p>
     </div>
   )
 }

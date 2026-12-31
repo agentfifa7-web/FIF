@@ -6,7 +6,7 @@ import { NewsExplorer } from '@/components/site/NewsExplorer'
 import { PressReview } from '@/components/site/PressReview'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Actualités — FIF' }
+export const metadata = { title: 'Actualités | FIF' }
 
 export default async function NewsPage() {
   await loadCms()
@@ -17,7 +17,7 @@ export default async function NewsPage() {
       <PageHero
         eyebrow="Newsroom fédérale"
         title="Actualités"
-        subtitle="Résultats des championnats et des sélections, classements et revue de presse : l’actualité réelle du football ivoirien, mise à jour plusieurs fois par jour."
+        subtitle="Résultats des championnats et des sélections, classements et revue de presse, mis à jour plusieurs fois par jour."
         breadcrumb={[{ label: 'Actualités' }]}
         meta={[{ value: String(articles.length), label: 'Articles publiés' }]}
       />

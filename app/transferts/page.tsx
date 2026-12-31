@@ -4,7 +4,7 @@ import { TransfertWorkflow } from '@/components/site/TransfertWorkflow'
 import { ServiceSteps } from '@/components/site/ServiceSteps'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Transferts — FIF', description: 'Demande et suivi d’un transfert de joueur entre clubs affiliés à la FIF.' }
+export const metadata = { title: 'Transferts | FIF', description: 'Demande et suivi d’un transfert de joueur entre clubs affiliés à la FIF.' }
 
 export default async function TransfersPage() {
   await loadCms()

@@ -30,7 +30,7 @@ export function PressReview({ items, ok }: { items: PressItem[]; ok: boolean }) 
     return (
       <EmptyState
         title="Revue de presse momentanément indisponible"
-        hint="Les flux des médias sportifs ivoiriens n’ont pas pu être récupérés à l’instant — réessayez dans quelques minutes."
+        hint="Les flux des médias sportifs ivoiriens n’ont pas pu être récupérés à l’instant. Réessayez dans quelques minutes."
       />
     )
   }

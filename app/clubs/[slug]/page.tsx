@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   await loadCms()
   const { slug } = await params
   const club = getClub(slug)
-  return { title: club ? `${club.name} — FIF` : 'Club' }
+  return { title: club ? `${club.name} | FIF` : 'Club' }
 }
 
 export default async function ClubPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -48,7 +48,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       // sinon (classement fictif à zéro, ou club pas encore apparu au réel),
       // on affiche « Classement à venir » plutôt qu'un rang trompeur.
       const position = row && row.played > 0 ? idx + 1 : null
-      const label = (comp.id === 'comp-l2' || comp.id === 'comp-d3') && club.group ? `${comp.name} — Poule ${club.group}` : comp.name
+      const label = (comp.id === 'comp-l2' || comp.id === 'comp-d3') && club.group ? `${comp.name}, poule ${club.group}` : comp.name
       return { comp, label, position, row }
     })
   const clubMatches = matchesOf(club.id)
@@ -120,7 +120,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
 
       {hasRealRoster ? (
         <section className="page-section tight">
-          <p className="section-tag">Effectif officiel — {roster.length} joueurs</p>
+          <p className="section-tag">Effectif officiel : {roster.length} joueurs</p>
           {POSITION_GROUPS.map(({ position, label }) => {
             const group = roster.filter((p) => p.position === position).sort((a, b) => (a.squadNumber ?? 99) - (b.squadNumber ?? 99))
             if (!group.length) return null

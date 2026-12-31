@@ -8,7 +8,7 @@ import { DemoBadge } from '@/components/site/DemoBadge'
 import { formatMoney } from '@/lib/format'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'FIF Tickets — Billetterie officielle' }
+export const metadata = { title: 'Billetterie officielle | FIF Tickets' }
 
 const FAQ = [
   ['Comment recevoir mon billet ?', 'Dès le paiement confirmé, vos billets électroniques s’affichent avec leur QR code. Ils sont conservés dans « Mes billets » et peuvent être imprimés ou enregistrés en PDF.'],
@@ -78,7 +78,7 @@ export default async function TicketsPage() {
 
       {past.length > 0 && (
         <section className="page-section tight">
-          <p className="section-tag">Matchs passés — vente close</p>
+          <p className="section-tag">Matchs passés, vente close</p>
           <div className="card-grid" style={{ marginTop: 16 }}>
             {past.map((ev) => <TicketEventCard key={ev.slug} ev={ev} />)}
           </div>

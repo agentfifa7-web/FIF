@@ -43,7 +43,7 @@ function SupporterSettings() {
   return (
     <form className="form-card" style={{ margin: 0, maxWidth: 'none' }} onSubmit={save}>
       <h3 style={{ margin: '0 0 6px' }}>Mes équipes et mon profil supporter</h3>
-      <p className="muted-sm" style={{ margin: '0 0 18px' }}>Rattaché à votre FIF ID {account.fifId} — un seul compte pour tout.</p>
+      <p className="muted-sm" style={{ margin: '0 0 18px' }}>Rattaché à votre FIF ID {account.fifId}.</p>
       <span className="support-legend">Je supporte</span>
       <SupportPicker mode={support.mode} nationalTeamId={support.nationalTeamId} clubId={support.clubId} onChange={setSupport} idPrefix="fan" />
       <div className="text-field">

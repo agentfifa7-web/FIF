@@ -21,10 +21,10 @@ export function LivePreview({ isUpcoming }: { isUpcoming: boolean }) {
         <p className="lede">Le direct (score, événements, statistiques) sera disponible ici dès le coup d’envoi.</p>
       )}
       <div className="sim-panel">
-        <p><Zap /> Aperçu du Match Center en direct (démonstration) — simulez des événements pour prévisualiser l’affichage du jour du match.</p>
+        <p><Zap /> Aperçu du Match Center en direct (démonstration) : simulez des événements pour prévisualiser l’affichage du jour du match.</p>
         <div className="button-group">
-          <button type="button" className="button-outline" onClick={() => addEvent('But — Côte d’Ivoire')}>But CI</button>
-          <button type="button" className="button-outline" onClick={() => addEvent('But — adversaire')}>But adverse</button>
+          <button type="button" className="button-outline" onClick={() => addEvent('But : Côte d’Ivoire')}>But CI</button>
+          <button type="button" className="button-outline" onClick={() => addEvent('But : adversaire')}>But adverse</button>
           <button type="button" className="button-outline" onClick={() => addEvent('Carton jaune')}>Carton jaune</button>
           <button type="button" className="button-outline" onClick={() => addEvent('Mi-temps')}>Mi-temps</button>
         </div>

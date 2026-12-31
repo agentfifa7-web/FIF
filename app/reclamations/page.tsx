@@ -4,7 +4,7 @@ import { ReclamationForm } from '@/components/site/ReclamationForm'
 import { loadCms } from '@/lib/cms/server'
 import { getSettings } from '@/lib/cms/runtime'
 
-export const metadata = { title: 'Réclamations et appels — FIF', description: 'Déposer une réclamation ou un appel et suivre son instruction.' }
+export const metadata = { title: 'Réclamations et appels | FIF', description: 'Déposer une réclamation ou un appel et suivre son instruction.' }
 
 export default async function ComplaintsPage() {
   await loadCms()

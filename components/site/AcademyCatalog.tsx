@@ -9,7 +9,7 @@ import { formatMoney } from '@/lib/format'
 export function AccreditationBadge({ program, large = false }: { program: AcademyProgram; large?: boolean }) {
   const a = program.accreditation
   return (
-    <span className={`acc-badge acc-${a.kind === 'Université' ? 'uni' : a.kind.toLowerCase()}${large ? ' is-large' : ''}`} title={`${a.label} — ${a.status}`}>
+    <span className={`acc-badge acc-${a.kind === 'Université' ? 'uni' : a.kind.toLowerCase()}${large ? ' is-large' : ''}`} title={`${a.label} : ${a.status}`}>
       {a.kind === 'Université' ? 'Diplôme universitaire' : a.kind === 'CAF' ? 'Licence CAF' : a.kind === 'FIFA' ? 'Prépa FIFA' : 'Certifié FIF'}
     </span>
   )

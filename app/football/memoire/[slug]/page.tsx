@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const person = getMemoryPerson(slug)
-  return { title: person ? `${person.name} — Mémoire du football ivoirien` : 'Mémoire du football ivoirien' }
+  return { title: person ? `${person.name} | Mémoire du football ivoirien` : 'Mémoire du football ivoirien' }
 }
 
 export default async function MemoryPersonPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -23,7 +23,7 @@ export default async function MemoryPersonPage({ params }: { params: Promise<{ s
   const category = memoryCategory(person.category)
   const others = memoryPeopleIn(person.category).filter((p) => p.slug !== person.slug).slice(0, 6)
   const dates = person.deceased
-    ? (person.born || person.died ? `${person.born ?? '…'} — ${person.died ?? '…'}` : '')
+    ? (person.born || person.died ? `${person.born ?? '…'}-${person.died ?? '…'}` : '')
     : person.born ? `Né${person.feminine ? 'e' : ''} en ${person.born}` : null
 
   return (
@@ -89,7 +89,7 @@ export default async function MemoryPersonPage({ params }: { params: Promise<{ s
         <div className="dashboard-panel" style={{ margin: 0, maxWidth: 760 }}>
           <h3><Camera size={16} style={{ verticalAlign: 'middle', marginRight: 6, color: 'var(--fif-orange-text)' }} />Enrichir cet hommage</h3>
           <p className="lede" style={{ fontSize: 14, marginTop: 8 }}>Photos, archives, témoignages : aidez-nous à compléter la mémoire de {person.name}.</p>
-          <a href={`mailto:contact@fif.ci?subject=${encodeURIComponent(`Mémoire du football ivoirien — ${person.name}`)}`} className="button-outline" style={{ marginTop: 14 }}>Envoyer une contribution</a>
+          <a href={`mailto:contact@fif.ci?subject=${encodeURIComponent(`Mémoire du football ivoirien : ${person.name}`)}`} className="button-outline" style={{ marginTop: 14 }}>Envoyer une contribution</a>
         </div>
       </section>
 

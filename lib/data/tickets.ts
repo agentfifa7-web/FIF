@@ -63,7 +63,7 @@ export const ticketEvents: TicketEvent[] = [
   {
     slug: 'cote-divoire-cameroun-2026-10-03',
     category: 'Éléphants',
-    competition: 'Match amical international — fenêtre FIFA d’octobre',
+    competition: 'Match amical international, fenêtre FIFA d’octobre',
     home: CIV,
     away: { name: 'Cameroun', shortName: 'Lions Indomptables' },
     date: '2026-10-03',
@@ -73,7 +73,7 @@ export const ticketEvents: TicketEvent[] = [
     maxPerOrder: 6,
     gatesOpen: '15:00',
     tiers: [
-      { id: 'vip', name: 'VIP', price: 50000, perks: 'Tribune présidentielle, siège rembourré, accès salon et parking réservé.', gate: 'Porte A — accès VIP', availability: 'Dernières places' },
+      { id: 'vip', name: 'VIP', price: 50000, perks: 'Tribune présidentielle, siège rembourré, accès salon et parking réservé.', gate: 'Porte A, accès VIP', availability: 'Dernières places' },
       { id: 'centrale', name: 'Tribune centrale', price: 10000, perks: 'Vue axiale sur la pelouse, places assises numérotées.', gate: 'Porte B', availability: 'Disponible' },
       { id: 'laterale', name: 'Tribune latérale', price: 5000, perks: 'Tribune opposée, places assises numérotées.', gate: 'Porte C', availability: 'Disponible' },
       { id: 'virage', name: 'Virages (populaire)', price: 2000, perks: 'Ambiance supporters derrière les buts.', gate: 'Portes D et E', availability: 'Disponible' },
@@ -85,7 +85,7 @@ export const ticketEvents: TicketEvent[] = [
   {
     slug: 'cote-divoire-gambie-2026-11-12',
     category: 'Éléphants',
-    competition: 'Éliminatoires CAN 2027 — 3e journée, groupe C',
+    competition: 'Éliminatoires CAN 2027, 3e journée, groupe C',
     home: CIV,
     away: { name: 'Gambie', shortName: 'Scorpions' },
     date: '2026-11-12',
@@ -111,7 +111,7 @@ export const ticketEvents: TicketEvent[] = [
     date,
     time,
     category: 'Ligue 1',
-    competition: `Ligue 1 — ${matchday}e journée (saison 2026-2027)`,
+    competition: `Ligue 1, ${matchday}e journée (saison 2026-2027)`,
     home: clubSide(h),
     away: clubSide(a),
     stadium: { name: venue ?? 'Stade à confirmer', city: '' },

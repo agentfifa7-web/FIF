@@ -20,7 +20,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact Center"
         title="Contact & FAQ"
-        subtitle="Une question sur les licences, les compétitions, la billetterie ou vos accès ? Notre centre de support est là pour vous aider."
+        subtitle="Une question sur les licences, les compétitions, la billetterie ou vos accès ? Consultez les questions fréquentes ou écrivez à la FIF."
         breadcrumb={[{ label: 'Contact' }]}
       />
 

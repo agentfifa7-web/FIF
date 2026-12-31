@@ -69,7 +69,7 @@ export default function PronosticsPage() {
       <PageHero
         eyebrow="Fan Arena"
         title="FIF Prédictions"
-        subtitle="Prédisez le score des prochains matchs. Aucune mise, aucun gain monétaire — uniquement des points XP."
+        subtitle="Prédisez le score des prochains matchs. Aucune mise, aucun gain d’argent : vous gagnez des points XP."
         breadcrumb={[{ label: 'Supporters', href: '/supporters' }, { label: 'Fan Arena', href: '/supporters/arena' }, { label: 'Pronostics' }]}
       />
       <section className="page-section tight">

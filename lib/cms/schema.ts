@@ -508,7 +508,7 @@ const tickets: CollectionSchema = {
     { name: 'homeName', label: 'Équipe à domicile', type: 'text', required: true, hint: 'Nom d’un club ou « Côte d’Ivoire ».' },
     { name: 'awayName', label: 'Équipe à l’extérieur', type: 'text', required: true },
     { name: 'category', label: 'Type', type: 'select', options: ['Éléphants', 'Ligue 1'], required: true },
-    { name: 'competition', label: 'Compétition', type: 'text', required: true, wide: true, placeholder: 'Ligue 1 — 3e journée (saison 2026-2027)' },
+    { name: 'competition', label: 'Compétition', type: 'text', required: true, wide: true, placeholder: 'Ligue 1, 3e journée (saison 2026-2027)' },
     { name: 'date', label: 'Date', type: 'date' },
     { name: 'time', label: 'Heure', type: 'time' },
     { name: 'stadiumName', label: 'Stade', type: 'text', required: true },

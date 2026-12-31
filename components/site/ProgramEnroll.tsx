@@ -78,7 +78,7 @@ export function ProgramEnroll({ program }: { program: AcademyProgram }) {
             </>
           ) : (
             <button type="button" className="button button-primary" style={{ justifyContent: 'center' }} disabled={!session} onClick={() => setStep('pay')}>
-              S’inscrire — {formatMoney(amount)}{plan === '3 fois' ? ' (1er versement)' : ''}
+              S’inscrire : {formatMoney(amount)}{plan === '3 fois' ? ' (1er versement)' : ''}
             </button>
           )}
         </>
@@ -88,7 +88,7 @@ export function ProgramEnroll({ program }: { program: AcademyProgram }) {
         <>
           <PaymentPanel
             amount={amount}
-            description={`${program.title} — ${session.city}${plan === '3 fois' ? ' (1/3)' : ''}`}
+            description={`${program.title}, ${session.city}${plan === '3 fois' ? ' (1/3)' : ''}`}
             defaultPhone={account.phone}
             cta="Payer"
             onPaid={(method) => enrollInProgram({ program, sessionId: session.id, sessionLabel: `${session.city} · ${fmt(session.start)} → ${fmt(session.end)} · ${session.mode}`, phone: account.phone, name: account.fullName, plan, payment: method })}

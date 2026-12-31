@@ -5,7 +5,7 @@ import { PageHero } from '@/components/site/PageHero'
 import { AcademyCatalog, ProgramCard } from '@/components/site/AcademyCatalog'
 import { DemoBadge } from '@/components/site/DemoBadge'
 
-export const metadata = { title: 'FIF Academy — Formations diplômantes du football' }
+export const metadata = { title: 'Formations diplômantes du football | FIF Academy' }
 
 const FAQ = [
   ['Qui délivre les diplômes ?', 'Les licences CAF D, C, B et A sont délivrées par la FIF, via sa Direction technique nationale, dans le cadre de la Convention CAF des entraîneurs. Les certificats et licences fédérales sont délivrés par la FIF. Les diplômes universitaires seront co-délivrés avec une université partenaire. Pour l’examen d’agent, la FIF prépare et la FIFA délivre la licence.'],

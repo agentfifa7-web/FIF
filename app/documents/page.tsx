@@ -6,7 +6,7 @@ import { DemoBadge } from '@/components/site/DemoBadge'
 import { formatDate } from '@/lib/format'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Documents officiels — FIF' }
+export const metadata = { title: 'Documents officiels | FIF' }
 
 const ORGS = ['FIF', 'CAF', 'FIFA'] as const
 const ORG_LABEL: Record<(typeof ORGS)[number], string> = {
@@ -31,7 +31,7 @@ export default async function DocumentsPage() {
           const docs = officialDocuments.filter((d) => d.organization === org)
           return (
             <div key={org} style={{ marginBottom: 40 }}>
-              <p className="section-tag">{org} — {ORG_LABEL[org]}</p>
+              <p className="section-tag">{org} : {ORG_LABEL[org]}</p>
               <div className="card-grid cols-2" style={{ marginTop: 12 }}>
                 {docs.map((d) => (
                   <Link href={`/documents/${d.slug}`} className="entity-card" key={d.id}>

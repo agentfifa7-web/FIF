@@ -80,9 +80,9 @@ const P: (Omit<AcademyProgram, 'sessions'> & { sessions: [string, string, string
   // ---------------------------------------------------------------- Entraîneurs
   {
     slug: 'licence-caf-d', title: 'Licence CAF D', short: 'Le premier diplôme d’entraîneur : encadrer les jeunes et le football de base.',
-    track: 'entraineurs', level: 'Initiation', accreditation: CAF('Licence CAF D — Convention CAF des entraîneurs'), diplomaTitle: 'Licence CAF D d’entraîneur de football',
+    track: 'entraineurs', level: 'Initiation', accreditation: CAF('Licence CAF D : Convention CAF des entraîneurs'), diplomaTitle: 'Licence CAF D d’entraîneur de football',
     format: 'Présentiel', duration: '10 jours + 1 an de pratique encadrée', hours: 60, price: 150000, installments: false, highlight: true,
-    audience: 'Anciens joueurs, éducateurs de club, enseignants d’EPS, passionnés souhaitant entraîner.',
+    audience: 'Anciens joueurs, éducateurs de club, enseignants d’EPS, toute personne souhaitant entraîner.',
     prerequisites: ['18 ans minimum', 'Être licencié ou rattaché à un club, une école de football ou une ligue', 'Certificat médical d’aptitude'],
     objectives: ['Organiser et animer une séance adaptée à l’âge', 'Enseigner les gestes techniques de base', 'Encadrer un match de jeunes en sécurité', 'Adopter une posture éducative'],
     modules: [
@@ -99,7 +99,7 @@ const P: (Omit<AcademyProgram, 'sessions'> & { sessions: [string, string, string
   },
   {
     slug: 'licence-caf-c', title: 'Licence CAF C', short: 'Entraîner des équipes de jeunes et amateurs avec un projet de jeu.',
-    track: 'entraineurs', level: 'Intermédiaire', accreditation: CAF('Licence CAF C — Convention CAF des entraîneurs'), diplomaTitle: 'Licence CAF C d’entraîneur de football',
+    track: 'entraineurs', level: 'Intermédiaire', accreditation: CAF('Licence CAF C : Convention CAF des entraîneurs'), diplomaTitle: 'Licence CAF C d’entraîneur de football',
     format: 'Hybride', duration: '2 mois + 2 ans de pratique', hours: 120, price: 400000, installments: true,
     audience: 'Titulaires de la Licence CAF D entraînant en club.',
     prerequisites: ['Licence CAF D', '1 an de pratique d’entraîneur après la Licence D', 'Lettre de recommandation du club'],
@@ -118,7 +118,7 @@ const P: (Omit<AcademyProgram, 'sessions'> & { sessions: [string, string, string
   },
   {
     slug: 'licence-caf-b', title: 'Licence CAF B', short: 'Diriger une équipe senior de compétition : Ligue 2, féminines, réserves.',
-    track: 'entraineurs', level: 'Avancé', accreditation: CAF('Licence CAF B — Convention CAF des entraîneurs'), diplomaTitle: 'Licence CAF B d’entraîneur de football',
+    track: 'entraineurs', level: 'Avancé', accreditation: CAF('Licence CAF B : Convention CAF des entraîneurs'), diplomaTitle: 'Licence CAF B d’entraîneur de football',
     format: 'Hybride', duration: '4 mois + 1 an de pratique', hours: 200, price: 750000, installments: true,
     audience: 'Titulaires de la Licence CAF C avec expérience en compétition.',
     prerequisites: ['Licence CAF C', '2 ans de pratique après la Licence C', 'Être en poste dans un club'],
@@ -137,7 +137,7 @@ const P: (Omit<AcademyProgram, 'sessions'> & { sessions: [string, string, string
   },
   {
     slug: 'licence-caf-a', title: 'Licence CAF A', short: 'Le haut niveau : entraîner en Ligue 1 et dans les compétitions CAF.',
-    track: 'entraineurs', level: 'Expert', accreditation: CAF('Licence CAF A — Convention CAF des entraîneurs'), diplomaTitle: 'Licence CAF A d’entraîneur de football',
+    track: 'entraineurs', level: 'Expert', accreditation: CAF('Licence CAF A : Convention CAF des entraîneurs'), diplomaTitle: 'Licence CAF A d’entraîneur de football',
     format: 'Hybride', duration: '6 mois + 3 ans de pratique', hours: 300, price: 1500000, installments: true, highlight: true,
     audience: 'Entraîneurs titulaires de la Licence CAF B exerçant en compétition.',
     prerequisites: ['Licence CAF B', '1 an de pratique après la Licence B', 'Sélection sur dossier et entretien'],
@@ -155,7 +155,7 @@ const P: (Omit<AcademyProgram, 'sessions'> & { sessions: [string, string, string
     practical: true, examBank: 'coaching',
   },
   {
-    slug: 'licence-caf-pro', title: 'Licence CAF Pro', short: 'La licence suprême, organisée directement par la CAF : la FIF accompagne les candidatures.',
+    slug: 'licence-caf-pro', title: 'Licence CAF Pro', short: 'La licence la plus élevée, organisée par la CAF : la FIF accompagne les candidatures.',
     track: 'entraineurs', level: 'Expert', accreditation: { kind: 'CAF', label: 'Licence CAF Pro', status: 'Organisée par la CAF' }, diplomaTitle: 'Licence CAF Pro',
     format: 'Hybride', duration: 'Programme CAF (plusieurs regroupements)', hours: 0, price: 0, installments: false, applyOnly: true,
     audience: 'Titulaires de la Licence CAF A avec 3 ans de pratique au niveau A.',
@@ -250,7 +250,7 @@ const P: (Omit<AcademyProgram, 'sessions'> & { sessions: [string, string, string
   // ---------------------------------------------------------------- Arbitres
   {
     slug: 'arbitre-stagiaire', title: 'Arbitre stagiaire (district et ligue)', short: 'Devenir arbitre : maîtriser les Lois du jeu et diriger ses premiers matchs.',
-    track: 'arbitres', level: 'Initiation', accreditation: FIF('Certificat FIF d’arbitre — direction de l’arbitrage'), diplomaTitle: 'Certificat d’arbitre de football (niveau district/ligue)',
+    track: 'arbitres', level: 'Initiation', accreditation: FIF('Certificat FIF d’arbitre : direction de l’arbitrage'), diplomaTitle: 'Certificat d’arbitre de football (niveau district/ligue)',
     format: 'Hybride', duration: '4 semaines + matchs d’application', hours: 60, price: 50000, installments: false, highlight: true,
     audience: 'Toute personne de 16 à 35 ans en bonne condition physique.',
     prerequisites: ['16 ans minimum', 'Certificat médical', 'Test physique d’entrée'],
@@ -282,7 +282,7 @@ const P: (Omit<AcademyProgram, 'sessions'> & { sessions: [string, string, string
     sessions: [['Abidjan', '2027-02-01', '2027-02-12', 30]], practical: true, examBank: 'refereeing',
   },
   {
-    slug: 'arbitre-elite', title: 'Arbitre élite — préparation au haut niveau', short: 'Préparer les arbitres nationaux aux standards internationaux.',
+    slug: 'arbitre-elite', title: 'Arbitre élite : préparation au haut niveau', short: 'Préparer les arbitres nationaux aux standards internationaux.',
     track: 'arbitres', level: 'Expert', accreditation: FIF('Programme élite FIF (standards FIFA/CAF)'), diplomaTitle: 'Attestation du programme Arbitre élite',
     format: 'Hybride', duration: '1 saison (regroupements mensuels)', hours: 120, price: 150000, installments: true,
     audience: 'Arbitres de Ligue 1 et candidats aux listes internationales.',
@@ -346,7 +346,7 @@ const P: (Omit<AcademyProgram, 'sessions'> & { sessions: [string, string, string
   },
   {
     slug: 'licence-club-conformite', title: 'Licence club et conformité', short: 'Préparer son club aux critères de licence (sportifs, infrastructures, finances).',
-    track: 'dirigeants', level: 'Intermédiaire', accreditation: FIF('Certificat FIF — licence club'), diplomaTitle: 'Certificat de responsable licence club',
+    track: 'dirigeants', level: 'Intermédiaire', accreditation: FIF('Certificat FIF : licence club'), diplomaTitle: 'Certificat de responsable licence club',
     format: 'En ligne', duration: '3 semaines', hours: 30, price: 150000, installments: false,
     audience: 'Responsables administratifs et managers de clubs de Ligue 1 et Ligue 2.',
     prerequisites: ['Fonction administrative en club'],
@@ -360,7 +360,7 @@ const P: (Omit<AcademyProgram, 'sessions'> & { sessions: [string, string, string
     sessions: [['En ligne', '2027-01-11', '2027-01-29', 100, 'En ligne']], practical: false, examBank: 'management',
   },
   {
-    slug: 'du-management-sport-football', title: 'Diplôme universitaire — Management du football', short: 'Un DU pour professionnaliser les cadres du football ivoirien.',
+    slug: 'du-management-sport-football', title: 'Diplôme universitaire : Management du football', short: 'Un DU pour professionnaliser les cadres du football ivoirien.',
     track: 'dirigeants', level: 'Avancé', accreditation: UNI('Diplôme universitaire (DU) FIF × université ivoirienne'), diplomaTitle: 'Diplôme universitaire en management du football',
     format: 'Hybride', duration: '9 mois', hours: 220, price: 1200000, installments: true, highlight: true,
     audience: 'Cadres de clubs, de ligues et de la FIF ; diplômés souhaitant travailler dans le football.',
@@ -379,8 +379,8 @@ const P: (Omit<AcademyProgram, 'sessions'> & { sessions: [string, string, string
   },
   // ---------------------------------------------------------------- Performance
   {
-    slug: 'recruteur-detection-talents', title: 'Recruteur — détection des talents', short: 'Observer, évaluer et recommander des joueurs.',
-    track: 'performance', level: 'Intermédiaire', accreditation: FIF('Certificat FIF de recruteur'), diplomaTitle: 'Certificat de recruteur — détection des talents',
+    slug: 'recruteur-detection-talents', title: 'Recruteur : détection des talents', short: 'Observer, évaluer et recommander des joueurs.',
+    track: 'performance', level: 'Intermédiaire', accreditation: FIF('Certificat FIF de recruteur'), diplomaTitle: 'Certificat de recruteur : détection des talents',
     format: 'Hybride', duration: '4 semaines', hours: 60, price: 200000, installments: true,
     audience: 'Recruteurs de clubs et d’académies, entraîneurs, anciens joueurs.',
     prerequisites: ['Expérience dans le football (joueur, entraîneur, dirigeant)'],
@@ -442,7 +442,7 @@ const P: (Omit<AcademyProgram, 'sessions'> & { sessions: [string, string, string
     practical: true, examBank: 'health',
   },
   {
-    slug: 'du-medecine-football', title: 'Diplôme universitaire — Médecine du football', short: 'Pour les médecins et kinésithérapeutes des clubs et sélections.',
+    slug: 'du-medecine-football', title: 'Diplôme universitaire : Médecine du football', short: 'Pour les médecins et kinésithérapeutes des clubs et sélections.',
     track: 'sante', level: 'Expert', accreditation: UNI('Diplôme universitaire (DU) FIF × faculté de médecine'), diplomaTitle: 'Diplôme universitaire de médecine du football',
     format: 'Hybride', duration: '8 mois', hours: 180, price: 1500000, installments: true,
     audience: 'Médecins, kinésithérapeutes, internes en médecine du sport.', prerequisites: ['Diplôme de médecin ou de kinésithérapeute'],
@@ -547,7 +547,7 @@ const P: (Omit<AcademyProgram, 'sessions'> & { sessions: [string, string, string
   },
   {
     slug: 'integrite-protection-mineurs', title: 'Intégrité et protection des mineurs', short: 'Prévenir les abus, le trucage de matchs et protéger les enfants.',
-    track: 'organisation', level: 'Tous niveaux', accreditation: FIF('Attestation FIF — intégrité et protection (s’appuie sur la boîte à outils FIFA Guardians)'), diplomaTitle: 'Attestation intégrité et protection des mineurs',
+    track: 'organisation', level: 'Tous niveaux', accreditation: FIF('Attestation FIF : intégrité et protection (s’appuie sur la boîte à outils FIFA Guardians)'), diplomaTitle: 'Attestation intégrité et protection des mineurs',
     format: 'En ligne', duration: '1 semaine', hours: 10, price: 25000, installments: false,
     audience: 'Tous les acteurs : entraîneurs, éducateurs, dirigeants, arbitres, agents.', prerequisites: ['Aucun'],
     objectives: ['Reconnaître les signes d’abus', 'Savoir signaler', 'Identifier les approches de manipulation des matchs'],

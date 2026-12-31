@@ -27,7 +27,7 @@ function PublishForm({ profile }: { profile: FanProfile }) {
   return (
     <form className="form-card" style={{ margin: 0, maxWidth: 'none' }} onSubmit={submit}>
       <h1 style={{ fontSize: 20 }}>Publier dans la Fan Zone</h1>
-      <p className="muted-sm">Photos, vidéos, chants, messages ou créations — tout contenu est soumis à modération avant publication publique.</p>
+      <p className="muted-sm">Photos, vidéos, chants, messages ou créations. Tout contenu est soumis à modération avant publication publique.</p>
       <div className="text-field">
         <label htmlFor="fz-type">Type de contenu</label>
         <select id="fz-type" value={type} onChange={(e) => setType(e.target.value as FanZoneDraft['type'])}>
@@ -41,7 +41,7 @@ function PublishForm({ profile }: { profile: FanProfile }) {
       <div className="form-actions">
         <button type="submit" className="button button-primary" style={{ justifyContent: 'center' }}><Camera size={14} /> Publier (+20 XP)</button>
       </div>
-      {justPublished && <p className="pronostic-submitted" style={{ justifyContent: 'flex-start' }}><Clock size={14} /> Enregistré dans ce navigateur — en attente de modération</p>}
+      {justPublished && <p className="pronostic-submitted" style={{ justifyContent: 'flex-start' }}><Clock size={14} /> Enregistré dans ce navigateur, en attente de modération</p>}
       {profile.fanZonePosts.length > 0 && (
         <>
           <p className="section-tag" style={{ marginTop: 24 }}>Mes publications</p>

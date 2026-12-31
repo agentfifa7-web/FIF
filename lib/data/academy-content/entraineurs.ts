@@ -81,7 +81,7 @@ export const licenceCafB: LessonContent[][] = [
       ['Systèmes courants : 4-3-3, 4-2-3-1, 4-4-2, 3-5-2, 3-4-3.', 'Animation offensive : rôles et circuits préférentiels de chaque poste.', 'Animation défensive : déclencheurs du pressing, couvertures, glissements.', 'Choisir le système selon ses joueurs, pas l’inverse.'],
       'Décrivez l’animation de votre système en possession et à la perte, poste par poste.',
       'Les joueurs font le système, pas le contraire.'),
-    L('Une part importante des buts est marquée sur coups de pied arrêtés : c’est un levier décisif.',
+    L('Une part importante des buts est marquée sur coups de pied arrêtés : ils se travaillent à l’entraînement.',
       ['Corners, coups francs, touches longues : offensifs et défensifs.', 'Défense en zone, individuelle ou mixte : avantages et limites.', 'Des combinaisons simples, répétées et chronométrées.', 'Désigner un responsable « phases arrêtées » dans le staff.'],
       'Concevez 2 corners offensifs et votre organisation défensive sur corner.',
       'Sur phase arrêtée, le détail fait la différence.'),

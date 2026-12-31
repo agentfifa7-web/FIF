@@ -9,7 +9,7 @@ import { loadCms } from '@/lib/cms/server'
 import { formatDateLong } from '@/lib/format'
 
 export const metadata = {
-  title: 'FIF Fan Universe — Espace supporters',
+  title: 'Espace supporters | FIF Fan Universe',
   description: 'Quiz, pronostics, Fan ID, badges, Football Tour et Fan Zone : l’espace des supporters du football ivoirien, sans mise ni argent en jeu.',
 }
 
@@ -52,7 +52,7 @@ export default async function SupportersPage() {
       <PageHero
         eyebrow="FIF Fan Universe"
         title="Vivez le football ivoirien autrement."
-        subtitle="Jouez, pronostiquez, collectionnez des badges et partagez votre passion pour les Éléphants et les clubs ivoiriens — sans jamais miser ni gagner d’argent."
+        subtitle="Jouez, pronostiquez, collectionnez des badges et publiez dans la Fan Zone, sans jamais miser ni gagner d’argent."
         breadcrumb={[{ label: 'Supporters' }]}
         actions={<><Link className="button button-primary" href="/supporters/arena/quiz">Jouer au quiz</Link><Link className="button-outline" href="/supporters/fan-id">Mon Fan ID</Link></>}
       />

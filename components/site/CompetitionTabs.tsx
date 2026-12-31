@@ -188,7 +188,7 @@ export function CompetitionTabs({
           <div>
             {poules.map((p) => (
               <div key={p.label} style={{ marginBottom: 28 }}>
-                <p className="section-tag">{p.label} — {p.clubIds.length} clubs</p>
+                <p className="section-tag">{p.label} : {p.clubIds.length} clubs</p>
                 <div className="p-grid">
                   {p.clubIds.map((id) => getClubById(id)).filter(Boolean).map((c) => c && <ClubCard key={c.id} club={c} />)}
                 </div>

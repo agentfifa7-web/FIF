@@ -19,7 +19,7 @@ export const preparationExamenAgentFifa: LessonContent[][] = [
       'En cas de doute sur un conflit d’intérêts, on s’abstient.'),
   ],
   [
-    L('Le contrat de travail du joueur est au cœur du Règlement du statut et du transfert des joueurs.',
+    L('Le contrat de travail du joueur est encadré par le Règlement du statut et du transfert des joueurs.',
       ['Stabilité contractuelle : un contrat doit être respecté.', 'Rupture sans juste cause : indemnité et sanctions sportives possibles, notamment pendant la période protégée.', 'Juste cause : par exemple salaires impayés dans les conditions prévues par le règlement.', 'Enregistrement des joueurs et périodes d’enregistrement (mercato).'],
       'Résumez les conséquences d’une rupture de contrat sans juste cause.',
       'Pacta sunt servanda : les contrats doivent être respectés.'),
@@ -123,7 +123,7 @@ export const marketingBilletterieFans: LessonContent[][] = [
       'Un abonné, c’est un supporter engagé toute la saison.'),
   ],
   [
-    L('Le jour de match est une expérience à construire de bout en bout.',
+    L('Le jour de match se prépare de l’arrivée du supporter à sa sortie du stade.',
       ['Accès facile, accueil, signalétique.', 'Animations avant le match et à la mi-temps.', 'Restauration et sanitaires propres.', 'Sortie sécurisée.'],
       'Faites le parcours d’un supporter le jour du match et notez 10 points d’amélioration.',
       'Un supporter qui passe une bonne journée revient.'),

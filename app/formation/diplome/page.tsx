@@ -2,7 +2,7 @@ import { Breadcrumb } from '@/components/site/PageHero'
 import { DiplomaVerify } from '@/components/site/DiplomaVerify'
 import { DemoBadge } from '@/components/site/DemoBadge'
 
-export const metadata = { title: 'Vérifier un diplôme — FIF Academy' }
+export const metadata = { title: 'Vérifier un diplôme | FIF Academy' }
 
 export default function DiplomaVerifyPage() {
   return (

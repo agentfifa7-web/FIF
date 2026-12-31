@@ -4,7 +4,7 @@ import { LicenceWorkflow } from '@/components/site/LicenceWorkflow'
 import { ServiceSteps } from '@/components/site/ServiceSteps'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Licences — FIF', description: 'Demander ou renouveler une licence fédérale : joueurs, entraîneurs, arbitres, dirigeants, agents et clubs.' }
+export const metadata = { title: 'Licences | FIF', description: 'Demander ou renouveler une licence fédérale : joueurs, entraîneurs, arbitres, dirigeants, agents et clubs.' }
 
 const audiences = [
   { icon: Users, label: 'Joueurs et joueuses', desc: 'Licence sportive obligatoire pour évoluer en compétition officielle.' },

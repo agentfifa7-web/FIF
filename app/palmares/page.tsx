@@ -6,7 +6,7 @@ import { ClubCrest } from '@/components/site/cards'
 import type { HonourRecord } from '@/lib/data/types'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Palmarès — FIF' }
+export const metadata = { title: 'Palmarès | FIF' }
 
 const RESULT_ORDER: HonourRecord['result'][] = ['Champion', 'Finaliste', 'Podium (3e)', 'Demi-finaliste', 'Qualifié']
 const RESULT_LABEL: Record<HonourRecord['result'], string> = {
@@ -47,7 +47,7 @@ export default async function PalmaresPage() {
       <PageHero
         eyebrow="Archives du football ivoirien"
         title="Palmarès"
-        subtitle="Titres officiels des équipes nationales et des clubs affiliés à la FIF — uniquement les palmarès vérifiés."
+        subtitle="Titres officiels des équipes nationales et des clubs affiliés à la FIF. Seuls les palmarès vérifiés sont affichés."
         breadcrumb={[{ label: 'Palmarès' }]}
         meta={[
           { value: String(rankedTeams.length), label: 'Sélections classées' },

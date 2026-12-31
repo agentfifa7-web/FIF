@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   await loadCms()
   const { slug } = await params
   const team = getTeam(slug)
-  return { title: team ? `${team.name} — FIF` : 'Équipe nationale' }
+  return { title: team ? `${team.name} | FIF` : 'Équipe nationale' }
 }
 
 const positionOrder = ['Gardien', 'Défenseur', 'Milieu', 'Attaquant'] as const
@@ -54,7 +54,7 @@ export default async function NationalTeamPage({ params }: { params: Promise<{ s
 
   const windowNext = isElephants
     ? (elephantsNextWindow ? { opponent: elephantsNextWindow.opponent, competition: elephantsNextWindow.competition, period: elephantsNextWindow.period } : null)
-    : nationalTeamNextWindow[team.id] ? { opponent: nationalTeamNextWindow[team.id].split(' — ')[0], competition: nationalTeamNextWindow[team.id].split(' — ')[1]?.split(' (')[0] ?? '', period: nationalTeamNextWindow[team.id].match(/\(([^)]+)\)/)?.[1] ?? '' } : null
+    : nationalTeamNextWindow[team.id] ? { opponent: nationalTeamNextWindow[team.id].split(' : ')[0], competition: nationalTeamNextWindow[team.id].split(' : ')[1]?.split(' (')[0] ?? '', period: nationalTeamNextWindow[team.id].match(/\(([^)]+)\)/)?.[1] ?? '' } : null
   const hasMatches = isElephants || fixture || lastResult || windowNext
   const hasSquad = isElephants || squad.length > 0
   const sections = [
@@ -160,7 +160,7 @@ export default async function NationalTeamPage({ params }: { params: Promise<{ s
         ) : !hasSquad ? (
           <div className="empty-state" style={{ marginTop: 16 }}>
             <strong>Liste des joueurs convoqués à venir</strong>
-            <span>Elle apparaîtra ici dès sa publication officielle par la FIF — aucun joueur fictif n’est affiché.</span>
+            <span>Elle apparaîtra ici dès sa publication officielle par la FIF.</span>
           </div>
         ) : (
           squadByPosition.map((group) => (

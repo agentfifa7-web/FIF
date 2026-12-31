@@ -32,7 +32,7 @@ export function LocalVerify({ id }: { id: string }) {
   return (
     <div className="verify-result" style={{ borderColor: valid ? '#8fd6ab' : '#f6c48f' }}>
       {valid ? <CheckCircle2 color="var(--green)" size={40} /> : <AlertTriangle color="#b45300" size={40} />}
-      <h1>{valid ? 'Carte FIF ID valide' : 'FIF ID existant — non encore validé'}</h1>
+      <h1>{valid ? 'Carte FIF ID valide' : 'FIF ID existant, pas encore validé'}</h1>
       {a.identity?.photo && <img src={a.identity.photo} alt="" style={{ borderRadius: 10, height: 120, marginTop: 12, objectFit: 'cover', width: 96 }} />}
       <div className="dashboard-list" style={{ marginTop: 20, maxWidth: 420, width: '100%' }}>
         <div><small>Titulaire</small><b>{a.fullName}</b></div>

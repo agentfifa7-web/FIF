@@ -4,14 +4,14 @@ import { PageHero } from '@/components/site/PageHero'
 import { DemoBadge } from '@/components/site/DemoBadge'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Academy Directory — FIF' }
+export const metadata = { title: 'Académies | FIF' }
 
 export default async function AcademiesPage() {
   await loadCms()
   return (
     <main>
       <PageHero
-        eyebrow="Academy Directory"
+        eyebrow="Annuaire"
         title="Académies"
         subtitle="Centres de formation agréés ou en cours d’agrément par la FIF, partout en Côte d’Ivoire."
         breadcrumb={[{ label: 'Académies' }]}

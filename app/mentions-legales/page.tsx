@@ -4,7 +4,7 @@ import { loadCms } from '@/lib/cms/server'
 import { getSettings } from '@/lib/cms/runtime'
 import { photoCredits } from '@/lib/data/photo-credits'
 
-export const metadata = { title: 'Mentions légales — FIF', description: 'Éditeur, hébergement et conditions d’utilisation du site de la Fédération Ivoirienne de Football.' }
+export const metadata = { title: 'Mentions légales | FIF', description: 'Éditeur, hébergement et conditions d’utilisation du site de la Fédération Ivoirienne de Football.' }
 
 const TODO = <em className="legal-todo">à compléter par la FIF</em>
 
@@ -24,7 +24,7 @@ export default async function MentionsLegalesPage() {
           <li>Directeur ou directrice de la publication : {TODO}</li>
         </ul>
         <h2>Hébergement</h2>
-        <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — <a href="https://vercel.com" rel="noopener noreferrer">vercel.com</a>.</p>
+        <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis, <a href="https://vercel.com" rel="noopener noreferrer">vercel.com</a>.</p>
         <h2>Contenus</h2>
         <p>Les résultats, calendriers et informations publiés proviennent de sources citées sur chaque page (communiqués officiels et presse sportive). Un score publié par une seule source est signalé « à confirmer ». Les services en ligne marqués « démonstration » ne transmettent aucune demande à la FIF et n’effectuent aucun paiement.</p>
         <h2>Propriété intellectuelle</h2>

@@ -35,7 +35,7 @@ export default async function DataCenterPage() {
       </section>
 
       <section className="page-section tight">
-        <p className="section-tag">Top buteurs — Ligue 1</p>
+        <p className="section-tag">Top buteurs de Ligue 1</p>
         <div className="table-wrap" style={{ marginTop: 16 }}>
           <table className="data-table">
             <thead><tr><th>POS</th><th className="align-left">JOUEUR</th><th>BUTS</th></tr></thead>

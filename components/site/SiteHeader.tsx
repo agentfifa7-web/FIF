@@ -63,7 +63,7 @@ export const NAV: NavEntry[] = [
     cta: { label: 'Découvrir la FIF', href: '/federation' },
     groups: [
       { title: 'Institution', links: [{ label: 'La Fédération', href: '/federation' }, { label: 'Le Président', href: '/federation/president' }, { label: 'Transparence', href: '/federation/transparence' }, { label: 'Documents officiels', href: '/documents' }, { label: 'Discipline', href: '/discipline' }, { label: 'Carrières', href: '/carrieres' }] },
-      { title: 'Services', links: [{ label: 'Tous les services en ligne', href: '/services' }, { label: 'Licences', href: '/licences' }, { label: 'FIF ID', href: '/fif-id' }, { label: 'Formation — FIF Academy', href: '/formation' }, { label: 'Arbitrage', href: '/arbitrage' }, { label: 'Transferts', href: '/transferts' }, { label: 'Réclamations', href: '/reclamations' }] },
+      { title: 'Services', links: [{ label: 'Tous les services en ligne', href: '/services' }, { label: 'Licences', href: '/licences' }, { label: 'FIF ID', href: '/fif-id' }, { label: 'Formation (FIF Academy)', href: '/formation' }, { label: 'Arbitrage', href: '/arbitrage' }, { label: 'Transferts', href: '/transferts' }, { label: 'Réclamations', href: '/reclamations' }] },
       { title: 'Espaces professionnels', links: [{ label: 'Portail Clubs', href: '/portail/clubs' }, { label: 'Portail Officiels', href: '/officiels' }, { label: 'Projet Club & aides', href: '/aides-projets' }, { label: 'Contact', href: '/contact' }] },
     ],
   },
@@ -131,7 +131,7 @@ export function SiteHeader() {
           </div>
         </div>
         <div className="sh-main">
-          <Link className="sh-brand" href="/" aria-label="Fédération Ivoirienne de Football — accueil">
+          <Link className="sh-brand" href="/" aria-label="Fédération Ivoirienne de Football, accueil">
             <img src="/fif-logo.png" alt="" width={52} height={52} />
             <span className="sh-brand-text"><strong>FIF</strong><small>Fédération Ivoirienne de Football</small></span>
           </Link>

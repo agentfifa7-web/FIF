@@ -50,7 +50,7 @@ export default function FanStudioPage() {
       <PageHero
         eyebrow="Fan Zone"
         title="Fan Studio"
-        subtitle="Personnalisez votre avatar de supporter ou créez votre bannière digitale."
+        subtitle="Personnalisez votre avatar de supporter ou créez votre bannière numérique."
         breadcrumb={[{ label: 'Supporters', href: '/supporters' }, { label: 'Fan Studio' }]}
       />
 

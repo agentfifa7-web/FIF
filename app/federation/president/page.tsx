@@ -6,14 +6,14 @@ import { PersonPortrait } from '@/components/site/PersonPortrait'
 import { DemoBadge } from '@/components/site/DemoBadge'
 import { loadCms } from '@/lib/cms/server'
 
-export const metadata = { title: 'Le Président — FIF' }
+export const metadata = { title: 'Le Président | FIF' }
 
 export default async function PresidentPage() {
   await loadCms()
   return (
     <main>
       <PageHero
-        eyebrow="Gouvernance — Présidence"
+        eyebrow="Présidence"
         title={presidentProfile.name}
         subtitle={presidentProfile.role}
         breadcrumb={[{ label: 'Fédération', href: '/federation' }, { label: 'Le Président' }]}
@@ -75,11 +75,11 @@ export default async function PresidentPage() {
             </div>
           ))}
         </div>
-        <p className="lede" style={{ marginTop: 20 }}>{presidentPromises.length} engagements concrets annoncés — détail dans la Transparence FIF.</p>
+        <p className="lede" style={{ marginTop: 20 }}>{presidentPromises.length} engagements annoncés, détaillés dans la Transparence FIF.</p>
       </section>
 
       <section className="page-section tight">
-        <p className="press-source-note"><Info size={13} /> Informations réelles recoupées dans la presse ivoirienne et internationale (Abidjan.net, APAnews, Connectionivoirienne, Pulse CI, Jeune Afrique, Le Patriote, Wikipédia) — septembre 2026.</p>
+        <p className="press-source-note"><Info size={13} /> Informations réelles recoupées dans la presse ivoirienne et internationale (Abidjan.net, APAnews, Connectionivoirienne, Pulse CI, Jeune Afrique, Le Patriote, Wikipédia), septembre 2026.</p>
       </section>
 
       <section className="page-section tight"><DemoBadge /></section>
