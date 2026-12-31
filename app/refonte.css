@@ -158,9 +158,9 @@ body { -webkit-font-smoothing: antialiased; }
 .disc-clip > img { bottom: 0; height: auto; left: 50%; max-width: none; position: absolute; transform: translateX(-50%); transform-origin: 50% 100%; transition: transform .45s var(--ease); width: 122%; }
 .disc-clip > svg { bottom: 0; display: block; height: auto; left: 8%; position: absolute; width: 84%; }
 .disc.is-light .disc-clip { align-items: center; display: flex; justify-content: center; top: 6.2%; }
-.disc.is-light .disc-clip > * { background: none; border: 0; box-shadow: none; padding: 0; height: 62% !important; left: auto; object-fit: contain; position: static; transform: none; width: 62% !important; }
+.disc.is-light .disc-clip > * { background: none; border: 0; box-shadow: none; filter: none; padding: 0; height: 62% !important; left: auto; object-fit: contain; position: static; transform: none; width: 62% !important; }
 .disc-crest { display: grid; inset: 46% 0 auto; place-items: center; position: absolute; }
-.disc-crest > * { height: auto !important; object-fit: contain; width: calc(var(--d) * .24) !important; }
+.disc-crest > * { filter: none; height: auto !important; object-fit: contain; width: calc(var(--d) * .24) !important; }
 .disc-slide { background: center 25% / cover; border-radius: 50%; bottom: 0; left: 0; aspect-ratio: 1; opacity: 0; position: absolute; right: 0; transition: opacity 1.2s ease; }
 .disc-slide.is-active { opacity: 1; }
 .round-photo { aspect-ratio: 1; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px var(--fif-green-600); display: block; flex-shrink: 0; margin: 3px; object-fit: cover; object-position: center 15%; }
