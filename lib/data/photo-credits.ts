@@ -6,7 +6,6 @@ export const photoCredits: Record<string, { name: string; author: string; licens
   'alban-lafont': { name: 'Alban Lafont', author: 'Bryan Berlin / WikiPortraits', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr', source: 'https://commons.wikimedia.org/wiki/File:Alban_Lafont_Cote_D%27Ivoire_v_Ecuador_14_June_2026-24.jpg' },
   'emmanuel-agbadou': { name: 'Emmanuel Agbadou', author: 'Bryan Berlin / WikiPortraits', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr', source: 'https://commons.wikimedia.org/wiki/File:Emmanuel_Agbadou_Cote_D%27Ivoire_v_Ecuador_14_June_2026-52.jpg' },
   'evan-ndicka': { name: 'Evan Ndicka', author: 'Bryan Berlin / WikiPortraits', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr', source: 'https://commons.wikimedia.org/wiki/File:Evan_Ndicka_Cote_D%27Ivoire_v_Ecuador_14_June_2026-19.jpg' },
-  'kassoum-ouattara': { name: 'Kassoum Ouattara', author: 'Sebalston', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr', source: 'https://commons.wikimedia.org/wiki/File:Kassoum_Ouattara,_AS_Monaco,_2025.jpg' },
   'ousmane-diomande': { name: 'Ousmane Diomandé', author: 'Bryan Berlin / WikiPortraits', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr', source: 'https://commons.wikimedia.org/wiki/File:Ousmane_Diomande_Cote_D%27Ivoire_v_Ecuador_14_June_2026-55.jpg' },
   'franck-kessie': { name: 'Franck Kessié', author: 'Bryan Berlin / WikiPortraits', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr', source: 'https://commons.wikimedia.org/wiki/File:Franck_Kessie_Cote_D%27Ivoire_v_Ecuador_14_June_2026-15.jpg' },
   'ibrahim-sangare': { name: 'Ibrahim Sangaré', author: 'Bryan Berlin / WikiPortraits', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr', source: 'https://commons.wikimedia.org/wiki/File:Ibrahim_Sangare_Cote_D%27Ivoire_v_Ecuador_14_June_2026-21.jpg' },
@@ -21,4 +20,5 @@ export const photoCredits: Record<string, { name: string; author: string; licens
   'patrick-zabi': { name: 'Patrick Zabi', author: 'Machine Photo' },
   'luck-zogbe': { name: 'Luck Zogbé', author: 'FIF' },
   'oumar-solet': { name: 'Oumar Solet', author: 'FIF' },
+  'yaya-kader-fofana': { name: 'Yaya Kader Fofana', author: 'FIF' },
 }

@@ -12,7 +12,7 @@ const CUTOUTS = new Set([
   'franck-kessie', 'abdoul-ouattara', 'abdoulaye-kante', 'alban-lafont', 'amad-diallo', 'bazoumana-toure', 'christ-inao-oulai',
   'elye-wahi', 'emmanuel-agbadou', 'evan-ndicka', 'hassane-kamara', 'ibrahim-sangare', 'kassoum-ouattara', 'luck-zogbe',
   'malick-yalcouye', 'martial-godo', 'mohamed-kone', 'nicolas-pepe', 'oumar-diakite', 'oumar-solet', 'ousmane-diomande', 'patrick-zabi',
-  'yahia-fofana', 'yan-diomande',
+  'yahia-fofana', 'yan-diomande', 'yaya-kader-fofana',
 ])
 const DELAY = 4600
 
