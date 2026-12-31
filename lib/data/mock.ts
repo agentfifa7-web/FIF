@@ -7426,6 +7426,18 @@ const LIGUE1_J10_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
 const J11_NOTE = 'Ligue 1 LONACI 2026-2027, 11e journée (26-28 décembre 2026) — programme publié par Footlive (page de la Ligue 1 ivoirienne, 25 décembre 2026) ; stades non communiqués ; 8e affiche (ISCA Inova – Stade d’Abidjan, 27 décembre) apparue ensuite sur Footlive ; susceptible de modifications.'
 const LIGUE1_J11_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = []
 
+const J12_NOTE = 'Ligue 1 LONACI 2026-2027, 12e journée (2-5 janvier 2027) — programme publié par Mondialsport (« Ligue LONACI (12è J) : Zoman défie l’ASEC, Bouaké reçoit Yamoussoukro, l’AFAD rencontre SOL, duel de mal classés entre Korhogo et Adiaké », 31 décembre 2026 ; l’article écrit « janvier 2026 », mais les jours de la semaine sont ceux de 2027) ; source unique, susceptible de modifications.'
+// FC San Pedro et le Stade d’Abidjan ne figurent pas dans ce programme.
+const LIGUE1_J12_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
+  { home: 'ISCA Inova', away: 'FC Mouna', date: '2027-01-02', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J12_NOTE },
+  { home: 'Bouaké FC', away: 'Yakro FC', date: '2027-01-03', time: '15:30', venue: 'Stade de la Paix, Bouaké', note: J12_NOTE },
+  { home: 'US Tchologo', away: 'SOA', date: '2027-01-03', time: '15:30', venue: 'Stade Amadou Gon Coulibaly, Korhogo', note: J12_NOTE },
+  { home: 'Zoman FC', away: 'ASEC Mimosas', date: '2027-01-03', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J12_NOTE },
+  { home: 'AFAD Plateau', away: 'SOL FC', date: '2027-01-04', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J12_NOTE },
+  { home: 'CO Korhogo', away: 'OFC Adiaké', date: '2027-01-05', time: '15:30', venue: 'Stade Amadou Gon Coulibaly, Korhogo', note: J12_NOTE },
+  { home: 'ES Agboville', away: 'Stella Club', date: '2027-01-05', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J12_NOTE },
+]
+
 export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE1_J2_PAIRINGS.map((f) => ({ ...f, matchday: 2 })),
   ...LIGUE1_J3_PAIRINGS.map((f) => ({ ...f, matchday: 3 })),
@@ -7435,6 +7447,7 @@ export const realLigue1UpcomingFixtures: RealLeagueFixture[] = [
   ...LIGUE1_J9_PAIRINGS.map((f) => ({ ...f, matchday: 9 })),
   ...LIGUE1_J10_PAIRINGS.map((f) => ({ ...f, matchday: 10 })),
   ...LIGUE1_J11_PAIRINGS.map((f) => ({ ...f, matchday: 11 })),
+  ...LIGUE1_J12_PAIRINGS.map((f) => ({ ...f, matchday: 12 })),
   // Report officiel de toutes les rencontres des 6e et 7e journées (communiqué du
   // président de la LFP, Salif Bictogo, relayé par Supersport CI le 5 novembre 2026).
   ...LIGUE1_J6_PAIRINGS.map(({ date: _date, time: _time, ...f }) => ({
