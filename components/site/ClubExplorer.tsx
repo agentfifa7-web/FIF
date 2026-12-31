@@ -89,7 +89,7 @@ export function ClubExplorer({ clubs }: { clubs: Club[] }) {
           {byLeague.map((group) => (
             <div key={group.id} style={{ marginBottom: 32 }}>
               <p className="section-tag">{group.label} · {group.clubs.length} club{group.clubs.length > 1 ? 's' : ''}</p>
-              <div className="card-grid" style={{ marginTop: 12 }}>
+              <div className="p-grid">
                 {group.clubs.map((c) => <ClubCard key={c.id} club={c} />)}
               </div>
             </div>
@@ -103,7 +103,7 @@ export function ClubExplorer({ clubs }: { clubs: Club[] }) {
           {byCity.map(([cityName, list]) => (
             <div key={cityName} style={{ marginBottom: 24 }}>
               <p className="section-tag">{cityName} · {list.length} club{list.length > 1 ? 's' : ''}</p>
-              <div className="card-grid" style={{ marginTop: 12 }}>
+              <div className="p-grid">
                 {list.map((c) => <ClubCard key={c.id} club={c} />)}
               </div>
             </div>

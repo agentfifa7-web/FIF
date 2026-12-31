@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Globe, Info, MapPin, Shield, Trophy, User } from 'lucide-react'
 import { clubs, getClub, getStadiumById, cityName, players, coaches, competitions, standingsFor, matchesOf, clubLeagueLabel } from '@/lib/data/mock'
-import { HeroCarousel } from '@/components/site/PageHero'
+import { PageHero } from '@/components/site/PageHero'
+import { Disc } from '@/components/site/Disc'
 import { ClubCrest, PlayerCard } from '@/components/site/cards'
 import { MatchdayList } from '@/components/site/MatchdayList'
 import { loadCms } from '@/lib/cms/server'
@@ -57,25 +58,18 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
 
   return (
     <main>
-      <section className="page-hero tone-forest">
-        <HeroCarousel seed={club.name} />
-        <div className="page-hero-content">
-          <div className="breadcrumb"><Link href="/">Accueil</Link><span>›</span><Link href="/clubs">Clubs</Link><span>›</span><b>{club.name}</b></div>
-          <div style={{ alignItems: 'center', display: 'flex', gap: 24, marginTop: 8 }}>
-            <ClubCrest club={club} size={80} />
-            <div>
-              <p className="eyebrow"><span /> {[clubLeagueLabel(club), cityName(club.cityId)].filter(Boolean).join(' · ')}</p>
-              <h1 style={{ fontSize: 'clamp(30px,4vw,48px)' }}>{club.name}</h1>
-              {club.formerName && <p className="muted-sm" style={{ color: 'rgba(255,255,255,.75)', marginTop: 4 }}>{club.formerName}</p>}
-            </div>
-          </div>
-          <div className="page-hero-meta">
-            {club.founded && <div><strong>{club.founded}</strong><span>Fondation</span></div>}
-            <div><strong>{roster.length}</strong><span>Joueurs enregistrés</span></div>
-            {club.honours.length > 0 && <div><strong>{club.honours.reduce((a, h) => a + h.count, 0)}</strong><span>Titres</span></div>}
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={[clubLeagueLabel(club), cityName(club.cityId)].filter(Boolean).join(' · ')}
+        title={club.name}
+        subtitle={club.formerName}
+        breadcrumb={[{ label: 'Clubs', href: '/clubs' }, { label: club.name }]}
+        meta={[
+          ...(club.founded ? [{ value: String(club.founded), label: 'Fondation' }] : []),
+          { value: String(roster.length), label: 'Joueurs enregistrés' },
+          ...(club.honours.length > 0 ? [{ value: String(club.honours.reduce((a, h) => a + h.count, 0)), label: 'Titres' }] : []),
+        ]}
+        visual={<Disc light><ClubCrest club={club} size={200} /></Disc>}
+      />
 
       <section className="page-section tight">
         <div className="chip-row">
@@ -133,7 +127,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
             return (
               <div key={position} style={{ marginTop: 20 }}>
                 <b style={{ fontSize: 12, letterSpacing: '.06em', color: 'var(--muted)', textTransform: 'uppercase' }}>{label} ({group.length})</b>
-                <div className="card-grid cols-4" style={{ marginTop: 10 }}>
+                <div className="p-grid">
                   {group.map((p) => <PlayerCard key={p.id} player={p} />)}
                 </div>
               </div>

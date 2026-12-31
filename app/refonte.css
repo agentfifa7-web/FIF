@@ -149,18 +149,74 @@ body { -webkit-font-smoothing: antialiased; }
    Pages intérieures (2e étape)
    ===================================================================== */
 
-/* Bandeau de titre : dégradé vert clair → blanc, motif discret */
-.page-hero { background: radial-gradient(120% 140% at 100% 0%, var(--fif-green-100) 0%, rgba(231,243,236,.35) 45%, #fff 75%) !important; }
-.page-hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-  background-image: radial-gradient(rgba(8,123,67,.10) 1px, transparent 1px); background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 70%); mask-image: linear-gradient(90deg, transparent 0%, #000 70%); }
-.page-hero h1 { color: var(--fif-green-950); font-weight: 800; letter-spacing: -.03em; }
-.page-hero-meta strong { color: var(--fif-green-600) !important; font-weight: 800; }
-.page-hero-photo { box-shadow: var(--shadow-lg); }
-.page-hero.tone-forest { background: linear-gradient(135deg, var(--fif-green-950) 0%, var(--fif-green-900) 60%, var(--fif-green-600) 140%) !important; }
-.page-hero.tone-forest::before { background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); }
-.page-hero.tone-forest .page-hero-meta strong { color: #fff !important; }
-.page-hero.tone-forest .eyebrow { color: var(--fif-orange-on-dark); }
+/* ---- Disque orange cerclé de vert : motif commun (accueil, entêtes, cartes) */
+.disc { aspect-ratio: 1; display: block; flex-shrink: 0; position: relative; width: var(--d, 100%); }
+.disc::before { background: var(--fif-orange); border-radius: 50%; box-shadow: 0 0 0 calc(var(--d, 300px) * .035) #fff, 0 0 0 calc(var(--d, 300px) * .062) var(--fif-green-600); content: ''; inset: calc(var(--d, 300px) * .062); position: absolute; transition: transform .45s var(--ease); }
+.disc.is-light::before { background: #fff; box-shadow: 0 0 0 calc(var(--d, 300px) * .035) var(--fif-orange), 0 0 0 calc(var(--d, 300px) * .062) var(--fif-green-600); }
+/* Demi-cercle en bas, ouvert en haut : la tête dépasse, le buste suit le disque. */
+.disc-clip { border-radius: 0 0 999px 999px; bottom: 6.2%; display: block; left: 6.2%; overflow: hidden; position: absolute; right: 6.2%; top: -14%; }
+.disc-clip > img { bottom: 0; height: auto; left: 50%; max-width: none; position: absolute; transform: translateX(-50%); transform-origin: 50% 100%; transition: transform .45s var(--ease); width: 122%; }
+.disc-clip > svg { bottom: 0; display: block; height: auto; left: 8%; position: absolute; width: 84%; }
+.disc.is-light .disc-clip { align-items: center; display: flex; justify-content: center; top: 6.2%; }
+.disc.is-light .disc-clip > * { background: none; border: 0; box-shadow: none; padding: 0; height: 62% !important; left: auto; object-fit: contain; position: static; transform: none; width: 62% !important; }
+.disc-crest { display: grid; inset: 46% 0 auto; place-items: center; position: absolute; }
+.disc-crest > * { height: auto !important; object-fit: contain; width: calc(var(--d) * .24) !important; }
+.disc-slide { background: center 25% / cover; border-radius: 50%; bottom: 0; left: 0; aspect-ratio: 1; opacity: 0; position: absolute; right: 0; transition: opacity 1.2s ease; }
+.disc-slide.is-active { opacity: 1; }
+.round-photo { aspect-ratio: 1; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px var(--fif-green-600); display: block; flex-shrink: 0; margin: 3px; object-fit: cover; object-position: center 15%; }
+
+/* ---- Entête des pages : fond blanc, grand titre, disque à droite */
+.page-hero { background: #fff !important; }
+.page-hero .page-hero-inner { gap: var(--sp-6); grid-template-columns: minmax(0, 1fr) auto; padding-block: clamp(28px, 4vw, 56px); }
+.page-hero.no-media .page-hero-inner { grid-template-columns: minmax(0, 1fr); }
+.page-hero-content { container-type: inline-size; }
+.page-hero h1 { color: var(--fif-green-950); font-size: min(100cqw / (var(--w, 10) * .92), clamp(34px, 5.4vw, 80px)); font-stretch: 125%; font-weight: 900; letter-spacing: -.02em; line-height: 1; max-width: none; text-transform: uppercase; text-wrap: balance; }
+.page-hero-meta strong { color: var(--fif-orange-text) !important; font-weight: 800; }
+.page-hero .eyebrow { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; }
+.page-hero-visual { --d: clamp(240px, 27vw, 380px); padding-top: calc(var(--d) * .1); position: relative; width: var(--d); }
+.page-hero-visual p { color: var(--gray-500); font-size: 13px; margin: 12px 0 0; text-align: center; }
+.page-hero-visual p b { color: var(--fif-green-950); display: block; font-size: 15px; }
+.disc-flag { background: #fff; border-radius: 12px; box-shadow: var(--shadow-md); object-fit: cover; position: absolute; right: -6px; top: calc(var(--d) * .86); width: 72px; }
+/* Sans photo : le même disque entre par le bord droit. */
+.page-hero.no-media::before { background: var(--fif-orange); border-radius: 50%; box-shadow: 0 0 0 14px #fff, 0 0 0 24px var(--fif-green-600); content: ''; height: 300px; position: absolute; right: -170px; top: 50%; transform: translateY(-50%); width: 300px; }
+@media (max-width: 900px) {
+  .page-hero .page-hero-inner, .page-hero.no-media .page-hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .page-hero:not(.has-visual) .page-hero-visual { display: none; }
+  .page-hero.has-visual .page-hero-visual { --d: min(64vw, 300px); justify-self: center; order: -1; }
+  .page-hero:not(.has-visual)::before { background: var(--fif-orange); border-radius: 50%; box-shadow: 0 0 0 7px #fff, 0 0 0 12px var(--fif-green-600); content: ''; height: 120px; position: absolute; right: -62px; top: -34px; transform: none; width: 120px; }
+}
+
+/* ---- Titres de section : même lettrage que l'entête */
+.page-section h2:not(.section-tag, .panel-title), .h-head h2 { color: var(--fif-green-950); font-stretch: 125%; font-weight: 900; letter-spacing: -.02em; text-transform: uppercase; }
+.dark-section h2:not(.section-tag, .panel-title), .section-brand h2 { color: #fff !important; }
+
+/* ---- Présentations de joueurs et de clubs */
+.p-grid { display: grid; gap: var(--sp-7) var(--sp-5); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); margin-top: var(--sp-5); }
+.p-tile { --d: 190px; align-items: center; color: var(--gray-900); container-type: inline-size; display: flex; flex-direction: column; text-align: center; }
+.p-tile .disc { margin: 20px 0 14px; }
+.p-tile strong { color: var(--fif-green-950); font-family: var(--font-display); font-size: 18px; font-stretch: 125%; font-weight: 800; letter-spacing: -.01em; line-height: 1.12; overflow-wrap: anywhere; }
+.p-tile.is-elephant strong { font-size: min(27px, 11.5cqw); font-weight: 900; letter-spacing: -.02em; line-height: 1; text-transform: uppercase; }
+.p-tile strong small { display: block; font-size: 15px; font-stretch: 100%; font-weight: 600; letter-spacing: 0; line-height: 1.3; text-transform: none; }
+.p-tile > span:not(.disc) { align-items: center; color: var(--gray-500); display: flex; flex-wrap: wrap; font-size: 14px; gap: 6px; justify-content: center; line-height: 1.4; margin-top: 6px; }
+.p-tile em { color: var(--fif-orange-text); font-size: 13px; font-style: normal; line-height: 1.45; margin-top: 8px; max-width: 30ch; }
+.p-tile:hover strong { color: var(--fif-green-600); }
+.p-tile:hover .disc::before { transform: scale(1.04); }
+.p-tile:hover .disc-clip > img { transform: translateX(-50%) scale(1.05); }
+.p-tile:focus-visible { border-radius: var(--radius-md); }
+@media (max-width: 640px) {
+  .p-grid { gap: var(--sp-5) 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-tile { --d: min(38vw, 170px); }
+  .p-tile strong { font-size: 15px; }
+  .p-tile > span:not(.disc) { font-size: 13px; }
+}
+
+/* Carte des Éléphants dans la grille des sélections */
+.h-team-feature { --d: clamp(210px, 20vw, 290px); container-type: inline-size; background: #fff; border-color: var(--gray-200); color: var(--fif-green-950); }
+.h-team-feature::before, .h-team-feature::after { display: none; }
+.h-team-feature .disc { align-self: center; margin: 24px 0 18px; }
+.h-team-feature strong { font-size: min(44px, 11cqw); font-stretch: 125%; font-weight: 900; text-transform: uppercase; }
+.h-team-feature > span:not(.disc), .h-team-feature .h-team-next, .h-team-feature .h-team-rank span { color: var(--gray-700); }
+.h-team-feature .h-team-rank b { color: var(--fif-orange-text); }
 
 /* Sous-navigation (onglets) */
 .subnav { background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
@@ -197,7 +253,6 @@ body { -webkit-font-smoothing: antialiased; }
   .page-hero-content > *:nth-child(2) { animation-delay: .08s; }
   .page-hero-content > *:nth-child(3) { animation-delay: .16s; }
   .page-hero-content > *:nth-child(4) { animation-delay: .24s; }
-  .page-hero-photo { animation: fif-rise 1s .2s var(--ease) both; }
   .sb-score b, .match-center-score strong { animation: fif-pop .8s .2s var(--ease) both; display: inline-block; }
 }
 
@@ -235,13 +290,6 @@ body { -webkit-font-smoothing: antialiased; }
    Fiches clubs, joueurs, sélections, services (3e étape)
    ===================================================================== */
 
-/* Bandeau vert : écusson sur pastille blanche arrondie */
-.page-hero.tone-forest .page-hero-content .club-crest:not(.avatar-crest-badge .club-crest) { background: #fff; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,0,0,.25); box-sizing: content-box; padding: 10px; }
-.page-hero.tone-forest h1 { font-weight: 800; letter-spacing: -.03em; }
-.page-hero.tone-forest .page-hero-meta strong { font-weight: 800; }
-
-/* Avatar joueur : initiales toujours lisibles */
-.page-hero .avatar { background: linear-gradient(145deg, var(--fif-green-600), var(--fif-green-950)) !important; border: 3px solid rgba(255,255,255,.35); box-shadow: 0 12px 30px rgba(0,0,0,.25); color: #fff !important; font-family: var(--font-display); font-stretch: var(--wide); letter-spacing: -.02em; }
 
 /* Pastilles (stade, président, entraîneur…) */
 .chip { align-items: center; display: inline-flex; gap: 6px; transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease); }
@@ -260,7 +308,6 @@ a.chip:hover { background: var(--fif-green-100); }
 .entity-card:hover::after { transform: scaleX(1); }
 
 @media (max-width: 760px) {
-  .page-hero.tone-forest .page-hero-content .club-crest:not(.avatar-crest-badge .club-crest) { padding: 6px; border-radius: 14px; }
   .page-hero-meta strong { font-size: 28px !important; }
 }
 

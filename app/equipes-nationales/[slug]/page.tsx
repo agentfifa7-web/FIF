@@ -3,13 +3,12 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CalendarDays, MapPin, Trophy } from 'lucide-react'
 import {
-  getTeam, nationalTeams, nationalSquads, getPlayerById, getCoachById, nextFixtureFor, lastResultsFor, getStadiumById, getClubById,
+  getTeam, nationalTeams, nationalSquads, getPlayerById, getCoachById, nextFixtureFor, lastResultsFor, getStadiumById,
   elephantsCoach, elephantsCallUp, elephantsCallUpDate, elephantsFixtures, elephantsNextWindow, nationalTeamNextWindow,
 } from '@/lib/data/mock'
 import { PageHero } from '@/components/site/PageHero'
 import { SubNav } from '@/components/site/SubNav'
-import { ClubCrest } from '@/components/site/cards'
-import { PlayerPhoto } from '@/components/site/PlayerPhoto'
+import { ElephantCard, PlayerCard } from '@/components/site/cards'
 import { formatDate, formatDateLong, formatTime, age } from '@/lib/format'
 import { loadCms } from '@/lib/cms/server'
 
@@ -76,6 +75,8 @@ export default async function NationalTeamPage({ params }: { params: Promise<{ s
           { value: String(isElephants ? elephantsCallUp.length : squad.length || '—'), label: 'Joueurs convoqués' },
           { value: String(team.honours.length), label: 'Titres majeurs' },
         ]}
+        // Les photos détourées sont celles de l'équipe A masculine : supporters pour les autres sélections.
+        images={isElephants ? undefined : ['/hero-photos/elephants-08.jpg']}
       />
       <SubNav items={sections} />
 
@@ -150,17 +151,8 @@ export default async function NationalTeamPage({ params }: { params: Promise<{ s
             {callUpByPosition.map((group) => (
               <div key={group.position} className="sq-group">
                 <h3>{group.position}s <span>{group.entries.length}</span></h3>
-                <div className="card-grid cols-4">
-                  {group.entries.map((p, i) => (
-                    <Link key={i} href={`/equipes-nationales/elephants/${p.slug}`} className="entity-card player-card">
-                      <span className="avatar-wrap"><PlayerPhoto name={p.name} photoUrl={p.photoUrl} size={52} background="var(--forest)" /></span>
-                      <div>
-                        <strong>{p.name}</strong>
-                        <span><CountryFlag country={p.country} size={16} /> {p.club}</span>
-                        {p.note && <span style={{ color: 'var(--fif-orange-text)' }}>{p.note}</span>}
-                      </div>
-                    </Link>
-                  ))}
+                <div className="p-grid">
+                  {group.entries.map((p) => <ElephantCard key={p.slug} player={p} />)}
                 </div>
               </div>
             ))}
@@ -174,23 +166,10 @@ export default async function NationalTeamPage({ params }: { params: Promise<{ s
           squadByPosition.map((group) => (
             <div key={group.position} className="sq-group">
               <h3>{group.position}s <span>{group.entries.length}</span></h3>
-              <div className="card-grid cols-4">
-                {group.entries.map(({ player, caps, goals }) => {
-                  if (!player) return null
-                  const club = getClubById(player.clubId)
-                  return (
-                    <Link key={player.id} href={`/joueurs/${player.slug}`} className="entity-card player-card">
-                      <span className="avatar-wrap">
-                        <span className="avatar" style={{ background: club?.colors[0] }}>{player.name.split(' ').map((n) => n[0]).join('')}</span>
-                        {club && <span className="avatar-crest-badge avatar-crest-badge-sm"><ClubCrest club={club} size={16} /></span>}
-                      </span>
-                      <div>
-                        <strong>{player.name}</strong>
-                        <span>{player.birthdate ? `${age(player.birthdate)} ans · ` : ''}{caps} sél. · {goals} buts</span>
-                      </div>
-                    </Link>
-                  )
-                })}
+              <div className="p-grid">
+                {group.entries.map(({ player, caps, goals }) => player && (
+                  <PlayerCard key={player.id} player={player} detail={`${player.birthdate ? `${age(player.birthdate)} ans · ` : ''}${caps} sél. · ${goals} buts`} />
+                ))}
               </div>
             </div>
           ))

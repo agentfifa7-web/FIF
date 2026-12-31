@@ -5,7 +5,7 @@ import { CalendarDays, MapPin } from 'lucide-react'
 import type { RealFixtureEvent, RealFixtureSubstitution } from '@/lib/data/mock'
 import { elephantsFixtures, getElephantsFixture, elephantsCallUp } from '@/lib/data/mock'
 import { Breadcrumb } from '@/components/site/PageHero'
-import { PlayerPhoto } from '@/components/site/PlayerPhoto'
+import { ElephantCard } from '@/components/site/cards'
 import { LivePreview } from '@/components/site/ElephantsMatchTools'
 import { ticketEvents } from '@/lib/data/tickets'
 import { MatchSheetBanner } from '@/components/site/MatchSheetBanner'
@@ -187,13 +187,8 @@ export default async function ElephantsMatchPage({ params }: { params: Promise<{
           <div><p className="section-tag">Sélection Éléphants</p><h2 style={{ fontSize: 24 }}>Joueurs disponibles pour cette fenêtre</h2></div>
           <Link href="/equipes-nationales/elephants" className="text-link">Effectif complet</Link>
         </div>
-        <div className="card-grid" style={{ marginTop: 16 }}>
-          {elephantsCallUp.slice(0, 8).map((p) => (
-            <Link key={p.slug} href={`/equipes-nationales/elephants/${p.slug}`} className="entity-card player-card">
-              <span className="avatar-wrap"><PlayerPhoto name={p.name} photoUrl={p.photoUrl} size={44} background="var(--forest)" /></span>
-              <div><strong>{p.name}</strong><span>{p.position} · {p.club}</span></div>
-            </Link>
-          ))}
+        <div className="p-grid">
+          {elephantsCallUp.slice(0, 8).map((p) => <ElephantCard key={p.slug} player={p} />)}
         </div>
       </section>
     </main>

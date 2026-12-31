@@ -121,7 +121,7 @@ export default async function PracticePage({ params }: { params: Promise<{ prati
       {relatedClubs.length > 0 && (
         <section className="page-section tight">
           <p className="section-tag">Clubs</p>
-          <div className="card-grid" style={{ marginTop: 16 }}>
+          <div className="p-grid">
             {relatedClubs.map((c) => <ClubCard key={c.id} club={c} />)}
           </div>
           <Link href="/clubs" className="text-link" style={{ marginTop: 16, display: 'inline-flex' }}>Voir tous les clubs →</Link>

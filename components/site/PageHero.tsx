@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { ChevronRight } from 'lucide-react'
+import { CUTOUTS, Disc } from './Disc'
+import { PhotoCredit } from './PhotoCredit'
 
 export function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
   return (
@@ -18,54 +20,17 @@ export function Breadcrumb({ items }: { items: { label: string; href?: string }[
   )
 }
 
-// Éléphants photo pool (supplied by the FIF team) used across every page
-// hero. Each page picks a deterministic 3-photo slice so the carousel
-// varies across pages without needing per-page curation.
-const HERO_PHOTO_POOL = Array.from({ length: 15 }, (_, i) => `/hero-photos/elephants-${String(i + 1).padStart(2, '0')}.jpg`)
+const ELEPHANTS = Object.keys(CUTOUTS)
 
-function hashString(value: string) {
+// Chaque page garde toujours le même joueur, tiré de son titre.
+function playerFor(title: string) {
   let h = 0
-  for (let i = 0; i < value.length; i++) h = (h * 31 + value.charCodeAt(i)) >>> 0
-  return h
+  for (let i = 0; i < title.length; i++) h = (h * 31 + title.charCodeAt(i)) >>> 0
+  return ELEPHANTS[h % ELEPHANTS.length]
 }
 
-function pickPhotos(seed: string, count = 3) {
-  const start = hashString(seed) % HERO_PHOTO_POOL.length
-  return Array.from({ length: count }, (_, i) => HERO_PHOTO_POOL[(start + i) % HERO_PHOTO_POOL.length])
-}
-
-// imageFit="side" : portraits affichés à droite sur toute la hauteur du
-// héros (sans étirement plein écran), le texte restant lisible à gauche.
-export function HeroCarousel({ seed, images, imageFit = 'cover' }: { seed: string; images?: string[]; imageFit?: 'cover' | 'side' }) {
-  const photos = images && images.length ? images : pickPhotos(seed)
-  const [index, setIndex] = useState(0)
-
-  useEffect(() => {
-    if (photos.length <= 1) return
-    const id = setInterval(() => setIndex((i) => (i + 1) % photos.length), 5000)
-    return () => clearInterval(id)
-  }, [photos.length])
-
-  const side = imageFit === 'side'
-  return (
-    <div className={side ? 'page-hero-media is-side' : 'page-hero-media'} aria-hidden="true">
-      {photos.map((src, i) => (
-        <div
-          key={src + i}
-          className={i === index ? 'page-hero-media-slide is-active' : 'page-hero-media-slide'}
-          style={{ backgroundImage: `url(${src})` }}
-        />
-      ))}
-      <div className="page-hero-scrim" />
-    </div>
-  )
-}
-
-/** Photo d'illustration encadrée (côté droit de l'en-tête). Les photos
- *  officielles disponibles sont de petite taille : elles sont affichées
- *  dans un cadre plutôt qu'en plein écran pour rester nettes. */
-function HeroPhoto({ seed, images }: { seed: string; images?: string[] }) {
-  const photos = images && images.length ? images : pickPhotos(seed)
+/** Photos fournies par la page (président, supporters…), en rond dans le disque. */
+function HeroPhotos({ photos }: { photos: string[] }) {
   const [index, setIndex] = useState(0)
   useEffect(() => {
     if (photos.length <= 1) return
@@ -73,11 +38,11 @@ function HeroPhoto({ seed, images }: { seed: string; images?: string[] }) {
     return () => clearInterval(id)
   }, [photos.length])
   return (
-    <figure className="page-hero-photo" aria-hidden="true">
+    <Disc>
       {photos.map((src, i) => (
-        <div key={src + i} className={i === index ? 'page-hero-media-slide is-active' : 'page-hero-media-slide'} style={{ backgroundImage: `url(${src})` }} />
+        <span key={src} className={i === index ? 'disc-slide is-active' : 'disc-slide'} style={{ backgroundImage: `url(${src})` }} />
       ))}
-    </figure>
+    </Disc>
   )
 }
 
@@ -89,9 +54,10 @@ export function PageHero({
   meta,
   images,
   noPhotos = false,
+  visual,
   actions,
 }: {
-  eyebrow?: string
+  eyebrow?: React.ReactNode
   title: string
   subtitle?: string
   breadcrumb?: { label: string; href?: string }[]
@@ -101,10 +67,15 @@ export function PageHero({
   images?: string[]
   imageFit?: 'cover' | 'side'
   noPhotos?: boolean
+  /** Remplace l'Éléphant du disque (joueur de la fiche, écusson…) ; visible aussi sur téléphone. */
+  visual?: React.ReactNode
   actions?: React.ReactNode
 }) {
+  const player = playerFor(title)
+  // Le mot le plus long fixe la taille du titre : il ne déborde jamais.
+  const longest = Math.max(...title.split(/[\s-]/).map((w) => w.length), 7)
   return (
-    <section className={noPhotos ? 'page-hero no-media' : 'page-hero'}>
+    <section className={`page-hero${visual ? ' has-visual' : noPhotos ? ' no-media' : ''}`}>
       <div className="page-hero-inner">
         <div className="page-hero-content">
           {breadcrumb && <Breadcrumb items={breadcrumb} />}
@@ -113,7 +84,7 @@ export function PageHero({
               <span /> {eyebrow}
             </p>
           )}
-          <h1>{title}</h1>
+          <h1 style={{ ['--w' as string]: longest }}>{title}</h1>
           {subtitle && <p className="page-hero-sub">{subtitle}</p>}
           {actions && <div className="page-hero-actions">{actions}</div>}
           {meta && meta.length > 0 && (
@@ -127,7 +98,16 @@ export function PageHero({
             </div>
           )}
         </div>
-        {!noPhotos && <HeroPhoto seed={title} images={images} />}
+        {visual ? <div className="page-hero-visual">{visual}</div> : !noPhotos && (
+          <div className="page-hero-visual">
+            {images?.length ? <HeroPhotos photos={images} /> : (
+              <>
+                <Disc slug={player} size="hero" />
+                <p><b>{CUTOUTS[player]}</b> <PhotoCredit slug={player} /></p>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </section>
   )

@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Award, Flag, Trophy } from 'lucide-react'
 import { elephantsCallUp, getElephantsPlayer, KEY_ATTRS_BY_POSITION } from '@/lib/data/mock'
-import { Breadcrumb } from '@/components/site/PageHero'
-import { PlayerPhoto } from '@/components/site/PlayerPhoto'
+import { PageHero } from '@/components/site/PageHero'
+import { ElephantDisc } from '@/components/site/cards'
 import { PhotoCredit } from '@/components/site/PhotoCredit'
 import { StarRating, PositionChips, AttributePanel } from '@/components/site/PlayerAttributes'
 import { PlayerRadar } from '@/components/site/PlayerRadar'
@@ -34,28 +34,24 @@ export default async function ElephantsPlayerPage({ params }: { params: Promise<
 
   return (
     <main>
-      <section className="page-hero tone-forest">
-        <video className="page-hero-flag" src="/flags/cote-divoire-flottant-icone.mp4" autoPlay muted loop playsInline aria-hidden="true" />
-        <div className="page-hero-content">
-          <div style={{ padding: '0 0 8px' }}>
-            <Breadcrumb items={[{ label: 'Équipes nationales', href: '/equipes-nationales' }, { label: 'Éléphants', href: '/equipes-nationales/elephants' }, { label: player.name }]} />
-          </div>
-          <div style={{ alignItems: 'center', display: 'flex', gap: 24, marginTop: 8 }}>
-            <PlayerPhoto name={player.name} photoUrl={player.photoUrl} size={84} background="var(--forest)" />
-            <div>
-              <p className="eyebrow"><span /> {player.position} · <CountryFlag country={player.country} size={16} /> {player.club} ({player.country})</p>
-              <h1 style={{ fontSize: 'clamp(30px,4vw,48px)' }}>{player.name}</h1>
-              <PhotoCredit slug={player.slug} />
-            </div>
-          </div>
-          <div className="page-hero-meta">
-            <div><strong>{age(player.birthdate)}</strong><span>Âge</span></div>
-            <div><strong>{formatDate(player.birthdate)}</strong><span>Né le</span></div>
-            <div><strong>{player.club}</strong><span>Club</span></div>
-            <div><strong>{player.country}</strong><span>Championnat</span></div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={<>{player.position} · <CountryFlag country={player.country} size={16} /> {player.club} ({player.country})</>}
+        title={player.name}
+        breadcrumb={[{ label: 'Équipes nationales', href: '/equipes-nationales' }, { label: 'Éléphants', href: '/equipes-nationales/elephants' }, { label: player.name }]}
+        meta={[
+          { value: String(age(player.birthdate)), label: 'Âge' },
+          { value: formatDate(player.birthdate), label: 'Né le' },
+          { value: player.club, label: 'Club' },
+          { value: player.country, label: 'Championnat' },
+        ]}
+        visual={
+          <>
+            <ElephantDisc player={player} size="hero" />
+            <video className="disc-flag" src="/flags/cote-divoire-flottant-icone.mp4" autoPlay muted loop playsInline aria-hidden="true" />
+            <p><PhotoCredit slug={player.slug} /></p>
+          </>
+        }
+      />
 
       {player.note && (
         <section className="page-section tight" style={{ paddingBottom: 0 }}>

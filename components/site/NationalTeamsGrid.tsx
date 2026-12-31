@@ -3,6 +3,7 @@ import {
   elephantsNextWindow, lastElephantsFixture, lastResultsFor, nationalTeamNextWindow, nationalTeams, nextElephantsFixture, nextFixtureFor,
 } from '@/lib/data/mock'
 import { formatDate } from '@/lib/format'
+import { Disc } from './Disc'
 
 /** Grille des sept sélections : Éléphants mis en avant, prochain ou dernier match réel pour chacune. */
 export function NationalTeamsGrid() {
@@ -11,7 +12,8 @@ export function NationalTeamsGrid() {
   const nextCiv = nextElephantsFixture()
   return (
         <div className="h-teams">
-          <Link href="/equipes-nationales/elephants" className="h-team h-team-feature" style={{ ['--feature-img' as string]: 'url(/hero-photos/elephants-09.jpg)' }}>
+          <Link href="/equipes-nationales/elephants" className="h-team h-team-feature">
+            <Disc slug="franck-kessie" size="hero" />
             <span>Équipe A masculine · Champions d’Afrique 2024</span>
             <strong>Les Éléphants</strong>
             {elephants.ranking && <div className="h-team-rank"><b>{elephants.ranking}ᵉ</b><span>au classement FIFA</span></div>}

@@ -58,7 +58,7 @@ export default async function OfficialProfilePage({ params }: { params: Promise<
 
       <section className="page-section tight">
         <div style={{ alignItems: 'center', display: 'flex', gap: 24, flexWrap: 'wrap' }}>
-          <PersonPortrait seed={person.name} size={110} />
+          <PersonPortrait seed={person.name} size={150} />
           <div>
             <p className="section-tag">{config.label}</p>
             <h1 style={{ fontSize: 'clamp(28px,4vw,42px)', letterSpacing: '-.03em', margin: '6px 0' }}>{person.name}</h1>

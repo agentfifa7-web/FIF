@@ -3,8 +3,10 @@
 import Link from 'next/link'
 import { ArrowRight, MapPin, CalendarDays, Play, Trophy } from 'lucide-react'
 import type { Article, Club, Competition, Match, Player, Video } from '@/lib/data/types'
-import { getClubById, getStadiumById, cityName, clubLeagueLabel } from '@/lib/data/mock'
-import { formatDate, matchWhen, age, awaitingScore, readableOn } from '@/lib/format'
+import { getClubById, getStadiumById, cityName, clubLeagueLabel, type RealCallUp } from '@/lib/data/mock'
+import { CUTOUTS, Disc, Shirt, surname } from './Disc'
+import { CountryFlag } from './CountryFlag'
+import { formatDate, matchWhen, age, awaitingScore } from '@/lib/format'
 import { useLiveMatch } from '@/lib/liveMatch'
 import { NewsThumb } from './NewsThumb'
 
@@ -103,32 +105,52 @@ export function MatchCard({ match }: { match: Match }) {
 
 export function ClubCard({ club }: { club: Club }) {
   return (
-    <Link href={`/clubs/${club.slug}`} className="entity-card">
-      <ClubCrest club={club} size={52} />
-      <div>
-        <strong>{club.name}</strong>
-        <span>{[cityName(club.cityId), clubLeagueLabel(club)].filter(Boolean).join(' · ')}</span>
-      </div>
-      <ArrowRight />
+    <Link href={`/clubs/${club.slug}`} className="p-tile">
+      <Disc light><ClubCrest club={club} size={120} /></Disc>
+      <strong>{club.name}</strong>
+      <span>{[cityName(club.cityId), clubLeagueLabel(club)].filter(Boolean).join(' · ')}</span>
     </Link>
   )
 }
 
-export function PlayerCard({ player }: { player: Player }) {
+/** Maillot neutre avec le vrai numéro, sinon le vrai écusson : ni visage ni couleurs de club inventés. */
+export function ClubShirt({ club, number }: { club?: Club; number?: number }) {
+  return (
+    <>
+      <Shirt number={number} colors={['#fff', '#087443']} ink="#033B23" viewBox="-20 70 800 800" />
+      {number === undefined && club && <span className="disc-crest"><ClubCrest club={club} size={64} /></span>}
+    </>
+  )
+}
+
+export function PlayerCard({ player, detail }: { player: Player; detail?: string }) {
   const club = getClubById(player.clubId)
   return (
-    <Link href={`/joueurs/${player.slug}`} className="entity-card player-card">
-      <span className="avatar-wrap">
-        <span className="avatar" style={{ background: club?.colors[0], ['--avatar-fg' as string]: readableOn(club?.colors[0]) }}>{player.name.split(' ').map((n) => n[0]).join('')}</span>
-        {club && <span className="avatar-crest-badge avatar-crest-badge-sm"><ClubCrest club={club} size={16} /></span>}
-      </span>
-      <div>
-        <strong>{player.squadNumber ? `N°${player.squadNumber} ` : ''}{player.name}</strong>
-        <span>{player.positionDetail ?? player.position} · {player.birthdate ? `${age(player.birthdate)} ans · ` : ''}{club?.shortName}</span>
-      </div>
-      <ArrowRight />
+    <Link href={`/joueurs/${player.slug}`} className="p-tile">
+      <Disc><ClubShirt club={club} number={player.squadNumber} /></Disc>
+      <strong>{player.name}</strong>
+      <span>{club && <ClubCrest club={club} size={20} />} {detail ?? [player.positionDetail ?? player.position, player.birthdate && `${age(player.birthdate)} ans`, club?.shortName].filter(Boolean).join(' · ')}</span>
     </Link>
   )
+}
+
+/** Convoqué des Éléphants : photo détourée, sinon portrait rond, sinon maillot floqué. */
+export function ElephantCard({ player }: { player: RealCallUp }) {
+  const first = player.name.slice(0, -surname(player.name).length).trim()
+  return (
+    <Link href={`/equipes-nationales/elephants/${player.slug}`} className="p-tile is-elephant">
+      <ElephantDisc player={player} />
+      <strong><small>{first}</small> {surname(player.name)}</strong>
+      <span><CountryFlag country={player.country} size={18} /> {player.club}</span>
+      {player.note && <em>{player.note}</em>}
+    </Link>
+  )
+}
+
+export function ElephantDisc({ player, size }: { player: RealCallUp; size?: 'hero' | 'tile' }) {
+  if (CUTOUTS[player.slug]) return <Disc slug={player.slug} size={size} />
+  if (player.photoUrl) return <Disc><span className="disc-slide is-active" style={{ backgroundImage: `url(${player.photoUrl})` }} /></Disc>
+  return <Disc><Shirt label={surname(player.name)} viewBox="-20 70 800 800" /></Disc>
 }
 
 export function NewsCard({ article, featured = false }: { article: Article; featured?: boolean }) {

@@ -72,7 +72,7 @@ export function PlayerExplorer({ players }: { players: Player[] }) {
 
       {searching ? (
         <>
-          <div className="card-grid cols-4">
+          <div className="p-grid">
             {flatResults.map((p) => <PlayerCard key={p.id} player={p} />)}
           </div>
           {filtered.length > 60 && (
@@ -89,7 +89,7 @@ export function PlayerExplorer({ players }: { players: Player[] }) {
                   <b style={{ fontSize: 13, letterSpacing: '.02em' }}>{club.name}</b>
                   <span style={{ color: 'var(--muted)', fontSize: 12 }}>{roster.length} joueur{roster.length > 1 ? 's' : ''}</span>
                 </div>
-                <div className="card-grid cols-4">
+                <div className="p-grid">
                   {roster.slice(0, 4).map((p) => <PlayerCard key={p.id} player={p} />)}
                 </div>
                 {roster.length > 4 && (

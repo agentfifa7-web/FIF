@@ -4,16 +4,9 @@ import Link from 'next/link'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { elephantsCallUp } from '@/lib/data/mock'
+import { CUTOUTS, Shirt, cutout, surname } from '@/components/site/Disc'
 import { PhotoCredit } from '@/components/site/PhotoCredit'
 
-// Joueurs dont la photo a été détourée (public/players/elephants/hero/<slug>.webp).
-// Les autres convoqués apparaissent avec un maillot floqué à leur nom.
-const CUTOUTS = new Set([
-  'franck-kessie', 'abdoul-ouattara', 'abdoulaye-kante', 'alban-lafont', 'amad-diallo', 'bazoumana-toure', 'christ-inao-oulai',
-  'elye-wahi', 'emmanuel-agbadou', 'evan-ndicka', 'hassane-kamara', 'ibrahim-sangare', 'kassoum-ouattara', 'luck-zogbe',
-  'malick-yalcouye', 'martial-godo', 'mohamed-kone', 'nicolas-pepe', 'oumar-diakite', 'oumar-solet', 'ousmane-diomande', 'patrick-zabi',
-  'yahia-fofana', 'yan-diomande', 'yaya-kader-fofana',
-])
 const DELAY = 4600
 
 const SLOGAN = ['La fierté', 'd’une nation,', 'la passion', 'd’un peuple.']
@@ -21,27 +14,12 @@ const SLOGAN = ['La fierté', 'd’une nation,', 'la passion', 'd’un peuple.']
 const sloganStart = SLOGAN.map((_, i) => SLOGAN.slice(0, i).join('').length)
 
 // Le défilé commence par Franck Kessié et répartit les maillots entre les photos.
-const withPhoto = elephantsCallUp.filter((p) => CUTOUTS.has(p.slug))
-const withShirt = elephantsCallUp.filter((p) => !CUTOUTS.has(p.slug))
+const withPhoto = elephantsCallUp.filter((p) => CUTOUTS[p.slug])
+const withShirt = elephantsCallUp.filter((p) => !CUTOUTS[p.slug])
 const start = Math.max(0, withPhoto.findIndex((p) => p.slug === 'franck-kessie'))
 const photos = [...withPhoto.slice(start), ...withPhoto.slice(0, start)]
 const every = Math.max(1, Math.floor(photos.length / (withShirt.length || 1)))
 const squad = [...photos.flatMap((p, i) => ((i + 1) % every === 0 && withShirt[(i + 1) / every - 1] ? [p, withShirt[(i + 1) / every - 1]] : [p])), ...withShirt.slice(Math.floor(photos.length / every))]
-
-const cutout = (slug: string) => `/players/elephants/hero/${slug}.webp`
-const surname = (name: string) => name.split(' ').at(-1)!
-
-function Shirt({ name }: { name: string }) {
-  return (
-    <svg viewBox="-60 -190 880 880">
-      <path d="M268 150 C320 182 440 182 492 150 L610 196 C660 218 690 300 716 420 L600 462 L574 392 L580 760 L180 760 L186 392 L160 462 L44 420 C70 300 100 218 150 196 Z" fill="#f77f00" />
-      <path d="M268 150 C320 182 440 182 492 150 L506 156 C446 206 314 206 254 156 Z" fill="#087443" />
-      <path d="M44 420 L50 394 L168 436 L160 462 Z M716 420 L710 394 L592 436 L600 462 Z" fill="#087443" />
-      <path d="M186 392 L180 760 L206 760 L200 330 Z M574 392 L580 760 L554 760 L560 330 Z" fill="#d96a00" />
-      <text x="380" y="330" textAnchor="middle" fontSize={Math.min(80, 500 / name.length)} fontWeight={900} fill="#fff" letterSpacing="2">{name.toLocaleUpperCase('fr')}</text>
-    </svg>
-  )
-}
 
 // Places visibles de l'anneau : 0 au premier plan, ±1 derrière, ±2 invisibles, prêtes à entrer.
 const SLOTS = [-2, -1, 0, 1, 2]
@@ -113,7 +91,7 @@ export function SquadHero() {
           return (
             <div key={p.slug} className="sq-player" data-slot={slot} aria-hidden="true">
               <div>
-                {CUTOUTS.has(p.slug) ? <img src={cutout(p.slug)} alt="" width={760} height={760} draggable={false} fetchPriority={slot ? 'low' : 'high'} /> : <Shirt name={surname(p.name)} />}
+                {CUTOUTS[p.slug] ? <img src={cutout(p.slug)} alt="" width={760} height={760} draggable={false} fetchPriority={slot ? 'low' : 'high'} /> : <Shirt label={surname(p.name)} />}
               </div>
             </div>
           )

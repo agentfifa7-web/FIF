@@ -1,41 +1,14 @@
-const TONES = ['#087443', '#c85a00', '#0b1110', '#064D2C', '#7a4706', '#6d2d6d', '#0a5c33', '#a4501f']
-
-function hashString(value: string) {
-  let h = 0
-  for (let i = 0; i < value.length; i++) h = (h * 31 + value.charCodeAt(i)) >>> 0
-  return h
-}
-
-function toneFor(seed: string) {
-  return TONES[hashString(seed) % TONES.length]
-}
-
 /**
- * Generated institutional-portrait placeholder (silhouette bust on a brand
- * tone) — used wherever the platform needs a "photo" for a real named role
- * (president, executive committee, coaches, referees, officials, agents)
- * without claiming to hold an actual photograph of that person.
+ * Silhouette sur le disque du site : tient lieu de photo pour une personne
+ * réelle (dirigeant, entraîneur, arbitre, agent) dont nous n'avons pas de portrait.
  */
-export function PersonPortrait({ seed, size = 96, rounded = true }: { seed: string; size?: number; rounded?: boolean }) {
-  const tone = toneFor(seed)
+export function PersonPortrait({ seed, size = 96 }: { seed: string; size?: number }) {
   return (
-    <svg
-      viewBox="0 0 200 240"
-      width={size}
-      height={size * 1.2}
-      role="img"
-      aria-label={`Portrait — ${seed}`}
-      style={{ borderRadius: rounded ? 'var(--radius-md)' : 0, display: 'block', flexShrink: 0 }}
-    >
-      <defs>
-        <linearGradient id={`pg-${hashString(seed)}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={tone} />
-          <stop offset="1" stopColor="#041b12" />
-        </linearGradient>
-      </defs>
-      <rect x="0" y="0" width="200" height="240" fill={`url(#pg-${hashString(seed)})`} />
-      <circle cx="100" cy="96" r="42" fill="#fff" opacity="0.92" />
-      <path d="M28,238 C28,178 56,150 100,150 C144,150 172,178 172,238 Z" fill="#fff" opacity="0.92" />
+    <svg viewBox="0 0 200 200" role="img" aria-label={`Portrait — ${seed}`} style={{ display: 'block', flexShrink: 0, height: size, width: size }}>
+      <circle cx="100" cy="100" r="95" fill="#fff" stroke="var(--fif-green-600)" strokeWidth="8" />
+      <circle cx="100" cy="100" r="82" fill="var(--fif-orange)" />
+      <circle cx="100" cy="80" r="28" fill="var(--fif-green-950)" />
+      <path d="M46 161.7 C48 132 70 116 100 116 C130 116 152 132 154 161.7 A82 82 0 0 1 46 161.7 Z" fill="var(--fif-green-950)" />
     </svg>
   )
 }

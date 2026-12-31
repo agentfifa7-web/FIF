@@ -43,7 +43,7 @@ export default async function CommissionPage({ params }: { params: Promise<{ slu
           <div className="card-grid cols-2" style={{ marginTop: 16 }}>
             {members.map((m) => (
               <Link key={m.id} href={`/federation/comite/${m.slug}`} className="entity-card">
-                <PersonPortrait seed={m.name} size={44} />
+                <PersonPortrait seed={m.name} size={56} />
                 <div><strong>{m.name}</strong><span>{m.role}</span></div>
               </Link>
             ))}

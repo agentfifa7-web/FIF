@@ -2,8 +2,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Award, Flag, Info, QrCode, Trophy } from 'lucide-react'
 import { players, getPlayer, getClubById, nationalTeams, KEY_ATTRS_BY_POSITION } from '@/lib/data/mock'
-import { Breadcrumb, HeroCarousel } from '@/components/site/PageHero'
-import { ClubCrest } from '@/components/site/cards'
+import { PageHero } from '@/components/site/PageHero'
+import { Disc } from '@/components/site/Disc'
+import { ClubCrest, ClubShirt } from '@/components/site/cards'
 import { StarRating, PositionChips, AttributePanel } from '@/components/site/PlayerAttributes'
 import { PlayerRadar } from '@/components/site/PlayerRadar'
 import { radarAxesFor } from '@/lib/attributes'
@@ -34,28 +35,18 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
 
   return (
     <main>
-      <section className="page-hero tone-forest">
-        <HeroCarousel seed={player.name} />
-        <div className="page-hero-content">
-          <div className="breadcrumb"><Link href="/">Accueil</Link><span>›</span><Link href="/joueurs">Joueurs</Link><span>›</span><b>{player.name}</b></div>
-          <div style={{ alignItems: 'center', display: 'flex', gap: 24, marginTop: 8 }}>
-            <span className="avatar-wrap" style={{ height: 84, width: 84 }}>
-              <span className="avatar" style={{ background: club?.colors[0], fontSize: 22, height: 84, width: 84 }}>{player.name.split(' ').map((n) => n[0]).join('')}</span>
-              {club && <span className="avatar-crest-badge"><ClubCrest club={club} size={28} /></span>}
-            </span>
-            <div>
-              <p className="eyebrow"><span /> {player.squadNumber ? `N°${player.squadNumber} · ` : ''}{player.positionDetail ?? player.position} · {club?.name}</p>
-              <h1 style={{ fontSize: 'clamp(30px,4vw,48px)' }}>{player.name}</h1>
-            </div>
-          </div>
-          <div className="page-hero-meta">
-            {player.birthdate && <div><strong>{age(player.birthdate)}</strong><span>Âge</span></div>}
-            <div><strong>{player.stats.matches}</strong><span>Matchs joués</span></div>
-            <div><strong>{player.stats.goals}</strong><span>Buts</span></div>
-            <div><strong>{player.stats.assists}</strong><span>Passes décisives</span></div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={<>{club && <ClubCrest club={club} size={24} />} {[player.squadNumber && `N°${player.squadNumber}`, player.positionDetail ?? player.position, club?.name].filter(Boolean).join(' · ')}</>}
+        title={player.name}
+        breadcrumb={[{ label: 'Joueurs', href: '/joueurs' }, { label: player.name }]}
+        meta={[
+          ...(player.birthdate ? [{ value: String(age(player.birthdate)), label: 'Âge' }] : []),
+          { value: String(player.stats.matches), label: 'Matchs joués' },
+          { value: String(player.stats.goals), label: 'Buts' },
+          { value: String(player.stats.assists), label: 'Passes décisives' },
+        ]}
+        visual={<Disc><ClubShirt club={club} number={player.squadNumber} /></Disc>}
+      />
 
       <section className="page-section tight" style={{ paddingBottom: 0 }}>
         <p className="press-source-note"><Info size={13} /> {player.autoProfile

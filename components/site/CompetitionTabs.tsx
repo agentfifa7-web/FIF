@@ -6,7 +6,7 @@ import type { Competition, Match, Player, Referee, StandingRow } from '@/lib/dat
 import { getClubById } from '@/lib/data/mock'
 import { useLiveMatches } from '@/lib/liveMatch'
 import { RankingTable, Tabs } from './widgets'
-import { ClubCard, MatchCard } from './cards'
+import { ClubCard, MatchCard, PlayerCard } from './cards'
 import { PersonPortrait } from './PersonPortrait'
 
 const TABS = ['Présentation', 'Classement', 'Calendrier', 'Résultats', 'Buteurs', 'Passeurs', 'Statistiques', 'Clubs', 'Joueurs', 'Arbitres'] as const
@@ -189,30 +189,22 @@ export function CompetitionTabs({
             {poules.map((p) => (
               <div key={p.label} style={{ marginBottom: 28 }}>
                 <p className="section-tag">{p.label} — {p.clubIds.length} clubs</p>
-                <div className="card-grid" style={{ marginTop: 12 }}>
+                <div className="p-grid">
                   {p.clubIds.map((id) => getClubById(id)).filter(Boolean).map((c) => c && <ClubCard key={c.id} club={c} />)}
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="card-grid">
+          <div className="p-grid">
             {clubs.map((c) => c && <ClubCard key={c.id} club={c} />)}
           </div>
         )
       )}
 
       {tab === 'Joueurs' && (
-        <div className="card-grid">
-          {compPlayers.map((p) => {
-            const club = getClubById(p.clubId)
-            return (
-              <Link href={`/joueurs/${p.slug}`} className="entity-card" key={p.id}>
-                <PersonPortrait seed={p.name} size={44} />
-                <div><strong>{p.name}</strong><span>{p.positionDetail ?? p.position} · {club?.name}</span></div>
-              </Link>
-            )
-          })}
+        <div className="p-grid">
+          {compPlayers.map((p) => <PlayerCard key={p.id} player={p} />)}
           {!compPlayers.length && <p className="lede">Aucun joueur enregistré pour cette compétition.</p>}
         </div>
       )}
@@ -221,7 +213,7 @@ export function CompetitionTabs({
         <div className="card-grid">
           {officiatingReferees.map(({ referee, count }) => (
             <Link href={`/officiels/arbitres/${referee.slug}`} className="entity-card" key={referee.id}>
-              <PersonPortrait seed={referee.name} size={44} />
+              <PersonPortrait seed={referee.name} size={56} />
               <div><strong>{referee.name}</strong><span>{referee.category} · {count} match{count > 1 ? 's' : ''} sur cette compétition</span></div>
             </Link>
           ))}

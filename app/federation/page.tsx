@@ -62,8 +62,8 @@ export default async function FederationPage() {
         <p className="section-tag">Présidence</p>
         <Link href="/federation/president" className="president-preview">
           {presidentProfile.photoUrl
-            ? <img src={presidentProfile.photoUrl} alt={presidentProfile.name} width={90} style={{ borderRadius: 'var(--radius-md)', objectFit: 'cover' }} />
-            : <PersonPortrait seed={presidentProfile.photoSeed} size={90} />}
+            ? <img src={presidentProfile.photoUrl} alt={presidentProfile.name} className="round-photo" width={110} height={110} />
+            : <PersonPortrait seed={presidentProfile.photoSeed} size={110} />}
           <div>
             <strong>{presidentProfile.name}</strong>
             <span>{presidentProfile.role} · depuis {presidentProfile.since} · réélu le 12 septembre 2026</span>
@@ -80,16 +80,16 @@ export default async function FederationPage() {
         <div className="card-grid" style={{ marginTop: 16 }}>
           <Link href="/federation/president" className="entity-card">
             {presidentProfile.photoUrl
-              ? <img src={presidentProfile.photoUrl} alt={presidentProfile.name} width={44} style={{ borderRadius: 8, objectFit: 'cover' }} />
-              : <PersonPortrait seed={presidentProfile.photoSeed} size={44} />}
+              ? <img src={presidentProfile.photoUrl} alt={presidentProfile.name} className="round-photo" width={64} height={64} />
+              : <PersonPortrait seed={presidentProfile.photoSeed} size={64} />}
             <div><strong>{presidentProfile.name}</strong><span>Président</span></div>
             <ArrowRight />
           </Link>
           {executiveCommittee.map((m) => (
             <Link key={m.id} href={`/federation/comite/${m.slug}`} className="entity-card">
               {m.photoUrl
-                ? <img src={m.photoUrl} alt={m.name} width={44} style={{ borderRadius: 8, objectFit: 'cover' }} />
-                : <PersonPortrait seed={m.name} size={44} />}
+                ? <img src={m.photoUrl} alt={m.name} className="round-photo" width={64} height={64} />
+                : <PersonPortrait seed={m.name} size={64} />}
               <div><strong>{m.name}</strong><span>{m.role}{m.since === 2026 ? ' · nouveau' : ''}</span></div>
               <ArrowRight />
             </Link>

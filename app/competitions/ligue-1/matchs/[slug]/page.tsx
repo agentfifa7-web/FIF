@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { Info, MapPin } from 'lucide-react'
 import type { RealLeagueMatchEvent, RealLeagueMatchSubstitution } from '@/lib/data/mock'
 import { realLigue1Matches, getRealLeagueMatch, getClubByName } from '@/lib/data/mock'
-import { Breadcrumb } from '@/components/site/PageHero'
+import { PageHero } from '@/components/site/PageHero'
 import { ClubCrest } from '@/components/site/cards'
 import { formatDateLong } from '@/lib/format'
 import { loadCms } from '@/lib/cms/server'
@@ -39,20 +39,17 @@ export default async function LigueUnMatchPage({ params }: { params: Promise<{ s
 
   return (
     <main>
-      <section className="page-hero tone-forest">
-        <div className="page-hero-content">
-          <div style={{ padding: '0 0 8px' }}>
-            <Breadcrumb items={[{ label: 'Compétitions', href: '/competitions' }, { label: 'Ligue 1', href: '/competitions/ligue-1' }, { label: matchLabel }]} />
-          </div>
-          <p className="eyebrow"><span /> Ligue 1 LONACI · Journée {match.matchday} · Terminé</p>
-          <h1 style={{ fontSize: 'clamp(28px,4vw,44px)' }}>{matchLabel}</h1>
-          <div className="page-hero-meta">
-            <div><strong>{match.homeScore} - {match.awayScore}</strong><span>Score final</span></div>
-            <div><strong>{formatDateLong(match.date)}</strong><span>Date</span></div>
-            {match.venue && <div><strong>{match.venue}</strong><span>Stade</span></div>}
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={`Ligue 1 LONACI · Journée ${match.matchday} · Terminé`}
+        title={matchLabel}
+        breadcrumb={[{ label: 'Compétitions', href: '/competitions' }, { label: 'Ligue 1', href: '/competitions/ligue-1' }, { label: matchLabel }]}
+        meta={[
+          { value: `${match.homeScore} - ${match.awayScore}`, label: 'Score final' },
+          { value: formatDateLong(match.date), label: 'Date' },
+          ...(match.venue ? [{ value: match.venue, label: 'Stade' }] : []),
+        ]}
+        noPhotos
+      />
 
       <section className="page-section tight">
         <div className="next-card" style={{ maxWidth: 560 }}>

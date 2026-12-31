@@ -34,8 +34,8 @@ export default async function ExecutiveMemberPage({ params }: { params: Promise<
       <section className="page-section tight">
         <div style={{ alignItems: 'center', display: 'flex', gap: 24, flexWrap: 'wrap' }}>
           {member.photoUrl
-            ? <img src={member.photoUrl} alt={member.name} width={110} style={{ borderRadius: 'var(--radius-md)', display: 'block', objectFit: 'cover' }} />
-            : <PersonPortrait seed={member.name} size={110} />}
+            ? <img src={member.photoUrl} alt={member.name} className="round-photo" width={150} height={150} />
+            : <PersonPortrait seed={member.name} size={150} />}
           <div>
             <p className="section-tag">{member.role} · Comité exécutif {member.since === 2026 ? 'depuis 2026' : 'depuis 2022 (reconduit en 2026)'}</p>
             <h1 style={{ fontSize: 'clamp(28px,4vw,42px)', letterSpacing: '-.03em', margin: '6px 0' }}>{member.name}</h1>
