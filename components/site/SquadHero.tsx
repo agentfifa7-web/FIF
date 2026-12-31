@@ -11,7 +11,7 @@ import { PhotoCredit } from '@/components/site/PhotoCredit'
 const CUTOUTS = new Set([
   'franck-kessie', 'abdoul-ouattara', 'abdoulaye-kante', 'alban-lafont', 'amad-diallo', 'bazoumana-toure', 'christ-inao-oulai',
   'elye-wahi', 'emmanuel-agbadou', 'evan-ndicka', 'hassane-kamara', 'ibrahim-sangare', 'kassoum-ouattara', 'luck-zogbe',
-  'malick-yalcouye', 'mohamed-kone', 'nicolas-pepe', 'oumar-diakite', 'oumar-solet', 'ousmane-diomande', 'patrick-zabi',
+  'malick-yalcouye', 'martial-godo', 'mohamed-kone', 'nicolas-pepe', 'oumar-diakite', 'oumar-solet', 'ousmane-diomande', 'patrick-zabi',
   'yahia-fofana', 'yan-diomande',
 ])
 const DELAY = 4600
