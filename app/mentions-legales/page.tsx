@@ -32,7 +32,7 @@ export default async function MentionsLegalesPage() {
         <h2 id="credits-photos">Crédits photos des Éléphants</h2>
         <p>Ces photos viennent de Wikimedia Commons, sous licence libre. Elles ont été recadrées, et détourées pour la page d’accueil ; ces versions restent sous la même licence. Leurs auteurs ne sont pas liés à la FIF et ne la recommandent pas.</p>
         <ul>
-          {Object.entries(photoCredits).map(([slug, c]) => (
+          {Object.entries(photoCredits).filter(([, c]) => c.license).map(([slug, c]) => (
             <li key={slug}>{c.name} : <a href={c.source} rel="noopener noreferrer">{c.author}</a>, <a href={c.licenseUrl} rel="license noopener noreferrer">{c.license}</a></li>
           ))}
         </ul>
