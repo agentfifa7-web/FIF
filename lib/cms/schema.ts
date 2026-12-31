@@ -550,7 +550,7 @@ const tickets: CollectionSchema = {
     const date = str(v.date)
     const id = e?.id ?? e?.slug ?? `${slugify(`${home} ${away}`)}-${date || Date.now().toString(36)}`
     const side = (name: string, prev?: any) => (prev?.name === name ? prev : name === 'Côte d’Ivoire' || name === "Côte d'Ivoire"
-      ? { name: 'Côte d’Ivoire', shortName: 'Éléphants', flag: '🇨🇮', crestUrl: '/fif-logo.png' }
+      ? { name: 'Côte d’Ivoire', shortName: 'Éléphants' }
       : { name, shortName: name })
     return {
       ...e, id, slug: id, category: str(v.category), competition: str(v.competition),

@@ -97,7 +97,12 @@ export default function HomePage() {
             {results.map((m) => (
               <Link key={m.id} href={`/matches/${m.id}`} className="h-res">
                 <small>{competitions.find((c) => c.id === m.competitionId)?.name} · {formatDate(m.date)}</small>
-                <span>{getClubById(m.homeClubId)?.name} – {getClubById(m.awayClubId)?.name}</span>
+                <span className="h-res-teams">
+                  {[m.homeClubId, m.awayClubId].map((id) => {
+                    const club = getClubById(id)
+                    return <span key={id}>{club && <ClubCrest club={club} size={24} />}{club?.name}</span>
+                  })}
+                </span>
                 <b>{m.homeScore}-{m.awayScore}</b>
                 {m.scoreConfirmed === false && <em>Score à confirmer</em>}
               </Link>

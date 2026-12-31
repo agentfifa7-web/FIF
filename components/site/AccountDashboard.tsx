@@ -1,5 +1,6 @@
 'use client'
 
+import { CountryFlag } from './CountryFlag'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { CreditCard, GraduationCap, Heart, IdCard, LogOut, Package, ShoppingBag, Ticket, UserRound } from 'lucide-react'
@@ -102,7 +103,7 @@ export function AccountDashboard({ nextMatch, news }: { nextMatch: React.ReactNo
         ) : (
           <>
             <div className="supporter-teams">
-              {team && <Link href={team.href} className="supporter-team"><i>🇨🇮</i>{team.name}</Link>}
+              {team && <Link href={team.href} className="supporter-team"><CountryFlag country="Côte d’Ivoire" size={26} />{team.name}</Link>}
               {club && <Link href={club.href} className="supporter-team">{club.crestUrl ? <img src={club.crestUrl} alt="" /> : <i>⚽</i>}{club.name}</Link>}
               {!team && !club && <span className="lede" style={{ fontSize: 14 }}>Aucune équipe choisie.</span>}
             </div>

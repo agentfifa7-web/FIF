@@ -1,3 +1,4 @@
+import { CountryFlag, hasFlag } from './CountryFlag'
 import Link from 'next/link'
 import { CalendarDays, MapPin } from 'lucide-react'
 import type { TicketEvent, TicketSide } from '@/lib/data/tickets'
@@ -7,7 +8,7 @@ export function SideBadge({ side, size = 56 }: { side: TicketSide; size?: number
   return (
     <div className="ev-side">
       <span className="ev-crest" style={{ height: size, width: size }}>
-        {side.flag && !side.crestUrl ? <span style={{ fontSize: size * 0.6 }}>{side.flag}</span>
+        {hasFlag(side.name) ? <CountryFlag country={side.name} size="100%" />
           : side.crestUrl ? <img src={side.crestUrl} alt="" /> : <b>{side.shortName.slice(0, 3).toUpperCase()}</b>}
       </span>
       <strong>{side.name}</strong>

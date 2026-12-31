@@ -1,5 +1,6 @@
 'use client'
 
+import { CountryFlag } from './CountryFlag'
 import { cityName } from '@/lib/data/mock'
 import { supportClub, supportTeamName } from '@/lib/data/supporters'
 import { fanLevelProgress, type FanProfile } from '@/lib/fan'
@@ -26,7 +27,7 @@ export function FanIdCard({ profile, compact = false }: { profile: FanProfile; c
         </div>
       </div>
       <div className="fan-id-teams">
-        {team && <span>🇨🇮 {team}</span>}
+        {team && <span><CountryFlag country="Côte d’Ivoire" size={16} /> {team}</span>}
         {club && <span>{club.crestUrl ? <img src={club.crestUrl} alt="" /> : '⚽'} {club.name}</span>}
         {!team && !club && <span>Équipe à choisir</span>}
       </div>

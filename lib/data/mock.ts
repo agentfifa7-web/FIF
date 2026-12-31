@@ -5996,7 +5996,6 @@ export interface RealCallUp {
   name: string
   club: string
   country: string
-  flag: string
   position: 'Gardien' | 'Défenseur' | 'Milieu' | 'Attaquant'
   note?: string
   birthdate: string
@@ -6028,19 +6027,6 @@ interface RealCallUpRaw {
   /** Niveau (0-100) calibré à partir de données Football Manager 24/25/26 (CA/PA, notes
    *  de rôle) trouvées pour ce joueur — sinon le niveau reste tiré aléatoirement. */
   tierOverride?: number
-}
-
-const COUNTRY_FLAG: Record<string, string> = {
-  Turquie: '🇹🇷',
-  Belgique: '🇧🇪',
-  Grèce: '🇬🇷',
-  Italie: '🇮🇹',
-  Portugal: '🇵🇹',
-  Angleterre: '🇬🇧',
-  Espagne: '🇪🇸',
-  'Arabie saoudite': '🇸🇦',
-  Autriche: '🇦🇹',
-  France: '🇫🇷',
 }
 
 // Statistiques réelles (championnat/coupe de club de la saison en cours +
@@ -6331,7 +6317,6 @@ function buildElephantsProfile(p: RealCallUpRaw): Omit<RealCallUp, 'flag'> {
 
 export const elephantsCallUp: RealCallUp[] = elephantsCallUpRaw
   .map(buildElephantsProfile)
-  .map((p) => ({ ...p, flag: COUNTRY_FLAG[p.country] ?? '' }))
 
 // Étoiles Niveau actuel / Potentiel — calculées par rang au sein de la sélection (25 joueurs).
 {
@@ -6399,7 +6384,6 @@ export interface RealFixtureResult {
 export interface RealFixture {
   slug: string
   opponent: string
-  opponentFlag: string
   date: string
   time: string
   venue: string
@@ -6411,11 +6395,9 @@ export interface RealFixture {
   result?: RealFixtureResult
 }
 
-export const elephantsFlag = '🇨🇮'
-
 export const elephantsFixtures: RealFixture[] = [
   {
-    slug: 'elephants-ghana-2026-09-24', opponent: 'Ghana', opponentFlag: '🇬🇭', date: '2026-09-24', time: '19:00', venue: 'Stade de la Paix, Bouaké', competition: 'Éliminatoires CAN 2027 — Groupe C', home: true,
+    slug: 'elephants-ghana-2026-09-24', opponent: 'Ghana', date: '2026-09-24', time: '19:00', venue: 'Stade de la Paix, Bouaké', competition: 'Éliminatoires CAN 2027 — Groupe C', home: true,
     ticketCategories: [{ name: 'VIP', price: 25000, available: 400 }, { name: 'Tribune officielle', price: 15000, available: 2200 }, { name: 'Tribune populaire', price: 5000, available: 12000 }],
     result: {
       civScore: 2,
@@ -6454,7 +6436,7 @@ export const elephantsFixtures: RealFixture[] = [
     },
   },
   {
-    slug: 'elephants-somalie-2026-09-29', opponent: 'Somalie', opponentFlag: '🇸🇴', date: '2026-09-29', time: '19:00', venue: 'Stade Félix Houphouët-Boigny, Abidjan', competition: 'Éliminatoires CAN 2027 — Groupe C', home: true,
+    slug: 'elephants-somalie-2026-09-29', opponent: 'Somalie', date: '2026-09-29', time: '19:00', venue: 'Stade Félix Houphouët-Boigny, Abidjan', competition: 'Éliminatoires CAN 2027 — Groupe C', home: true,
     ticketCategories: [{ name: 'VIP', price: 25000, available: 500 }, { name: 'Tribune officielle', price: 15000, available: 3000 }, { name: 'Tribune populaire', price: 5000, available: 15000 }],
     result: {
       civScore: 2,
@@ -6482,7 +6464,7 @@ export const elephantsFixtures: RealFixture[] = [
       source: 'Résultat réel confirmé par la presse ivoirienne, africaine et internationale (Supersport CI, Abidjan.net, Foot Mercato, Africa Top Sports, AfricaSoccer, ESPN) — victoire 2-0 arrachée en fin de match, 0-0 à la pause ; la Côte d’Ivoire prend la tête du groupe C. Minutes des buts légèrement différentes selon les sources (Gboho entre la 87e et la 89e, Touré à 90+4 ou 90+5). Compositions : Afrique-sur7 et Africa Top Sports ; triple changement vers la 65e (Wahi, Pépé et Oulaï remplacés par Rayan Fofana, Patrick Zabi et Bazoumana Touré — seul le remplacement de Pépé par Touré est attribué précisément), Gboho entré à la place de Kessié (82e).',
     },
   },
-  { slug: 'elephants-cameroun-2026-10-03', opponent: 'Cameroun', opponentFlag: '🇨🇲', date: '2026-10-03', time: '19:00', venue: 'Stade Alassane Ouattara, Ebimpé', competition: 'Match amical', home: true, ticketCategories: [{ name: 'VIP', price: 50000, available: 600 }, { name: 'Tribune centrale', price: 10000, available: 6000 }, { name: 'Tribune latérale', price: 5000, available: 18000 }, { name: 'Virages (populaire)', price: 2000, available: 30000 }],
+  { slug: 'elephants-cameroun-2026-10-03', opponent: 'Cameroun', date: '2026-10-03', time: '19:00', venue: 'Stade Alassane Ouattara, Ebimpé', competition: 'Match amical', home: true, ticketCategories: [{ name: 'VIP', price: 50000, available: 600 }, { name: 'Tribune centrale', price: 10000, available: 6000 }, { name: 'Tribune latérale', price: 5000, available: 18000 }, { name: 'Virages (populaire)', price: 2000, available: 30000 }],
     result: {
       civScore: 0,
       opponentScore: 1,
@@ -6491,7 +6473,7 @@ export const elephantsFixtures: RealFixture[] = [
       ],
       source: 'Résultat réel confirmé par la presse ivoirienne, camerounaise et internationale (Foot Mercato, Connectionivoirienne, Africa Top Sports, Camfoot, Afrik-Foot, VAVEL, ESPN) — défaite 1-0 des Éléphants, alignés avec une équipe largement remaniée, à Ebimpé. 0-0 à la pause, but de Bil Nsongo dès la reprise (46e). Compositions et passeur décisif non retenus : les sources divergent ou ne donnent que des noms partiels.',
     } },
-  { slug: 'elephants-gambie-2026-11-12', opponent: 'Gambie', opponentFlag: '🇬🇲', date: '2026-11-12', time: '19:00', venue: 'Stade de la Paix, Bouaké', competition: 'Éliminatoires CAN 2027 — Groupe C', home: true, ticketCategories: [],
+  { slug: 'elephants-gambie-2026-11-12', opponent: 'Gambie', date: '2026-11-12', time: '19:00', venue: 'Stade de la Paix, Bouaké', competition: 'Éliminatoires CAN 2027 — Groupe C', home: true, ticketCategories: [],
     result: {
       civScore: 2,
       opponentScore: 1,
@@ -6502,7 +6484,7 @@ export const elephantsFixtures: RealFixture[] = [
       ],
       source: 'Résultat réel confirmé par l’AIP, Fratmat, Koaci, Foot Africa, Bénin Web TV et AfricaSoccer — victoire 2-1 au stade de la Paix de Bouaké, la Côte d’Ivoire prend seule la tête du groupe C (9 points après trois journées). Buts de Malick Yalcouyé (17e, passe de Nicolas Pépé) et d’Elye Wahi (24e, passe de Yan Diomandé, premier but en sélection), réduction du score de Musa Barrow (38e, passe d’Alagie Saine) selon l’AIP.',
     } },
-  { slug: 'gambie-elephants-2026-11-17', opponent: 'Gambie', opponentFlag: '🇬🇲', date: '2026-11-17', time: '16:00', venue: 'Independence Stadium, Bakau', competition: 'Éliminatoires CAN 2027 — Groupe C', home: false, ticketCategories: [],
+  { slug: 'gambie-elephants-2026-11-17', opponent: 'Gambie', date: '2026-11-17', time: '16:00', venue: 'Independence Stadium, Bakau', competition: 'Éliminatoires CAN 2027 — Groupe C', home: false, ticketCategories: [],
     result: {
       civScore: 2,
       opponentScore: 2,
@@ -6930,7 +6912,7 @@ export const fanLevels: FanLevel[] = [
   { id: 'lvl-1', order: 1, name: 'Nouveau Fan', icon: '🟢', minXp: 0, perks: ['Carte Fan ID numérique', 'Quiz et pronostics'] },
   { id: 'lvl-2', order: 2, name: 'Supporter', icon: '⚪', minXp: 500, perks: ['Titre « Supporter » sur votre Fan ID'] },
   { id: 'lvl-3', order: 3, name: 'Passionné', icon: '🟠', minXp: 1500, perks: ['Titre « Passionné » sur votre Fan ID'] },
-  { id: 'lvl-4', order: 4, name: '12e Homme', icon: '🇨🇮', minXp: 3500, perks: ['Titre « 12e Homme » sur votre Fan ID'] },
+  { id: 'lvl-4', order: 4, name: '12e Homme', icon: '📣', minXp: 3500, perks: ['Titre « 12e Homme » sur votre Fan ID'] },
   { id: 'lvl-5', order: 5, name: 'Ultra Fan', icon: '🔥', minXp: 7000, perks: ['Titre « Ultra Fan » sur votre Fan ID'] },
   { id: 'lvl-6', order: 6, name: 'Légende', icon: '🏆', minXp: 12000, perks: ['Titre « Légende » sur votre Fan ID'] },
   { id: 'lvl-7', order: 7, name: 'Icône du Football Ivoirien', icon: '👑', minXp: 20000, perks: ['Titre « Icône » sur votre Fan ID'] },
@@ -6962,7 +6944,7 @@ export const xpActions: XpAction[] = [
 ]
 
 export const fanBadges: FanBadge[] = [
-  { id: 'b-1', slug: 'premier-match', category: 'Supporter', name: 'Premier Match', icon: '🇨🇮', description: 'A suivi son premier match des Éléphants sur la plateforme.', xpReward: 20 },
+  { id: 'b-1', slug: 'premier-match', category: 'Supporter', name: 'Premier Match', icon: '🎟️', description: 'A suivi son premier match des Éléphants sur la plateforme.', xpReward: 20 },
   { id: 'b-2', slug: 'premier-stade', category: 'Supporter', name: 'Premier Stade', icon: '🏟️', description: 'A fait son premier check-in Football Tour.', xpReward: 40 },
   { id: 'b-3', slug: '10-matchs', category: 'Supporter', name: '10 matchs suivis', icon: '⚽', description: 'A suivi 10 matchs.', xpReward: 50 },
   { id: 'b-4', slug: '50-matchs', category: 'Supporter', name: '50 matchs suivis', icon: '⚽', description: 'A suivi 50 matchs.', xpReward: 150 },

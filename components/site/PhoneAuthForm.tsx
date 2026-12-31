@@ -115,7 +115,7 @@ export function PhoneAuthForm({ mode }: { mode: 'signup' | 'login' }) {
         <label htmlFor="phone">Numéro de téléphone</label>
         <div className="phone-input">
           <select aria-label="Indicatif pays" value={dial} onChange={(e) => setDial(e.target.value)}>
-            {DIAL_CODES.map((d) => <option key={d.code} value={d.code}>{d.code === '+225' ? '🇨🇮 +225' : d.label}</option>)}
+            {DIAL_CODES.map((d) => <option key={d.code} value={d.code}>{d.label}</option>)}
           </select>
           <input id="phone" type="tel" inputMode="tel" autoComplete="tel-national" required placeholder={dial === '+225' ? '07 08 09 10 11' : 'Numéro'} value={local} onChange={(e) => setLocal(e.target.value)} />
         </div>

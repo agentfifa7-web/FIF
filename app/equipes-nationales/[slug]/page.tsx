@@ -1,9 +1,10 @@
+import { CountryFlag } from '@/components/site/CountryFlag'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CalendarDays, MapPin, Trophy } from 'lucide-react'
 import {
   getTeam, nationalTeams, nationalSquads, getPlayerById, getCoachById, nextFixtureFor, lastResultsFor, getStadiumById, getClubById,
-  elephantsCoach, elephantsCallUp, elephantsCallUpDate, elephantsFixtures, elephantsFlag, elephantsNextWindow, nationalTeamNextWindow,
+  elephantsCoach, elephantsCallUp, elephantsCallUpDate, elephantsFixtures, elephantsNextWindow, nationalTeamNextWindow,
 } from '@/lib/data/mock'
 import { PageHero } from '@/components/site/PageHero'
 import { SubNav } from '@/components/site/SubNav'
@@ -97,9 +98,9 @@ export default async function NationalTeamPage({ params }: { params: Promise<{ s
                   <Link href={`/equipes-nationales/elephants/matchs/${f.slug}`} className="fx-card" key={f.slug}>
                     <span className="fx-comp">{f.competition}</span>
                     <div className="fx-teams">
-                      <span className="fx-side"><span className="fx-flag">{elephantsFlag}</span>Côte d’Ivoire</span>
+                      <span className="fx-side"><CountryFlag country="Côte d’Ivoire" size={56} />Côte d’Ivoire</span>
                       <b className="fx-score">{f.result ? `${f.result.civScore} – ${f.result.opponentScore}` : 'VS'}</b>
-                      <span className="fx-side"><span className="fx-flag">{f.opponentFlag}</span>{f.opponent}</span>
+                      <span className="fx-side"><CountryFlag country={f.opponent} size={56} />{f.opponent}</span>
                     </div>
                     <span className="fx-meta"><CalendarDays size={15} aria-hidden /> {formatDate(f.date)}{f.result ? ' · Terminé' : ` · ${f.time}`}</span>
                     <span className="fx-meta"><MapPin size={15} aria-hidden /> {f.venue}</span>
@@ -114,9 +115,9 @@ export default async function NationalTeamPage({ params }: { params: Promise<{ s
                 <div className="fx-card">
                   <span className="fx-comp">Dernier résultat · {lastResult.competition}</span>
                   <div className="fx-teams">
-                    <span className="fx-side"><span className="fx-flag">🇨🇮</span>Côte d’Ivoire</span>
+                    <span className="fx-side"><CountryFlag country="Côte d’Ivoire" size={56} />Côte d’Ivoire</span>
                     <b className="fx-score">{lastResult.result.civ} – {lastResult.result.opp}</b>
-                    <span className="fx-side"><span className="fx-flag fx-flag-text">{lastResult.opponent.slice(0, 3).toUpperCase()}</span>{lastResult.opponent}</span>
+                    <span className="fx-side"><CountryFlag country={lastResult.opponent} size={56} />{lastResult.opponent}</span>
                   </div>
                   {lastResult.result.confirmed === false && <span className="badge badge-orange">Score à confirmer</span>}
                   <span className="fx-meta"><CalendarDays size={15} aria-hidden /> {formatDate(lastResult.date)} · {lastResult.home ? 'Domicile' : 'Extérieur'}</span>
@@ -128,9 +129,9 @@ export default async function NationalTeamPage({ params }: { params: Promise<{ s
                 <div className="fx-card">
                   <span className="fx-comp">Prochain match · {fixture.competition}</span>
                   <div className="fx-teams">
-                    <span className="fx-side"><span className="fx-flag">🇨🇮</span>Côte d’Ivoire</span>
+                    <span className="fx-side"><CountryFlag country="Côte d’Ivoire" size={56} />Côte d’Ivoire</span>
                     <b className="fx-score">VS</b>
-                    <span className="fx-side"><span className="fx-flag fx-flag-text">{fixture.opponent.slice(0, 3).toUpperCase()}</span>{fixture.opponent}</span>
+                    <span className="fx-side"><CountryFlag country={fixture.opponent} size={56} />{fixture.opponent}</span>
                   </div>
                   <span className="fx-meta"><CalendarDays size={15} aria-hidden /> {formatDate(fixture.date)} · {fixture.timeConfirmed === false ? 'heure à confirmer' : formatTime(fixture.date)}</span>
                   <span className="fx-meta"><MapPin size={15} aria-hidden /> {fixtureStadium?.name ?? fixture.venue} · {fixture.home ? 'Domicile' : 'Extérieur'}</span>
@@ -155,7 +156,7 @@ export default async function NationalTeamPage({ params }: { params: Promise<{ s
                       <span className="avatar-wrap"><PlayerPhoto name={p.name} photoUrl={p.photoUrl} size={52} background="var(--forest)" /></span>
                       <div>
                         <strong>{p.name}</strong>
-                        <span>{p.flag} {p.club}</span>
+                        <span><CountryFlag country={p.country} size={16} /> {p.club}</span>
                         {p.note && <span style={{ color: 'var(--fif-orange-text)' }}>{p.note}</span>}
                       </div>
                     </Link>

@@ -25,7 +25,6 @@ export interface TicketSide {
   name: string
   shortName: string
   crestUrl?: string
-  flag?: string
 }
 
 export interface TicketEvent {
@@ -54,7 +53,7 @@ function clubSide(name: string): TicketSide {
   return { name: club?.name ?? name, shortName: club?.shortName ?? name, crestUrl: club?.crestUrl }
 }
 
-const CIV: TicketSide = { name: 'Côte d’Ivoire', shortName: 'Éléphants', flag: '🇨🇮', crestUrl: '/fif-logo.png' }
+const CIV: TicketSide = { name: 'Côte d’Ivoire', shortName: 'Éléphants' }
 
 /** 2e journée de Ligue 1 2026-2027 — affiches officielles (FIF), dates et
  *  stades non encore communiqués au moment de la mise à jour. */
@@ -66,7 +65,7 @@ export const ticketEvents: TicketEvent[] = [
     category: 'Éléphants',
     competition: 'Match amical international — fenêtre FIFA d’octobre',
     home: CIV,
-    away: { name: 'Cameroun', shortName: 'Lions Indomptables', flag: '🇨🇲' },
+    away: { name: 'Cameroun', shortName: 'Lions Indomptables' },
     date: '2026-10-03',
     time: '19:00',
     stadium: { name: 'Stade olympique Alassane-Ouattara', city: 'Ebimpé (Abidjan)', capacity: 60000 },
@@ -88,7 +87,7 @@ export const ticketEvents: TicketEvent[] = [
     category: 'Éléphants',
     competition: 'Éliminatoires CAN 2027 — 3e journée, groupe C',
     home: CIV,
-    away: { name: 'Gambie', shortName: 'Scorpions', flag: '🇬🇲' },
+    away: { name: 'Gambie', shortName: 'Scorpions' },
     date: '2026-11-12',
     time: '19:00',
     stadium: { name: 'Stade de la Paix', city: 'Bouaké', capacity: 40000 },

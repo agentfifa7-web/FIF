@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { elephantsFixtures, getElephantsFixture, elephantsCallUp, elephantsFlag } from '@/lib/data/mock'
+import { elephantsFixtures, getElephantsFixture, elephantsCallUp } from '@/lib/data/mock'
 import { Breadcrumb } from '@/components/site/PageHero'
 import { MatchSheetForm } from '@/components/site/MatchSheetForm'
 import { formatDate } from '@/lib/format'
@@ -35,7 +35,7 @@ export default async function ElephantsMatchSheetPage({ params }: { params: Prom
       <section className="page-section tight">
         <MatchSheetForm
           matchId={fixture.slug}
-          matchLabel={`${fixture.competition} · ${formatDate(fixture.date)} · ${elephantsFlag} Côte d’Ivoire vs ${fixture.opponentFlag} ${fixture.opponent}`}
+          matchLabel={`${fixture.competition} · ${formatDate(fixture.date)} · Côte d’Ivoire vs ${fixture.opponent}`}
           homeClub={fixture.home ? elephantsRef : opponentRef}
           awayClub={fixture.home ? opponentRef : elephantsRef}
           homePlayers={fixture.home ? elephantsPlayers : []}

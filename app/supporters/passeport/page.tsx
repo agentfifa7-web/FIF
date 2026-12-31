@@ -1,5 +1,6 @@
 'use client'
 
+import { CountryFlag } from '@/components/site/CountryFlag'
 import { CheckCircle2, Circle } from 'lucide-react'
 import { buildFootballMapZones } from '@/lib/data/ci-geo'
 import { useFanProfile, checkInStadium } from '@/lib/fan'
@@ -8,7 +9,7 @@ import { IvoryCoastMap } from '@/components/site/IvoryCoastMap'
 import { PageHero } from '@/components/site/PageHero'
 
 const STAMPS = [
-  { icon: '🇨🇮', label: 'Match des Éléphants' },
+  { icon: <CountryFlag country="Côte d’Ivoire" size={16} />, label: 'Match des Éléphants' },
   { icon: '🏆', label: 'Finale Coupe Nationale FIF' },
   { icon: '⚽', label: 'Match de Ligue 1' },
   { icon: '👩', label: 'Match féminin' },

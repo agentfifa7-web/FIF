@@ -4,11 +4,18 @@ import { Info } from 'lucide-react'
 import { competitions, getCompetition, standingsFor, topScorersFor, topAssistsFor, refereesFor, matches, players, getClubById, realLigue1TopAssists, scorersFromMatches, goalCoverage, publishedStandingFor, PUBLISHED_TOP_SCORERS, PUBLISHED_NAMED_STANDINGS, PUBLISHED_NAMED_RESULTS, clubs, samePersonName } from '@/lib/data/mock'
 import { PageHero } from '@/components/site/PageHero'
 import { CompetitionTabs } from '@/components/site/CompetitionTabs'
+import { ClubCrest } from '@/components/site/cards'
 import { RankingTable } from '@/components/site/widgets'
 import { MatchdayList } from '@/components/site/MatchdayList'
 import { MatchdayPicker } from '@/components/site/MatchdayPicker'
 import { SubNav } from '@/components/site/SubNav'
 import { loadCms } from '@/lib/cms/server'
+
+/** Club cité par son nom dans une source : écusson seulement si nous avons le vrai. */
+function NamedClub({ name }: { name: string }) {
+  const club = clubs.find((c) => c.name === name && c.crestUrl)
+  return <span className="named-club">{club && <ClubCrest club={club} size={22} />}{name}</span>
+}
 
 export async function generateStaticParams() {
   await loadCms()
@@ -126,7 +133,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
                     <thead><tr><th>#</th><th className="align-left">Club</th><th>J</th><th>Pts</th><th>Diff.</th></tr></thead>
                     <tbody>
                       {namedStanding.rows.map(([club, played, points, diff], i) => (
-                        <tr key={club}><td>{i + 1}</td><td className="align-left">{club}</td><td>{played}</td><td><b>{points}</b></td><td>{diff > 0 ? `+${diff}` : diff}</td></tr>
+                        <tr key={club}><td>{i + 1}</td><td className="align-left"><NamedClub name={club} /></td><td>{played}</td><td><b>{points}</b></td><td>{diff > 0 ? `+${diff}` : diff}</td></tr>
                       ))}
                     </tbody>
                   </table>
@@ -145,9 +152,9 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
                       <tbody>
                         {r.results.map((m) => (
                           <tr key={`${m.home}-${m.away}`}>
-                            <td className="align-left">{m.home}</td>
+                            <td className="align-left"><NamedClub name={m.home} /></td>
                             <td><b>{m.homeScore} – {m.awayScore}</b>{m.confirmed ? null : <span className="muted"> à conf.</span>}</td>
-                            <td className="align-left">{m.away}{m.detail ? <div className="muted">{m.detail}</div> : null}</td>
+                            <td className="align-left"><NamedClub name={m.away} />{m.detail ? <div className="muted">{m.detail}</div> : null}</td>
                           </tr>
                         ))}
                       </tbody>

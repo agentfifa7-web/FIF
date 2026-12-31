@@ -1,6 +1,7 @@
+import { CountryFlag } from '@/components/site/CountryFlag'
 import Link from 'next/link'
 import { ClipboardList } from 'lucide-react'
-import { competitions, matches, getClubById, elephantsFixtures, elephantsFlag } from '@/lib/data/mock'
+import { competitions, matches, getClubById, elephantsFixtures } from '@/lib/data/mock'
 import { PageHero } from '@/components/site/PageHero'
 import { awaitingScore, formatDate } from '@/lib/format'
 import { MatchSheetIndicator } from '@/components/site/MatchSheetIndicator'
@@ -55,7 +56,7 @@ export default async function MatchSheetIndexPage() {
             <Link href={`/admin/feuille-de-match/elephants/${f.slug}`} className="entity-card" key={f.slug}>
               <ClipboardList size={18} color="var(--fif-orange-text)" />
               <div>
-                <strong>{elephantsFlag} Côte d’Ivoire vs {f.opponentFlag} {f.opponent}</strong>
+                <strong><CountryFlag country="Côte d’Ivoire" size={16} /> Côte d’Ivoire vs <CountryFlag country={f.opponent} size={16} /> {f.opponent}</strong>
                 <span>{formatDate(f.date)} · {f.competition}</span>
               </div>
               <MatchSheetIndicator matchId={f.slug} />

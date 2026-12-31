@@ -1,3 +1,4 @@
+import { CountryFlag } from '@/components/site/CountryFlag'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Award, Flag, Trophy } from 'lucide-react'
@@ -42,7 +43,7 @@ export default async function ElephantsPlayerPage({ params }: { params: Promise<
           <div style={{ alignItems: 'center', display: 'flex', gap: 24, marginTop: 8 }}>
             <PlayerPhoto name={player.name} photoUrl={player.photoUrl} size={84} background="var(--forest)" />
             <div>
-              <p className="eyebrow"><span /> {player.position} · {player.flag} {player.club} ({player.country})</p>
+              <p className="eyebrow"><span /> {player.position} · <CountryFlag country={player.country} size={16} /> {player.club} ({player.country})</p>
               <h1 style={{ fontSize: 'clamp(30px,4vw,48px)' }}>{player.name}</h1>
               <PhotoCredit slug={player.slug} />
             </div>

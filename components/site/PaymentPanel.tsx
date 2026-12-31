@@ -108,7 +108,7 @@ export function PaymentPanel({ amount, description, defaultPhone, onPaid, cta = 
         <div className="text-field">
           <label htmlFor="pay-phone">Numéro {current.label}</label>
           <div className="phone-input">
-            <select aria-label="Indicatif" defaultValue="+225" disabled><option>🇨🇮 +225</option></select>
+            <select aria-label="Indicatif" defaultValue="+225" disabled><option>+225</option></select>
             <input id="pay-phone" type="tel" inputMode="tel" required placeholder="07 08 09 10 11" value={local} onChange={(e) => setLocal(e.target.value)} />
           </div>
         </div>

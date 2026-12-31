@@ -1,8 +1,9 @@
+import { CountryFlag } from '@/components/site/CountryFlag'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CalendarDays, MapPin } from 'lucide-react'
 import type { RealFixtureEvent, RealFixtureSubstitution } from '@/lib/data/mock'
-import { elephantsFixtures, getElephantsFixture, elephantsFlag, elephantsCallUp } from '@/lib/data/mock'
+import { elephantsFixtures, getElephantsFixture, elephantsCallUp } from '@/lib/data/mock'
 import { Breadcrumb } from '@/components/site/PageHero'
 import { PlayerPhoto } from '@/components/site/PlayerPhoto'
 import { LivePreview } from '@/components/site/ElephantsMatchTools'
@@ -47,12 +48,12 @@ export default async function ElephantsMatchPage({ params }: { params: Promise<{
       <section className="sb" aria-label="Tableau de score">
         <p className="sb-comp">{fixture.competition}</p>
         <div className="sb-teams">
-          <div className="sb-team"><span className="sb-flag">{elephantsFlag}</span><strong>Côte d’Ivoire</strong></div>
+          <div className="sb-team"><CountryFlag country="Côte d’Ivoire" size="clamp(72px, 9vw, 104px)" /><strong>Côte d’Ivoire</strong></div>
           <div className="sb-score">
             {result ? <b>{result.civScore} – {result.opponentScore}</b> : <b className="sb-vs">{fixture.time}</b>}
             <span>{result ? 'Terminé' : 'Coup d’envoi'}</span>
           </div>
-          <div className="sb-team"><span className="sb-flag">{fixture.opponentFlag}</span><strong>{fixture.opponent}</strong></div>
+          <div className="sb-team"><CountryFlag country={fixture.opponent} size="clamp(72px, 9vw, 104px)" /><strong>{fixture.opponent}</strong></div>
         </div>
         <h1 className="sr-only">{matchLabel}</h1>
         <div className="sb-meta">
