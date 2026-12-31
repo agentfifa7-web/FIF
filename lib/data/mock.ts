@@ -178,6 +178,22 @@ const REAL_CLUB_CRESTS: Record<string, string> = {
   'US Tchologo': '/crests/us-tchologo.jpg',
   'Yakro FC': '/crests/yakro-fc.png',
   'Zoman FC': '/crests/zoman-fc.jpg',
+  // Extraits des visuels de match et de classement publiés par les clubs, relayés par Mondialsport (saisons 2025-26 et 2026-27).
+  'Sirocco FC': '/crests/sirocco-fc.webp',
+  'Don Koff FC': '/crests/don-koff-fc.webp',
+  'JAC Zuénoula': '/crests/jac-zuenoula.webp',
+  'Siguilolo FC': '/crests/siguilolo-fc.webp',
+  'ES Bingerville': '/crests/es-bingerville.webp',
+  'Séwé Sport': '/crests/sewe-sport.webp',
+  'WAC': '/crests/wac.webp',
+  'Issia Wazy': '/crests/issia-wazy.webp',
+  'LYS FC': '/crests/lys-fc.webp',
+  'Agir FC': '/crests/agir-fc.webp',
+  'Atlantis FC': '/crests/atlantis-fc.webp',
+  '2 Plateaux FC': '/crests/2-plateaux-fc.webp',
+  'ESPI': '/crests/espi.webp',
+  'RFC Aboisso': '/crests/rfc-aboisso.webp',
+  'Nour FC': '/crests/nour-fc.webp',
 }
 
 const clubColorPairs: [string, string][] = [
