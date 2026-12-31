@@ -1,9 +1,11 @@
 // Service worker de l'application FIF.
 // - Pages : réseau d'abord (scores toujours à jour), copie en cache pour la
 //   consultation hors connexion ; à défaut, page « hors connexion ».
-// - Fichiers statiques (_next/static, icônes, écussons, photos) : cache d'abord.
+// - _next/static : cache d'abord (le nom du fichier change avec son contenu).
+// - Photos, écussons, icônes : réseau d'abord, car une photo peut être remplacée
+//   sous le même nom ; copie en cache hors connexion.
 // L'administration et les API ne sont jamais mises en cache.
-const VERSION = 'fif-v1'
+const VERSION = 'fif-v2'
 const PAGES = `${VERSION}-pages`
 const ASSETS = `${VERSION}-assets`
 const OFFLINE_URL = '/hors-ligne'
@@ -51,14 +53,17 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (isAsset(url)) {
+    const load = () => fetch(request).then((response) => {
+      if (response.ok) {
+        const copy = response.clone()
+        caches.open(ASSETS).then((cache) => cache.put(request, copy))
+      }
+      return response
+    })
     event.respondWith(
-      caches.match(request).then((cached) => cached || fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone()
-          caches.open(ASSETS).then((cache) => cache.put(request, copy))
-        }
-        return response
-      })),
+      url.pathname.startsWith('/_next/static/')
+        ? caches.match(request).then((cached) => cached || load())
+        : load().catch(async () => (await caches.match(request)) || Response.error()),
     )
   }
 })
