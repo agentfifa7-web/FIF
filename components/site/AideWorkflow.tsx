@@ -12,7 +12,7 @@ interface Program { title: string }
 function AideCard({ d }: { d: AideDossier }) {
   if (d.stage === 'Rejeté') {
     return (
-      <div className="entity-card" style={{ flexDirection: 'column', alignItems: 'stretch', padding: 24 }}>
+      <div className="entity-card is-panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div><strong>{d.programme}</strong><span className="muted-sm" style={{ display: 'block' }}>{d.club} · créé le {formatDate(d.createdAt)}</span></div>
           <span className="status-pill error"><XCircle size={12} style={{ verticalAlign: 'middle' }} /> Rejeté</span>
@@ -22,7 +22,7 @@ function AideCard({ d }: { d: AideDossier }) {
   }
   const idx = AIDE_STAGES.indexOf(d.stage as (typeof AIDE_STAGES)[number])
   return (
-    <div className="entity-card" style={{ flexDirection: 'column', alignItems: 'stretch', padding: 24 }}>
+    <div className="entity-card is-panel">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
         <div><strong>{d.programme}</strong><span className="muted-sm" style={{ display: 'block' }}>{d.club} · créé le {formatDate(d.createdAt)}</span></div>
         {d.stage === 'En instruction' ? (

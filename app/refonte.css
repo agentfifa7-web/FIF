@@ -94,7 +94,7 @@ body { -webkit-font-smoothing: antialiased; }
 .news-card h3, .h-news-item h3 { transition: color .2s var(--ease); }
 .news-card:hover h3, .h-news-item:hover h3 { color: var(--fif-green-600); }
 .entity-card, .stat-card, .info-tile, .h-comp-link { transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }
-.entity-card:hover, .h-comp-link:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.h-comp-link:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
 .h-comp-icon { background: var(--fif-green-100); color: var(--fif-green-600); }
 .h-comp-link:hover .h-comp-icon { background: var(--fif-orange); color: #fff; }
 
@@ -188,7 +188,7 @@ body { -webkit-font-smoothing: antialiased; }
 
 /* ---- Titres de section : même lettrage que l'entête */
 .page-section h2:not(.section-tag, .panel-title), .h-head h2 { color: var(--fif-green-950); font-stretch: 125%; font-weight: 900; letter-spacing: -.02em; text-transform: uppercase; }
-.dark-section h2:not(.section-tag, .panel-title), .section-brand h2 { color: #fff !important; }
+.section-brand h2 { color: #fff !important; }
 
 /* ---- Présentations de joueurs et de clubs */
 .p-grid { display: grid; gap: var(--sp-7) var(--sp-5); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); margin-top: var(--sp-5); }
@@ -425,3 +425,133 @@ a.chip:hover { background: var(--fif-green-100); }
 @media (max-width: 340px) {
   .sq-hero { --bar: 176px; }
 }
+
+/* =====================================================================
+   Contenu des pages : même langage que l'entête (4e étape)
+   Listes en lignes, chiffres géants, matchs sur fond vert, peu de cadres.
+   ===================================================================== */
+
+/* Petit titre seul en tête de section : il devient un vrai titre. */
+.page-section :is(p, h2).section-tag:not(:has(+ :is(h1, h2, h3))):not(:is(.dashboard-panel, .form-card, .info-tile, .sim-panel, aside) *) { color: var(--fif-green-950) !important; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 32px) !important; font-stretch: 125%; font-weight: 900; letter-spacing: -.02em; line-height: 1.08; margin: 0 0 var(--sp-4) !important; text-transform: uppercase; }
+
+/* Annuaires (personnes, clubs, compétitions, académies) : lignes de feuille de match */
+.card-grid:has(> .entity-card) { column-gap: var(--sp-7); row-gap: 0; }
+.entity-card, .dark-section .entity-card { --d: 76px; background: none; border: 0; border-bottom: 1px solid var(--gray-300); border-radius: 0; gap: 18px; min-height: 84px; padding: 16px 0; transition: border-color .2s var(--ease); }
+.entity-card strong { color: var(--fif-green-950); font-family: var(--font-display); font-size: 18px; font-stretch: 118%; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; overflow-wrap: break-word; white-space: normal; }
+.entity-card span { font-size: 15px; line-height: 1.4; }
+.entity-card > svg:not([role]) { color: var(--fif-green-600); height: 20px; transition: transform .25s var(--ease); width: 20px; }
+.entity-card .disc { margin: 0; }
+.entity-card .disc-clip, .entity-card .disc { font-size: 0; }
+a.entity-card:hover, button.entity-card:hover { box-shadow: none; transform: none; }
+a.entity-card:hover strong { color: var(--fif-orange-text); }
+a.entity-card:hover > svg:not([role]) { transform: translateX(4px); }
+a.entity-card:focus-visible { outline-offset: 4px; }
+
+/* Titres de groupes dans une liste (ligues, journées, dates) : un cran plus petit */
+.page-section > div > :is(p, h2).section-tag:not(:has(+ :is(h1, h2, h3))), .page-section > div > div > :is(p, h2).section-tag:not(:has(+ :is(h1, h2, h3))) { font-size: clamp(19px, 1.7vw, 24px) !important; }
+
+/* Chiffres */
+.stat-card { background: none; border: 0; border-top: 4px solid var(--fif-green-600); border-radius: 0; padding: 14px 0 20px; }
+.stat-card strong { color: var(--fif-orange-text); font-size: clamp(34px, 4vw, 56px); font-stretch: 125%; font-weight: 900; letter-spacing: -.03em; line-height: 1; overflow-wrap: anywhere; }
+.stat-card span { color: var(--gray-900); font-size: 16px; font-weight: 600; margin-top: 8px; }
+.stat-card small { font-size: 14px; opacity: 1; }
+
+/* Blocs de texte et services : aplat clair, sans cadre */
+.info-tile, .svc-card { background: var(--fif-green-50); border: 0; border-radius: var(--radius-md); padding: 24px; }
+.dark-section .info-tile, .dark-section .svc-card, .section-alt .info-tile, .section-alt .svc-card { background: #fff; }
+.info-tile strong, .svc-card strong { color: var(--fif-green-950); font-family: var(--font-display); font-size: 19px; font-stretch: 118%; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+.info-tile p, .svc-card span.desc { color: var(--gray-700) !important; font-size: 16px; }
+.svc-card:hover, a.info-tile:hover { background: var(--fif-green-100); box-shadow: none; }
+
+
+/* Panneaux, articles de boutique, jeux : mêmes aplats */
+.cp-card, .fan-play-card, .fan-rdv-card, .product-card { border: 0; }
+.cp-card, .fan-play-card { background: var(--fif-green-50); }
+.cp-card h3, .fan-play-card h3, .fan-play-card strong { font-weight: 800; }
+.section-alt .cp-card, .section-alt .fan-play-card { background: #fff; }
+.product-card { padding: 0; }
+.product-card:hover { box-shadow: none; }
+.product-card strong { color: var(--fif-green-950); font-family: var(--font-display); font-size: 17px; font-stretch: 112%; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+.product-card span, .product-card p { font-size: 14px; }
+
+/* Sélections nationales */
+.h-team:not(.h-team-feature) { background: var(--fif-green-950); border: 0; color: #fff; container-type: inline-size; transition: background .25s var(--ease), transform .25s var(--ease); }
+.h-team:not(.h-team-feature):hover { background: var(--fif-green-600); }
+.h-team:not(.h-team-feature) strong { font-size: min(27px, 11cqw); font-stretch: 125%; font-weight: 900; letter-spacing: -.02em; line-height: 1; text-transform: uppercase; }
+.h-team:not(.h-team-feature) :is(span, .h-team-next) { color: #d6e3db; }
+.h-team:not(.h-team-feature) .h-team-next { border-top: 1px solid rgba(255,255,255,.2); padding-top: 12px; }
+
+/* Bandeau de renvoi vers un espace ou une page */
+.president-preview { background: var(--fif-green-950); border: 0; border-radius: var(--radius-lg); color: #fff; padding: clamp(22px, 3vw, 34px); }
+.president-preview strong { font-family: var(--font-display); font-size: clamp(20px, 2vw, 28px); font-stretch: 125%; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+.president-preview span, .president-preview p { color: #d6e3db; font-size: 16px; }
+.president-preview > svg:last-child, .president-preview:hover > svg:last-child { color: var(--fif-orange); height: 28px; width: 28px; }
+.president-preview .round-photo { border-color: var(--fif-green-950); box-shadow: 0 0 0 3px var(--fif-orange); }
+
+/* Onglets */
+.tab-bar { border-bottom: 2px solid var(--gray-200); gap: clamp(20px, 3vw, 40px); }
+.tab { border-bottom-width: 4px; font-family: var(--font-display); font-size: 17px; font-stretch: 112%; font-weight: 700; padding: 14px 2px 12px; }
+.tab:hover { color: var(--fif-green-600); }
+.tab.active { color: var(--fif-green-950); font-weight: 800; }
+
+/* Affiches de matchs : écussons dans des disques blancs, sur le vert du site */
+.match-card, .fx-card { background: var(--fif-green-950); border: 0; border-radius: var(--radius-lg); color: #fff; }
+.match-card:hover, a.fx-card:hover { background: var(--fif-green-900); box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+.match-card-top, .match-card-bottom, .fx-meta, .fx-scorers { color: #d6e3db; }
+.match-card-top b, .match-card.status-done .match-card-top b { background: rgba(255,255,255,.14); color: #fff !important; }
+.match-card.status-live .match-card-top b { background: var(--fif-orange); color: var(--fif-green-950) !important; }
+.match-card.status-live .live-pill i { background: var(--fif-green-950); }
+.match-card-bottom { border-top-color: rgba(255,255,255,.16); }
+.match-card-bottom svg, .fx-meta svg, .fx-comp { color: #ffb27d !important; }
+.match-card-teams { align-items: flex-start; }
+.match-card-teams .club-crest { background: #fff; border-radius: 50%; box-shadow: 0 0 0 3px var(--fif-orange); height: 68px !important; padding: 12px; width: 68px !important; }
+.match-card-teams > div { gap: 14px; }
+.match-card-teams strong { color: #fff; font-family: var(--font-display); font-size: 30px; font-stretch: 125%; font-weight: 900; letter-spacing: -.03em; line-height: 68px; }
+
+/* Tableaux */
+.table-wrap { border: 0; border-radius: var(--radius-md); }
+.data-table { font-size: 16px; }
+.data-table thead th { background: var(--fif-green-950); color: #fff; letter-spacing: .02em; }
+.data-table td { border-color: var(--gray-200); }
+.data-table td b, .data-table td strong { color: var(--fif-green-950); font-family: var(--font-display); font-size: 18px; font-stretch: 118%; font-weight: 800; }
+.table-club { font-weight: 700; }
+
+/* Filtres */
+.filter-bar { background: var(--fif-green-50); }
+
+/* Actualités : le numéro de journée distingue les visuels */
+.nt-round, .news-image .nt-visual .nt-round { bottom: auto; color: #fff; font-family: var(--font-display); font-size: clamp(64px, 8vw, 120px); font-stretch: 125%; font-weight: 900; left: 14px; letter-spacing: -.05em; line-height: .9; position: absolute; top: 14px; }
+.news-card.featured .nt-visual .nt-logo { height: 46%; right: 8%; top: 16%; width: auto; }
+.h-news-thumb .nt-round { font-size: 34px; left: 10px; top: 10px; }
+
+/* Fiche posée en panneau (démarches, diagnostic) */
+.entity-card.is-panel { align-items: stretch; background: var(--fif-green-50); border: 0; border-radius: var(--radius-md); flex-direction: column; padding: 24px; }
+.entity-card.is-panel > div { flex: none; }
+.section-alt .entity-card.is-panel { background: #fff; }
+
+/* Compétitions, billetterie, formations */
+.cx-card, .ev-card, .h-comp-link { background: var(--fif-green-50); border: 0; }
+.section-alt :is(.cx-card, .ev-card, .h-comp-link), .h-comp-link.h-comp-link:hover { background: #fff; }
+.cx-card:hover, .ev-card:hover { background: var(--fif-green-100); }
+.h-comp-link strong, .course-card strong, .prog-card strong { color: var(--fif-green-950); font-family: var(--font-display); font-size: 18px; font-stretch: 116%; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+.course-card p, .prog-card p { font-size: 15px; }
+.h-news-lead .nt-visual .nt-logo { height: 46%; right: 8%; top: 16%; width: auto; }
+.product-desc { font-size: 14px; }
+.entity-card span svg { display: inline; }
+.tab { flex-shrink: 0; }
+
+@media (max-width: 640px) {
+  .president-preview:has(.round-photo) { align-items: flex-start; flex-wrap: wrap; }
+  .president-preview:has(.round-photo) > div { flex-basis: 100%; order: 1; }
+  .card-grid:has(> .stat-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Sur téléphone : les points restent visibles sans faire défiler. */
+  .data-table .col-wdl { display: none; }
+  .entity-card, .dark-section .entity-card { --d: 64px; }
+  .entity-card strong { font-size: 17px; }
+  .tab { font-size: 16px; }
+  .data-table { font-size: 15px; }
+}
+
+/* Liens posés sur les affiches vertes */
+.fx-card .text-link, .match-card .text-link, .fx-next .h-kicker { color: #ffb27d; }
+.status-pill.neutral, .badge-gray, .palmares em { color: var(--gray-700); }

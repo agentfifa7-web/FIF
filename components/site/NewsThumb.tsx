@@ -31,6 +31,7 @@ export function NewsThumb({ article }: { article: Article }) {
   }
   const Icon = CATEGORY_ICON[article.category] ?? Trophy
   const tone = TONE[article.category] ?? 'tone-deep'
+  const round = article.tags.find((t) => /^\d+(re|e) journée$/.test(t))
   return (
     <div className={`news-thumb nt-visual ${tone}`} role="img" aria-label={article.title}>
       <svg className="nt-pitch" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -40,6 +41,7 @@ export function NewsThumb({ article }: { article: Article }) {
         <rect x="6" y="30" width="20" height="40" />
         <rect x="134" y="30" width="20" height="40" />
       </svg>
+      {round && <b className="nt-round" aria-hidden>J{parseInt(round, 10)}</b>}
       <span className="nt-label"><Icon aria-hidden /> {article.category}</span>
       <img className="nt-logo" src="/fif-logo.png" alt="" width={44} height={44} loading="lazy" />
       <span className="nt-flag" aria-hidden><i /><i /><i /></span>

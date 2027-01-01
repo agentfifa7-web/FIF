@@ -49,7 +49,7 @@ export function LicenceWorkflow() {
       {ready && licence.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24, marginTop: 28 }}>
           {licence.map((d) => (
-            <div className="entity-card" style={{ flexDirection: 'column', alignItems: 'stretch', padding: 24 }} key={d.id}>
+            <div className="entity-card is-panel" key={d.id}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
                 <div><strong>{d.nom}</strong><span className="muted-sm" style={{ display: 'block' }}>{d.acteur} · créé le {formatDate(d.createdAt)}</span></div>
                 {d.stage !== 'Renouvellement' && (

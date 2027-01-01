@@ -112,7 +112,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
         <p className="lede" style={{ marginTop: 20 }}>{player.scoutReport.summary}</p>
         {player.traits.length > 0 && (
           <div style={{ marginTop: 20 }}>
-            <b style={{ fontSize: 12, letterSpacing: '.06em', color: '#8fa79a', textTransform: 'uppercase' }}>Caractéristiques du joueur</b>
+            <b style={{ fontSize: 12, letterSpacing: '.06em', color: 'var(--gray-500)', textTransform: 'uppercase' }}>Caractéristiques du joueur</b>
             <div className="chip-row" style={{ marginTop: 10 }}>
               {player.traits.map((t, i) => <span key={i} className="chip">{t}</span>)}
             </div>

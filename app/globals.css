@@ -537,15 +537,6 @@ h1, h2, h3, h4, h5, h6,
 .match-center-header {
   background: linear-gradient(135deg, var(--forest), #0a5c33);
 }
-.entity-card, .stat-card, .info-tile, .dashboard-card {
-  border-top-width: 3px;
-  border-top-color: var(--orange);
-}
-.card-grid > *:nth-child(even),
-.dashboard-grid > *:nth-child(even),
-.info-tiles > *:nth-child(even) {
-  border-top-color: var(--green);
-}
 .demo-badge { border-radius: 999px; }
 
 @media (max-width: 700px) {

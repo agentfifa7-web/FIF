@@ -30,7 +30,7 @@ export function ProjetClubModules() {
       {PROJET_MODULES.map((mod) => {
         const pct = moduleProgress(checked, mod)
         return (
-          <div className="entity-card" style={{ flexDirection: 'column', alignItems: 'stretch', padding: 22 }} key={mod.key}>
+          <div className="entity-card is-panel" key={mod.key}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
               <strong>{mod.label}</strong>
               <span className="status-pill ok">{pct}%</span>

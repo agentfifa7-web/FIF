@@ -42,7 +42,7 @@ export function ArbitrageWorkflow() {
       {ready && examen.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24, marginTop: 28 }}>
           {examen.map((d) => (
-            <div className="entity-card" style={{ flexDirection: 'column', alignItems: 'stretch', padding: 24 }} key={d.id}>
+            <div className="entity-card is-panel" key={d.id}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
                 <div><strong>{d.candidat}</strong><span className="muted-sm" style={{ display: 'block' }}>{d.categorie} · inscrit le {formatDate(d.createdAt)}</span></div>
                 {d.stage !== 'Résultat' && (

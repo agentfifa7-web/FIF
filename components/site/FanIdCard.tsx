@@ -19,7 +19,7 @@ export function FanIdCard({ profile, compact = false }: { profile: FanProfile; c
         <span>{profile.fifId}</span>
       </div>
       <div className="fan-id-card-body">
-        <PersonPortrait seed={profile.photoSeed} size={compact ? 56 : 84} />
+        <PersonPortrait seed={profile.pseudo} size={compact ? 56 : 84} />
         <div>
           <strong>{profile.pseudo}</strong>
           {profile.cityId && <span>{cityName(profile.cityId)}</span>}

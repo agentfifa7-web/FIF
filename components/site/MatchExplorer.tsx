@@ -60,7 +60,7 @@ export function MatchExplorer({ matches, mode }: { matches: Match[]; mode: 'cale
       {grouped.map(([day, list]) => (
         <div key={day} style={{ marginBottom: 32 }}>
           <p className="section-tag" style={{ marginBottom: 14 }}>{day.charAt(0).toUpperCase() + day.slice(1)}</p>
-          <div className="card-grid cols-4">
+          <div className="card-grid">
             {list.map((m) => <MatchCard key={m.id} match={m} />)}
           </div>
         </div>

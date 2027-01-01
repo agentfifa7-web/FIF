@@ -50,7 +50,7 @@ export function TransfertWorkflow({ clubs }: { clubs: ClubOption[] }) {
       {ready && transfert.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24, marginTop: 28 }}>
           {transfert.map((d) => (
-            <div className="entity-card" style={{ flexDirection: 'column', alignItems: 'stretch', padding: 24 }} key={d.id}>
+            <div className="entity-card is-panel" key={d.id}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 10 }}>
                 <div>
                   <strong>{d.joueur}</strong>

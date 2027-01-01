@@ -98,7 +98,7 @@ export function MatchCard({ match }: { match: Match }) {
         <strong>{live.homeScore !== null ? `${live.homeScore} - ${live.awayScore}` : 'VS'}</strong>
         <div><ClubCrest club={away} size={36} /><span>{away.shortName}</span></div>
       </div>
-      <div className="match-card-bottom"><MapPin /> {stadium?.name ?? match.venue ?? 'Stade à confirmer'}</div>
+      <div className="match-card-bottom"><MapPin /> {stadium?.name ?? (match.venue || 'Stade à confirmer')}</div>
     </Link>
   )
 }

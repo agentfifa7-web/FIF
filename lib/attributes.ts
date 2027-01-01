@@ -4,7 +4,7 @@ export function attributeColor(value: number) {
   if (value >= 17) return '#04642f'
   if (value >= 14) return 'var(--green)'
   if (value >= 10) return 'var(--ink)'
-  if (value >= 6) return 'var(--orange)'
+  if (value >= 6) return 'var(--fif-orange-text)'
   return '#c62828'
 }
 

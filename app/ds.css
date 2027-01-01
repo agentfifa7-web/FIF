@@ -59,7 +59,7 @@
   /* Grille */
   --container: 1280px;
   --gutter: clamp(20px, 4vw, 48px);
-  --page-x: max(var(--gutter), calc((100vw - var(--container)) / 2));
+  --page-x: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
 
   /* Formes */
   --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px;
@@ -158,14 +158,12 @@ img, video { max-width: 100%; }
 .breadcrumb a:hover { color: var(--fif-green-900); text-decoration: underline; }
 
 /* ---------------------------------------------------------------- Cartes */
-.entity-card, .stat-card, .info-tile, .dashboard-card, .dashboard-panel, .app-feature, .prog-card, .course-card, .product-card {
+.dashboard-card, .dashboard-panel, .app-feature, .prog-card, .course-card {
   border: 1px solid var(--gray-200) !important; border-radius: var(--radius-md) !important; box-shadow: none;
 }
-.entity-card, .stat-card, .info-tile, .dashboard-card { border-top-width: 1px !important; border-top-color: var(--gray-200) !important; }
 .entity-card { padding: 18px 20px; }
 .entity-card strong { font-size: 16px; }
 .entity-card span { font-size: 14px; }
-.entity-card:hover { border-color: var(--fif-green-600) !important; box-shadow: var(--shadow-md); transform: translateY(-2px); }
 .stat-card strong { font-family: var(--font-display); font-stretch: var(--wide); }
 .info-tile { background: #fff; }
 .dark-section .info-tile, .dark-section .entity-card { background: #fff; color: var(--gray-900); }
@@ -180,8 +178,6 @@ img, video { max-width: 100%; }
 .news-body h3 a:hover { color: var(--fif-green-600); }
 
 /* Cartes de match */
-.match-card { border: 1px solid var(--gray-200) !important; border-radius: var(--radius-md) !important; box-shadow: none !important; }
-.match-card:hover { border-color: var(--fif-green-600) !important; }
 
 /* Tableaux sportifs */
 .data-table, .ranking-table { font-size: 14px; }
@@ -691,8 +687,6 @@ a.fx-card:hover { border-color: var(--fif-green-600); box-shadow: var(--shadow-m
 .match-card.status-live .match-card-top b { background: var(--fif-orange-50); color: var(--fif-orange-text) !important; }
 .match-card-teams { margin: 18px 0 !important; }
 .match-card-teams span { font-size: 15px !important; white-space: normal !important; line-height: 1.2; }
-.match-card-teams strong { font-family: var(--font-display); font-stretch: var(--wide); font-size: 26px !important; }
-.match-card-teams img, .match-card-teams .club-crest { background: none !important; }
 .match-card-bottom { border-top: 1px solid var(--gray-100); font-size: 13px !important; padding-top: 12px; }
 .match-card-bottom svg { color: var(--fif-green-600); height: 14px !important; width: 14px !important; }
 .filter-bar { background: var(--gray-50); border-radius: var(--radius-md); padding: 16px; }
