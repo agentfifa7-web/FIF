@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Calendar, Info, Landmark, Mail, MapPin, Phone } from 'lucide-react'
 import {
-  presidentProfile, executiveCommittee, executiveCommitteeSourceNote, executiveCommitteeDepartures, federationManagementNote, commissions, officialDocuments,
+  presidentProfile, executiveCommittee, executiveCommitteeSourceNote, executiveCommitteeDepartures, federationManagement, commissions, officialDocuments,
   federationDirections, federationMilestones,
   clubs, players, referees, stadiums, regions, competitions,
 } from '@/lib/data/mock'
@@ -63,7 +63,7 @@ export default async function FederationPage() {
         <Link href="/federation/president" className="president-preview">
           {presidentProfile.photoUrl
             ? <img src={presidentProfile.photoUrl} alt={presidentProfile.name} className="round-photo" width={110} height={110} />
-            : <PersonPortrait seed={presidentProfile.photoSeed} size={110} />}
+            : <PersonPortrait seed={presidentProfile.name} size={110} />}
           <div>
             <strong>{presidentProfile.name}</strong>
             <span>{presidentProfile.role} · depuis {presidentProfile.since} · réélu le 12 septembre 2026</span>
@@ -81,7 +81,7 @@ export default async function FederationPage() {
           <Link href="/federation/president" className="entity-card">
             {presidentProfile.photoUrl
               ? <img src={presidentProfile.photoUrl} alt={presidentProfile.name} className="round-photo" width={64} height={64} />
-              : <PersonPortrait seed={presidentProfile.photoSeed} size={64} />}
+              : <PersonPortrait seed={presidentProfile.name} size={64} />}
             <div><strong>{presidentProfile.name}</strong><span>Président</span></div>
             <ArrowRight />
           </Link>
@@ -97,9 +97,13 @@ export default async function FederationPage() {
         </div>
         <p className="press-source-note" style={{ marginTop: 16 }}><Info size={13} /> {executiveCommitteeSourceNote}</p>
         <p className="lede" style={{ fontSize: 13, marginTop: 8 }}>Ne figurent plus au Comité exécutif depuis 2026 : {executiveCommitteeDepartures.join(', ')}.</p>
-        <h3 style={{ fontSize: 18, marginTop: 24 }}>Cabinet et direction exécutive</h3>
-        <p className="lede" style={{ fontSize: 15, marginTop: 8 }}>{federationManagementNote}</p>
-        <Link href="/actualites/armand-gohourou-directeur-de-cabinet-du-president-de-la-fif" className="text-link">Lire l’actualité</Link>
+        <h3 style={{ fontSize: 18, marginTop: 24 }}>Cabinet et directions</h3>
+        {federationManagement.map((n) => (
+          <div key={n.article} style={{ marginTop: 12 }}>
+            <p className="lede" style={{ fontSize: 15 }}>{n.text}</p>
+            <Link href={`/actualites/${n.article}`} className="text-link">Lire l’actualité</Link>
+          </div>
+        ))}
       </section>
 
       <section className="page-section tight dark-section" id="commissions">

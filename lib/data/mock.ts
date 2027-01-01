@@ -871,7 +871,11 @@ export const executiveCommittee: ExecutiveMember[] = REAL_EXECUTIVE_COMMITTEE.ma
 export const executiveCommitteeDepartures = ['Bonaventure Kalou (ancien international)', 'Cyrielle Domoraud (ancienne internationale)', 'Hamed Ouattara', 'Armand Gohourou (directeur exécutif jusqu’au 31 décembre 2026)']
 
 // Sources : Supersport CI (1er janvier 2027) et Mondialsport (17 et 31 décembre 2026) ; l'intérim de Pascal Deto vient de Mondialsport seul.
-export const federationManagementNote = 'Désiré Armand Gohourou est directeur de cabinet du président de la FIF. Il a quitté la direction exécutive le 31 décembre 2026. Selon Mondialsport, Pascal Deto assure l’intérim à ce poste.'
+// Départ de Lounis Hattab : Supersport CI (28 et 29 décembre 2026) et Mondialsport (29 décembre 2026).
+export const federationManagement: { text: string; article: string }[] = [
+  { text: 'Désiré Armand Gohourou est directeur de cabinet du président de la FIF. Il a quitté la direction exécutive le 31 décembre 2026. Selon Mondialsport, Pascal Deto assure l’intérim à ce poste.', article: 'armand-gohourou-directeur-de-cabinet-du-president-de-la-fif' },
+  { text: 'Lounis Hattab, directeur technique national depuis début 2025, quittera ses fonctions le 31 janvier 2027. La FIF a ouvert un appel à candidatures pour lui succéder.', article: 'lounis-hattab-quitte-la-direction-technique-nationale' },
+]
 
 export const presidentProfile = {
   name: 'Yacine Idriss Diallo',
@@ -8753,8 +8757,27 @@ const gohourouArticle: Article = {
   tags: ['Fédération', 'Nomination'],
 }
 
+const hattabArticle: Article = {
+  id: 'depart-hattab-dtn-2026-12',
+  slug: 'lounis-hattab-quitte-la-direction-technique-nationale',
+  title: 'Lounis Hattab quittera la Direction technique nationale le 31 janvier 2027',
+  category: 'Fédération',
+  excerpt: 'Le directeur technique national part deux ans avant la fin de son contrat, pour des raisons personnelles. La FIF a lancé un appel à candidatures.',
+  body: [
+    'La FIF a annoncé dans un communiqué, le 28 décembre 2026, le départ anticipé de son directeur technique national, Lounis Hattab. Il quittera ses fonctions le 31 janvier 2027.',
+    'En poste depuis début 2025, il avait un contrat jusqu’en janvier 2029. Il a demandé à mettre fin à sa mission pour des raisons personnelles. La FIF a pris acte de sa décision et salué son travail.',
+    'Le 29 décembre, la FIF a lancé un appel à candidatures pour le poste. La personne recrutée concevra la politique technique nationale, pour le football masculin, féminin et des jeunes, et supervisera la formation des entraîneurs.',
+    'Sources : Supersport CI (28 et 29 décembre 2026) et Mondialsport (29 décembre 2026).',
+  ],
+  author: 'Rédaction FIF Digital',
+  date: '2026-12-29T15:45:00Z',
+  image: '',
+  tags: ['Fédération', 'Direction technique nationale'],
+}
+
 export const articles: Article[] = [
   gohourouArticle,
+  hattabArticle,
   ...leagueRoundArticles('comp-l1', 'Ligue 1', 'Ligue 1'),
   ...leagueRoundArticles('comp-l2', 'Ligue 2', 'Compétitions'),
   ...elephantsArticles(),

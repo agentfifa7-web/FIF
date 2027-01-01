@@ -31,7 +31,7 @@ export default async function PresidentPage() {
           <div>
             {presidentProfile.photoUrl
               ? <img src={presidentProfile.photoUrl} alt={presidentProfile.name} width={220} height={223} style={{ borderRadius: 'var(--radius-md)', display: 'block', objectFit: 'cover' }} />
-              : <PersonPortrait seed={presidentProfile.photoSeed} size={220} />}
+              : <PersonPortrait seed={presidentProfile.name} size={220} />}
             <p className="lede" style={{ fontSize: 13, marginTop: 12 }}>{presidentProfile.birth}</p>
             <p className="lede" style={{ marginTop: 12 }}>{presidentProfile.summary}</p>
           </div>
