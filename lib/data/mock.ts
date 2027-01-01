@@ -868,7 +868,10 @@ export const executiveCommittee: ExecutiveMember[] = REAL_EXECUTIVE_COMMITTEE.ma
 }))
 
 // Membres du Comité exécutif 2022-2026 non reconduits sur la liste 2026.
-export const executiveCommitteeDepartures = ['Bonaventure Kalou (ancien international)', 'Cyrielle Domoraud (ancienne internationale)', 'Hamed Ouattara', 'Armand Gohourou (directeur exécutif)']
+export const executiveCommitteeDepartures = ['Bonaventure Kalou (ancien international)', 'Cyrielle Domoraud (ancienne internationale)', 'Hamed Ouattara', 'Armand Gohourou (directeur exécutif jusqu’au 31 décembre 2026)']
+
+// Sources : Supersport CI (1er janvier 2027) et Mondialsport (17 et 31 décembre 2026) ; l'intérim de Pascal Deto vient de Mondialsport seul.
+export const federationManagementNote = 'Désiré Armand Gohourou est directeur de cabinet du président de la FIF. Il a quitté la direction exécutive le 31 décembre 2026. Selon Mondialsport, Pascal Deto assure l’intérim à ce poste.'
 
 export const presidentProfile = {
   name: 'Yacine Idriss Diallo',
@@ -8732,7 +8735,26 @@ const fifaRankingArticle: Article = {
   tags: ['Éléphants', 'Classement FIFA'],
 }
 
+const gohourouArticle: Article = {
+  id: 'nomination-gohourou-2026-12',
+  slug: 'armand-gohourou-directeur-de-cabinet-du-president-de-la-fif',
+  title: 'Armand Gohourou nommé directeur de cabinet du président de la FIF',
+  category: 'Fédération',
+  excerpt: 'Directeur exécutif de la FIF depuis mai 2022, Désiré Armand Gohourou devient directeur de cabinet de Yacine Idriss Diallo.',
+  body: [
+    'Désiré Armand Gohourou est nommé directeur de cabinet du président de la FIF, Yacine Idriss Diallo.',
+    'Il était directeur exécutif de la Fédération depuis mai 2022. Ses fonctions à ce poste ont pris fin le 31 décembre 2026.',
+    'Selon Mondialsport, Pascal Deto, jusque-là directeur exécutif adjoint, assure l’intérim à la direction exécutive. La FIF a annoncé une procédure de recrutement pour ce poste.',
+    'Sources : Mondialsport (17 et 31 décembre 2026) et Supersport CI (1er janvier 2027).',
+  ],
+  author: 'Rédaction FIF Digital',
+  date: '2026-12-31T13:15:00Z',
+  image: '',
+  tags: ['Fédération', 'Nomination'],
+}
+
 export const articles: Article[] = [
+  gohourouArticle,
   ...leagueRoundArticles('comp-l1', 'Ligue 1', 'Ligue 1'),
   ...leagueRoundArticles('comp-l2', 'Ligue 2', 'Compétitions'),
   ...elephantsArticles(),

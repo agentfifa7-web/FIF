@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Calendar, Info, Landmark, Mail, MapPin, Phone } from 'lucide-react'
 import {
-  presidentProfile, executiveCommittee, executiveCommitteeSourceNote, executiveCommitteeDepartures, commissions, officialDocuments,
+  presidentProfile, executiveCommittee, executiveCommitteeSourceNote, executiveCommitteeDepartures, federationManagementNote, commissions, officialDocuments,
   federationDirections, federationMilestones,
   clubs, players, referees, stadiums, regions, competitions,
 } from '@/lib/data/mock'
@@ -97,6 +97,9 @@ export default async function FederationPage() {
         </div>
         <p className="press-source-note" style={{ marginTop: 16 }}><Info size={13} /> {executiveCommitteeSourceNote}</p>
         <p className="lede" style={{ fontSize: 13, marginTop: 8 }}>Ne figurent plus au Comité exécutif depuis 2026 : {executiveCommitteeDepartures.join(', ')}.</p>
+        <h3 style={{ fontSize: 18, marginTop: 24 }}>Cabinet et direction exécutive</h3>
+        <p className="lede" style={{ fontSize: 15, marginTop: 8 }}>{federationManagementNote}</p>
+        <Link href="/actualites/armand-gohourou-directeur-de-cabinet-du-president-de-la-fif" className="text-link">Lire l’actualité</Link>
       </section>
 
       <section className="page-section tight dark-section" id="commissions">
