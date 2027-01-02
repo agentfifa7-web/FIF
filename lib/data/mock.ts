@@ -7434,11 +7434,12 @@ const J11_NOTE = 'Ligue 1 LONACI 2026-2027, 11e journée (26-28 décembre 2026),
 const LIGUE1_J11_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = []
 
 const J12_NOTE = 'Ligue 1 LONACI 2026-2027, 12e journée (2-5 janvier 2027), programme publié par Mondialsport (« Ligue LONACI (12è J) : Zoman défie l’ASEC, Bouaké reçoit Yamoussoukro, l’AFAD rencontre SOL, duel de mal classés entre Korhogo et Adiaké », 31 décembre 2026 ; l’article écrit « janvier 2026 », mais les jours de la semaine sont ceux de 2027) ; source unique, susceptible de modifications.'
-// FC San Pedro et le Stade d’Abidjan ne figurent pas dans ce programme.
+// Pulse Livescore et LVScore inscrivent FC Mouna comme équipe recevante du 2 janvier ; ordre de Mondialsport conservé.
 const LIGUE1_J12_PAIRINGS: typeof LIGUE1_J2_PAIRINGS = [
   { home: 'ISCA Inova', away: 'FC Mouna', date: '2027-01-02', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J12_NOTE },
   { home: 'Bouaké FC', away: 'Yakro FC', date: '2027-01-03', time: '15:30', venue: 'Stade de la Paix, Bouaké', note: J12_NOTE },
   { home: 'US Tchologo', away: 'SOA', date: '2027-01-03', time: '15:30', venue: 'Stade Amadou Gon Coulibaly, Korhogo', note: J12_NOTE },
+  { home: 'FC San Pedro', away: 'Stade d’Abidjan', date: '2027-01-03', time: '15:30', note: 'Ligue 1 LONACI 2026-2027, 12e journée : affiche, date et heure publiées par Pulse Livescore (page de la Ligue 1 ivoirienne, consultée le 2 janvier 2027) ; absente du programme de Mondialsport du 31 décembre 2026 ; stade non communiqué ; susceptible de modifications.' },
   { home: 'Zoman FC', away: 'ASEC Mimosas', date: '2027-01-03', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J12_NOTE },
   { home: 'AFAD Plateau', away: 'SOL FC', date: '2027-01-04', time: '15:30', venue: 'Complexe sportif de Bingerville', note: J12_NOTE },
   { home: 'CO Korhogo', away: 'OFC Adiaké', date: '2027-01-05', time: '15:30', venue: 'Stade Amadou Gon Coulibaly, Korhogo', note: J12_NOTE },
